@@ -1,5 +1,5 @@
 // Optional P1 Cloudflare Worker for batched zero-PII module completion events.
-// Deployed as a Cloudflare Worker route when P1 telemetry is enabled for literai.pages.dev.
+// Deployed as a Cloudflare Worker route when P1 telemetry is enabled for literaid.pages.dev.
 
 export interface Env {
   DB: D1Database;

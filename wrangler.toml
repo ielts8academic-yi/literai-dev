@@ -1,5 +1,5 @@
 # Optional P1 Cloudflare Worker + D1 anonymous telemetry configuration.
-# NOT required for P0 static hosting on Cloudflare Pages (literai.pages.dev).
+# NOT required for P0 static hosting on Cloudflare Pages (literaid.pages.dev).
 # To activate later:
 #   1. npx wrangler d1 create literai-telemetry
 #   2. Paste the returned database_id below

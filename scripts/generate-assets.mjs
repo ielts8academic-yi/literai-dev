@@ -194,8 +194,8 @@ for (const size of [192, 512]) {
   // Subtitle
   drawText(c, 'HEMAT KUOTA 120 KB - TANPA DAFTAR', 88, 452, 4, LIGHT);
   // Domain mark
-  c.fillRoundedRect(88, 514, 468, 56, 10, TEAL);
-  drawText(c, 'LITERAI.PAGES.DEV', 118, 529, 4, WHITE);
+  c.fillRoundedRect(88, 514, 492, 56, 10, TEAL);
+  drawText(c, 'LITERAID.PAGES.DEV', 118, 529, 4, WHITE);
 
   const png = encodePng(w, h, c.buf);
   fs.writeFileSync(path.join(OG_DIR, 'modul-1.png'), png);

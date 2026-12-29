@@ -3,7 +3,7 @@ import preact from '@astrojs/preact';
 import AstroPWA from '@vite-pwa/astro';
 
 export default defineConfig({
-  site: 'https://literai.pages.dev',
+  site: 'https://literaid.pages.dev',
   output: 'static',
   trailingSlash: 'ignore',
   compressHTML: true,

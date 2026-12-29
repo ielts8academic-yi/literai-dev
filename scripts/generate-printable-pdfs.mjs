@@ -139,7 +139,7 @@ for (const file of files) {
   const p1 = pdf.newPage();
   p1.addText('WARGA MELEK AI  -  LEMBAR AKTIVITAS TANPA SINYAL (A4)', { size: 10, bold: true });
   p1.addText(`${mod.trackLabel}: ${mod.title}`, { size: 16, bold: true, maxChars: 54, gap: 6 });
-  p1.addText(`Sumber gratis: https://literai.pages.dev  |  Estimasi diskusi kelompok: ${mod.estimatedMinutes + 10} menit`, {
+  p1.addText(`Sumber gratis: https://literaid.pages.dev  |  Estimasi diskusi kelompok: ${mod.estimatedMinutes + 10} menit`, {
     size: 9.5,
   });
   p1.addRule(1.2);
@@ -292,7 +292,7 @@ for (const file of files) {
 
   p2.addRule(0.6);
   p2.addText(
-    'Seluruh materi ini gratis, bebas iklan, tanpa pengumpulan data pribadi (selaras PP TUNAS), dan boleh difotokopi bebas untuk kegiatan sekolah, KKN, TBM, dan Karang Taruna. Versi interaktif offline: https://literai.pages.dev',
+    'Seluruh materi ini gratis, bebas iklan, tanpa pengumpulan data pribadi (selaras PP TUNAS), dan boleh difotokopi bebas untuk kegiatan sekolah, KKN, TBM, dan Karang Taruna. Versi interaktif offline: https://literaid.pages.dev',
     { size: 8.8, maxChars: 88 }
   );
 

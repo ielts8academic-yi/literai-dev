@@ -1,4 +1,4 @@
-# Warga Melek AI — literai.pages.dev
+# Warga Melek AI — literaid.pages.dev
 
 Offline-first, **$0/month** AI literacy Progressive Web App (PWA) for Indonesia's 3T (*terdepan, terluar, tertinggal*) regions.
 
@@ -35,11 +35,11 @@ Outputs:
 - `dist/packs/modul-*.json` — Tier 1 JSON packs
 - `dist/printable/modul-*-a4.pdf` — B&W A4 printable activity kits + facilitator answer keys
 
-## Deploying Free to Cloudflare Pages (`literai.pages.dev`)
+## Deploying Free to Cloudflare Pages (`literaid.pages.dev`)
 
 1. Sign in at [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
 2. Select repository **`ielts8academic-yi/literai-dev`** (branch: `main`).
-3. Set **Project name** to **`literai`** so the free URL is **`https://literai.pages.dev`**.
+3. Set **Project name** to **`literaid`** so the free URL is **`https://literaid.pages.dev`**.
 4. Build settings:
    - **Framework preset:** `Astro`
    - **Build command:** `npm run build`
