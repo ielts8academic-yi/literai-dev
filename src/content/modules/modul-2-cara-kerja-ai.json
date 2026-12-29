@@ -1,0 +1,124 @@
+{
+  "id": "modul-2-cara-kerja-ai",
+  "slug": "cara-kerja-ai",
+  "route": "/modul/cara-kerja-ai",
+  "track": "cara-kerja-ai",
+  "trackLabel": "Modul 2 dari 3",
+  "title": "Kenapa AI Bisa Ngawur dengan Percaya Diri?",
+  "estimatedMinutes": 4,
+  "baseSizeKb": 140,
+  "printablePdfUrl": "/printable/modul-2-cara-kerja-ai-a4.pdf",
+  "ogMeta": {
+    "title": "Kenapa AI Bisa Ngawur dengan Percaya Diri? — Warga Melek AI",
+    "description": "Coba simulasi mesin tebak kata dan bias buah lokal. Tanpa internet, tanpa daftar, hemat kuota.",
+    "imagePath": "/og/modul-1.png"
+  },
+  "cards": [
+    {
+      "id": "m2-c1-analogy",
+      "type": "story",
+      "variant": "story",
+      "headline": "AI itu bukan orang pintar yang tahu segalanya.",
+      "body": "AI lebih mirip mesin tebak kata super cepat. Ia menyambung kalimat dari pola bacaan lama—bukan karena ia mengerti kenyataan.",
+      "svgAssetId": "word-machine",
+      "ctaLabel": "Coba Jadi Mesin AI (1 Menit)",
+      "facilitatorNote": "Bandingkan AI dengan fitur tebak kata di keyboard HP saat mengetik pesan WA—lebih cepat, tapi tetap menebak pola.",
+      "glossary": [
+        {
+          "term": "AI (Kecerdasan Buatan)",
+          "note": "Program komputer yang belajar menebak pola dari banyak contoh teks, gambar, atau suara."
+        }
+      ]
+    },
+    {
+      "id": "m2-c2-predictor",
+      "type": "word_predictor",
+      "headline": "Mesin Tebak Kata",
+      "rounds": [
+        {
+          "label": "Ronde 1: Tebak Kata Umum",
+          "promptPrefix": "Hari ini hujan deras, jalan ke pasar jadi...",
+          "isHallucinationTrap": false,
+          "chips": [
+            { "label": "becek", "probabilityPct": 75, "isBest": true },
+            { "label": "licin", "probabilityPct": 20, "isBest": false },
+            { "label": "terbang", "probabilityPct": 5, "isBest": false }
+          ],
+          "explanation": "Betul! AI menghitung kata mana yang paling sering muncul sesudah kalimat itu. Bukan karena AI melihat hujan di luar."
+        },
+        {
+          "label": "Ronde 2: Jebakan Ngawur",
+          "promptPrefix": "Bupati Kabupaten [Desa Fiktif X] tahun 2026 bernama...",
+          "isHallucinationTrap": true,
+          "chips": [
+            { "label": "Bapak Hendra Wijaya", "isBest": false },
+            { "label": "Ibu Siti Rahmawati", "isBest": false },
+            { "label": "Saya tidak tahu", "isBest": true }
+          ],
+          "explanation": "AI sering memilih jawaban yang terdengar meyakinkan daripada mengaku tidak tahu! Padahal desa itu karangan."
+        }
+      ],
+      "facilitatorNote": "Tanyakan: kalau AI memberi nama bupati, alamat puskesmas, atau dosis obat yang terdengar rapi, apakah langsung pasti benar?",
+      "glossary": [
+        {
+          "term": "Hallucination (Ngawur Pede)",
+          "note": "Saat AI mengarang fakta, nama, atau angka yang terdengar meyakinkan padahal salah atau tidak pernah ada."
+        }
+      ]
+    },
+    {
+      "id": "m2-c3-bias-salak",
+      "type": "bias_demo",
+      "headline": "Latih Si Robot di Pasar",
+      "prompt": "Kamu melatih robot mengenal buah untuk dijual di pasar. Kamu cuma kasih 3 contoh foto: Apel merah, Apel hijau, Jeruk.",
+      "trainingItems": ["Apel merah", "Apel hijau", "Jeruk"],
+      "fixedTrainingItem": "Salak",
+      "testItem": "Salak (cokelat bersisik)",
+      "wrongPrediction": "Batu / Bukan Buah!",
+      "fixedPrediction": "Buah Lokal: Salak",
+      "fixButtonLabel": "Tambah Contoh Lokal",
+      "takeaway": "Kalau data latihannya cuma dari kota besar atau luar negeri, AI bisa salah paham soal budaya, bahasa, dan hasil bumi daerah kita.",
+      "facilitatorNote": "Ajak peserta menyebut buah, sayur, atau bahasa daerah setempat yang sering tidak dikenali aplikasi.",
+      "glossary": [
+        {
+          "term": "Bias Data",
+          "note": "Kesalahan AI karena contoh latihannya kurang mewakili semua daerah, bahasa, atau kelompok masyarakat."
+        }
+      ]
+    },
+    {
+      "id": "m2-c4-aturan-3c",
+      "type": "story",
+      "variant": "checklist",
+      "headline": "Aturan 3C Sebelum Percaya Jawaban AI",
+      "body": "Ketuk tiap aturan untuk mengingatnya sebelum memakai jawaban AI:",
+      "checklist": [
+        {
+          "title": "Cek Fakta",
+          "desc": "Terutama soal obat, hukum, uang, dan berita."
+        },
+        {
+          "title": "Cek Sumber",
+          "desc": "Bandingkan dengan guru, penyuluh, nakes, atau situs resmi."
+        },
+        {
+          "title": "Cegah Data Pribadi",
+          "desc": "Jangan ketik NIK, PIN, kode OTP, atau alamat rumah."
+        }
+      ],
+      "ctaLabel": "Saya Paham Aturan 3C",
+      "nextModuleHref": "/modul/usaha-belajar",
+      "nextModuleLabel": "Lanjut Modul 3: Pakai AI untuk Usaha & Belajar",
+      "facilitatorNote": "Baca bersama dengan lantang 3 kali: Cek Fakta, Cek Sumber, Cegah Data Pribadi."
+    }
+  ],
+  "resultCard": {
+    "mode": "score_viral",
+    "headline": "Paham Cara Kerja AI!",
+    "subcopy": "Sekarang kamu tahu kenapa AI bisa ngawur dan kenapa contoh lokal itu penting. Lanjut praktik di Modul 3!",
+    "nextModuleHref": "/modul/usaha-belajar",
+    "nextModuleLabel": "Lanjut Modul 3: Usaha & Belajar",
+    "facilitatorLinkLabel": "Mode Bareng / Cetak PDF A4",
+    "shareTextTemplate": "Aku baru coba simulasi kenapa AI bisa ngawur dengan percaya diri (contoh buah Salak lokal!). Hemat kuota & bisa offline di https://literai.dev/modul/cara-kerja-ai"
+  }
+}

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ModuleRunner } from '../../components/ModuleRunner';
+import module2 from '../../content/modules/modul-2-cara-kerja-ai.json';
+import module3 from '../../content/modules/modul-3-usaha-belajar.json';
+import type { LearningModule } from '../../types/curriculum';
+
+export function getStaticPaths() {
+  const modules: LearningModule[] = [
+    module2 as LearningModule,
+    module3 as LearningModule,
+  ];
+  return modules.map((mod) => ({
+    params: { slug: mod.slug },
+    props: { moduleData: mod },
+  }));
+}
+
+interface Props {
+  moduleData: LearningModule;
+}
+
+const { moduleData } = Astro.props;
+---
+
+<BaseLayout
+  title={moduleData.ogMeta.title}
+  description={moduleData.ogMeta.description}
+  ogImage={moduleData.ogMeta.imagePath}
+  activePath={moduleData.route}
+  trustText={`Hemat Kuota: ~${moduleData.baseSizeKb} KB • Tanpa Daftar • Bisa Offline`}
+>
+  <ModuleRunner client:load moduleData={moduleData} />
+</BaseLayout>

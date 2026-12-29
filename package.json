@@ -1,0 +1,24 @@
+{
+  "name": "ai-literacy-3t-id",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Warga Melek AI — Offline-first AI literacy PWA for Indonesia's 3T regions (literai.dev)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/build-standalone-html.mjs",
+    "build:check": "tsc --noEmit && npm run build",
+    "preview": "astro preview",
+    "audit:budget": "node scripts/audit-budget.mjs"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^4.0.0",
+    "@vite-pwa/astro": "^1.2.0",
+    "astro": "^5.0.0",
+    "idb-keyval": "^6.2.1",
+    "preact": "^10.25.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

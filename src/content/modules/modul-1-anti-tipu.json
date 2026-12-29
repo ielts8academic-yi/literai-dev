@@ -1,0 +1,153 @@
+{
+  "id": "modul-1-anti-tipu",
+  "slug": "anti-tipu",
+  "route": "/",
+  "track": "warga-aman",
+  "trackLabel": "Modul 1 dari 3",
+  "title": "Asli atau Tipuan AI?",
+  "estimatedMinutes": 3,
+  "baseSizeKb": 120,
+  "audioComingSoonNote": "Contoh suara kloning hemat kuota (Opus 18 KB) segera menyusul. Untuk sekarang, baca teks pesan di atas.",
+  "printablePdfUrl": "/printable/modul-1-anti-tipu-a4.pdf",
+  "ogMeta": {
+    "title": "Tes 1 Menit: Bisa Bedakan Suara Keluarga Asli vs Penipu AI?",
+    "description": "Modus kloning suara makin mirip. Coba 3 kasus nyata ini—hemat kuota, langsung main tanpa daftar.",
+    "imagePath": "/og/modul-1.png"
+  },
+  "cards": [
+    {
+      "id": "m1-c1-wa-scam",
+      "type": "choice_quiz",
+      "countsTowardScore": true,
+      "headline": "HP berdering malam-malam. Suaranya persis adikmu.",
+      "scenarioSender": "Nomor Tak Dikenal",
+      "scenarioTime": "21:47",
+      "scenarioBubble": "Kak, aku kecelakaan di jalan, HP jatuh ini pinjam HP orang. Tolong transfer Rp 1,5 juta sekarang ke rekening temanku, nanti aku ganti!",
+      "prompt": "Apa langkah pertamamu?",
+      "options": [
+        {
+          "id": "transfer",
+          "label": "Langsung Transfer, Kasihan",
+          "isCorrect": false,
+          "feedback": "Jangan terburu-buru! Suara mirip bisa ditiru pakai AI. Selalu tahan dulu dan cek ke nomor lama keluargamu."
+        },
+        {
+          "id": "hold",
+          "label": "Tahan Dulu, Cek Cara Lain",
+          "isCorrect": true,
+          "feedback": "Bagus! Menahan diri 1 menit saat panik bisa menyelamatkan tabungan keluarga."
+        }
+      ],
+      "facilitatorNote": "Tanyakan ke peserta: pernahkah menerima telepon atau WA minta uang mendadak dari nomor baru? Apa yang paling bikin panik?",
+      "glossary": [
+        {
+          "term": "Kloning Suara (Voice Cloning)",
+          "note": "Teknik AI meniru suara seseorang hanya dari potongan rekaman pendek di TikTok, status WA, atau telepon."
+        }
+      ]
+    },
+    {
+      "id": "m1-c2-redflags",
+      "type": "redflag_tap",
+      "countsTowardScore": true,
+      "linkedQuizCardId": "m1-c1-wa-scam",
+      "feedbackIfWrong": "Hati-hati! Ini jebakan klasik. Penipu pakai AI untuk meniru suara orang terdekat dari video TikTok/WA, lalu bikin kamu panik.",
+      "feedbackIfRight": "Tepat! Kamu tidak terpancing panik. Penipu AI selalu mengandalkan rasa takut agar korban lupa mengecek fakta.",
+      "instruction": "Ketuk 2 Tanda Bahaya dalam pesan tadi:",
+      "requiredTaps": 2,
+      "messageSegments": [
+        {
+          "text": "Kak, aku kecelakaan di jalan, HP jatuh ini pinjam HP orang. Tolong transfer Rp 1,5 juta ",
+          "isRedFlag": false
+        },
+        {
+          "text": "sekarang",
+          "isRedFlag": true,
+          "flagLabel": "Mendesak / Panik",
+          "reason": "Penipu memaksa kirim uang cepat supaya kamu tidak sempat menelepon balik atau berpikir tenang."
+        },
+        {
+          "text": " ke ",
+          "isRedFlag": false
+        },
+        {
+          "text": "rekening temanku",
+          "isRedFlag": true,
+          "flagLabel": "Rekening Asing",
+          "reason": "Meminta transfer ke rekening orang lain adalah tanda kuat penipuan. Nama pemilik rekening berbeda dari keluargamu."
+        },
+        {
+          "text": ", nanti aku ganti!",
+          "isRedFlag": false
+        }
+      ],
+      "facilitatorNote": "Minta peserta menunjuk kata mana yang membuat mereka terburu-buru sebelum melihat kunci jawaban."
+    },
+    {
+      "id": "m1-c3-deepfake-bansos",
+      "type": "choice_quiz",
+      "countsTowardScore": true,
+      "svgAssetId": "deepfake-bansos",
+      "headline": "Video pejabat menjanjikan Bantuan Langsung Rp 5 Juta.",
+      "prompt": "Wajah dan suaranya mirip tokoh terkenal di TV. Mana langkah paling aman?",
+      "options": [
+        {
+          "id": "a",
+          "label": "A. Klik link, lumayan",
+          "isCorrect": false,
+          "feedback": "Link palsu bisa menguras saldo atau mencuri akun WA. Bantuan resmi tidak pernah dibagikan lewat link WA acak."
+        },
+        {
+          "id": "b",
+          "label": "B. Kirim foto KTP saja",
+          "isCorrect": false,
+          "feedback": "Foto KTP bisa disalahgunakan untuk pinjaman online palsu atau membuka rekening tipuan atas namamu."
+        },
+        {
+          "id": "c",
+          "label": "C. Tutup, cek info resmi & jangan pernah kasih OTP",
+          "isCorrect": true,
+          "feedback": "Benar sekali! Cek langsung ke kantor desa, RT/RW, atau situs resmi pemerintah—dan jangan pernah kirim kode OTP."
+        }
+      ],
+      "facilitatorNote": "Diskusikan: selain bansos, modus video palsu apa lagi yang sering muncul di grup WA desa (misalnya investasi atau hadiah)?",
+      "glossary": [
+        {
+          "term": "Video Palsu AI (Deepfake)",
+          "note": "Video buatan AI yang menempelkan wajah dan suara tokoh terkenal agar terlihat berbicara hal yang sebenarnya tidak pernah diucapkan."
+        },
+        {
+          "term": "Kode OTP",
+          "note": "Angka rahasia sekali pakai lewat SMS/WA. Siapa pun yang meminta OTP bisa mengambil alih akunmu."
+        }
+      ]
+    },
+    {
+      "id": "m1-c4-family-password",
+      "type": "family_password_local",
+      "headline": "Senjata Anti-Kloning Suara: Kata Sandi Keluarga",
+      "body": "Penipu bisa tiru suara dan wajah, tapi tidak tahu rahasia rumahmu. Pilih atau ketik pertanyaan singkat:",
+      "suggestions": [
+        "Nama kucing kita di rumah?",
+        "Makanan kesukaan Bapak?",
+        "Panggilan kecil Adik di rumah?"
+      ],
+      "customPlaceholder": "Tulis pertanyaan rahasia sendiri...",
+      "answerPlaceholder": "Jawaban singkat (disimpan di HP saja)",
+      "reminderText": "Kalau ada yang telepon minta uang: tutup dulu, telepon balik ke nomor lama, lalu tanya kata sandi ini.",
+      "privacyNote": "Tersimpan di HP ini saja — tidak pernah dikirim ke internet.",
+      "facilitatorNote": "Ajak setiap keluarga bersepakat satu kata sandi sepulang pertemuan. Ingatkan agar tidak ditulis di status WA."
+    }
+  ],
+  "resultCard": {
+    "mode": "score_viral",
+    "headline": "Warga Siaga AI!",
+    "subcopy": "Simpan modul ini supaya bisa dibuka kapan saja tanpa kuota, dan ajak keluarga ikut tes 1 menit ini.",
+    "primaryCta": "Simpan ke HP (1,2 MB) — Buka Kapan Saja Tanpa Kuota",
+    "secondaryCta": "Kirim Tes Ini ke Grup Keluarga (WA)",
+    "nextModuleHref": "/modul/cara-kerja-ai",
+    "nextModuleLabel": "Lanjut Modul 2: Kenapa AI Bisa Ngawur?",
+    "facilitatorLinkLabel": "Mode Bareng / Cetak PDF A4",
+    "shareTextTemplate": "Aku dapat skor {score}/{max} di Tes Anti-Tipu AI! Coba cek apakah keluargamu bisa bedakan suara asli vs penipu AI di sini (gratis, hemat kuota, tanpa daftar): https://literai.dev/"
+  }
+}

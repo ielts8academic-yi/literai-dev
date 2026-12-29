@@ -1,0 +1,172 @@
+{
+  "id": "modul-3-usaha-belajar",
+  "slug": "usaha-belajar",
+  "route": "/modul/usaha-belajar",
+  "track": "usaha-belajar",
+  "trackLabel": "Modul 3 dari 3",
+  "title": "Cara Minta Tolong ke AI (Tanpa Bingung Ngetik)",
+  "estimatedMinutes": 4,
+  "baseSizeKb": 150,
+  "printablePdfUrl": "/printable/modul-3-usaha-belajar-a4.pdf",
+  "ogMeta": {
+    "title": "Cara Minta Tolong ke AI Tanpa Bingung Ngetik — Warga Melek AI",
+    "description": "Racik contoh pesan jualan WA, tips belajar PR, dan buat Sertifikat Warga Melek AI langsung dari HP.",
+    "imagePath": "/og/modul-1.png"
+  },
+  "cards": [
+    {
+      "id": "m3-c1-need-picker",
+      "type": "story",
+      "variant": "need_picker",
+      "headline": "Mau lihat contoh AI bantu kegiatan apa?",
+      "body": "Pilih satu kegiatan terdekatmu hari ini:",
+      "needOptions": [
+        {
+          "id": "warung",
+          "label": "Jualan / Warung / Hasil Bumi",
+          "desc": "Kata jualan status WA & info stok pasar",
+          "icon": "warung",
+          "tip": "Sebutkan barang dagangan, pembeli tujuan, dan gaya bahasamu supaya hasilnya terasa dekat."
+        },
+        {
+          "id": "belajar",
+          "label": "Belajar / PR Sekolah",
+          "desc": "Minta penjelasan langkah pakai contoh harian",
+          "icon": "belajar",
+          "tip": "Minta AI menjelaskan caranya dulu, bukan langsung menyalin jawaban akhir."
+        },
+        {
+          "id": "surat",
+          "label": "Surat & Catatan Warga",
+          "desc": "Undangan kerja bakti atau pengumuman RT",
+          "icon": "surat",
+          "tip": "Jangan masukkan nomor KTP atau data rahasia warga ke dalam perintah AI."
+        }
+      ],
+      "ctaLabel": "Lihat Perbedaan Perintah",
+      "facilitatorNote": "Minta angkat tangan: siapa yang paling butuh bantuan untuk jualan, belajar, atau menulis pengumuman warga?"
+    },
+    {
+      "id": "m3-c2-comparison",
+      "type": "story",
+      "variant": "comparison",
+      "headline": "Perintah Samar vs. Perintah Jelas",
+      "body": "Bandingkan dua tab ini. Tidak perlu kuota internet untuk mencoba:",
+      "comparison": {
+        "vagueTitle": "Samar",
+        "vaguePrompt": "Buatkan kata jualan keripik pisang.",
+        "vagueOutput": "Ayo beli keripik pisang enak dan renyah. Harga terjangkau.",
+        "vagueCritique": "Kaku dan terdengar sama persis dengan semua toko lain.",
+        "clearTitle": "Jelas (Rumus S-T-G)",
+        "clearFormula": "Siapa + Tugas + Gaya Bahasa",
+        "clearPrompt": "Saya penjual keripik pisang rumahan. Buatkan pesan WA pendek untuk tetangga agar mau coba paket Rp 10 ribu. Gaya ramah dan santai.",
+        "clearOutput": "Halo Ibu/Bapak tetangga 👋 Keripik pisang tipis renyah baru mateng nih! Pas buat teman teh sore. Rp 10.000/bungkus, siap antar ke rumah. Mau pesan berapa?"
+      },
+      "ctaLabel": "Coba Racik Sendiri",
+      "facilitatorNote": "Ulangi rumus S-T-G bersama peserta: Siapa kita, Tugas apa yang diminta, Gaya bahasa seperti apa.",
+      "glossary": [
+        {
+          "term": "Prompt (Perintah)",
+          "note": "Kalimat permintaan atau instruksi yang kita ketik saat meminta bantuan kepada AI."
+        }
+      ]
+    },
+    {
+      "id": "m3-c3-sandbox",
+      "type": "prompt_sandbox",
+      "headline": "Kotak Latihan Offline (0 KB Kuota)",
+      "instruction": "Ketuk 3 baris pilihan untuk melihat contoh perintah dan hasil siap pakai:",
+      "formulaHint": "Rumus S-T-G: Siapa + Tugas + Gaya Bahasa",
+      "rows": {
+        "productLabel": "1. Jualan apa?",
+        "product": ["Keripik Pisang", "Ikan Segar", "Hasil Kebun"],
+        "audienceLabel": "2. Buat siapa?",
+        "audience": ["Tetangga Grup WA", "Pembeli Pasar"],
+        "toneLabel": "3. Gaya bahasa?",
+        "tone": ["Ramah & Santai", "Singkat untuk Status WA"]
+      },
+      "precomputedOutputs": {
+        "0-0-0": {
+          "promptText": "Saya penjual keripik pisang rumahan. Tulis pesan untuk tetangga di grup WA. Gaya ramah dan santai, sebut renyah dan cocok buat ngemil.",
+          "resultText": "Permisi Bapak/Ibu tetangga, keripik pisang baru selesai goreng nih! Gurih, tipis, dan renyah buat teman kopi sore. Stok terbatas hari ini, bisa titip pesan langsung di sini ya. Terima kasih!"
+        },
+        "0-0-1": {
+          "promptText": "Saya penjual keripik pisang. Tulis 2 kalimat singkat untuk status WA tetangga sekitar. Langsung ke harga dan cara pesan.",
+          "resultText": "Keripik pisang baru mateng, renyah & gurih! Rp 10.000/bungkus, bisa antar dekat rumah. Chat sekarang sebelum habis."
+        },
+        "0-1-0": {
+          "promptText": "Saya pedagang keripik pisang di pasar. Tulis ajakan ramah buat pembeli pasar supaya mampir mencicipi.",
+          "resultText": "Selamat pagi! Cari oleh-oleh atau cemilan keluarga yang awet? Mampir ke lapak keripik pisang kami—baru digoreng pagi ini, boleh coba rasa dulu sebelum beli!"
+        },
+        "0-1-1": {
+          "promptText": "Saya pedagang keripik pisang di pasar. Tulis teks singkat status WA buat info stok lapak hari ini.",
+          "resultText": "Keripik pisang ready di lapak pasar pagi ini! Rp 10.000/bungkus, beli 3 lebih hemat. Yuk mampir!"
+        },
+        "1-0-0": {
+          "promptText": "Saya penjual ikan segar tangkapan pagi. Tulis pesan ramah untuk grup WA tetangga agar bisa pesan sebelum siang.",
+          "resultText": "Halo warga, ikan segar baru mendarat pagi ini! Daging padat, mata bening, langsung siap dibersihkan gratis. Kalau mau dimasak siang nanti, balas WA ini ya sebelum keburu habis."
+        },
+        "1-0-1": {
+          "promptText": "Saya penjual ikan segar. Tulis status WA singkat buat tetangga yang butuh lauk masak hari ini.",
+          "resultText": "Ikan segar baru masuk pagi ini! Siap bersihkan, bisa antar area dekat. Chat WA untuk amankan pesanan."
+        },
+        "1-1-0": {
+          "promptText": "Saya pedagang ikan di pasar. Tulis kalimat ramah buat pembeli langganan pasar soal tangkapan pagi ini.",
+          "resultText": "Pagi Bapak/Ibu langganan pasar! Hari ini tersedia ikan segar pilihan hasil melaut subuh. Yuk datang lebih pagi biar bebas pilih ukuran kesukaan keluarga."
+        },
+        "1-1-1": {
+          "promptText": "Saya pedagang ikan pasar. Tulis status WA singkat info stok ikan hari ini.",
+          "resultText": "Stok ikan segar subuh ini sudah di lapak pasar! Harga bersahabat, kualitas bagus. Buruan merapat!"
+        },
+        "2-0-0": {
+          "promptText": "Saya petani menjual hasil kebun segar (sayur/pisang/cabai). Tulis pesan ramah untuk tetangga grup WA.",
+          "resultText": "Salam hangat tetangga! Pagi ini panen sayur dan hasil kebun sendiri—segar tanpa simpan lama. Ada yang butuh buat masak hari ini? Bisa diambil di rumah atau saya antar sekalian."
+        },
+        "2-0-1": {
+          "promptText": "Saya penjual hasil kebun. Tulis 2 kalimat singkat status WA buat tetangga sekitar.",
+          "resultText": "Hasil kebun segar baru dipetik pagi ini! Stok terbatas, langsung chat WA buat pesan sebelum siang."
+        },
+        "2-1-0": {
+          "promptText": "Saya petani menjual hasil kebun di pasar. Tulis ajakan ramah buat pembeli pasar.",
+          "resultText": "Mari mampir! Sayur, pisang, dan rempah segar langsung dari kebun sendiri—dipetik subuh tadi biar tetap manis dan tahan lama di dapur Ibu."
+        },
+        "2-1-1": {
+          "promptText": "Saya penjual hasil kebun di pasar. Tulis status WA singkat untuk info barang di lapak.",
+          "resultText": "Panen segar pagi ini sudah ready di lapak pasar! Harga langsung dari petani. Yuk mampir!"
+        }
+      },
+      "facilitatorNote": "Beri tantangan kelompok: minta 1 peserta memencet tombol kombinasi pilihannya lalu membacakan hasilnya dengan gaya jualan sendiri."
+    },
+    {
+      "id": "m3-c4-ethics",
+      "type": "choice_quiz",
+      "countsTowardScore": false,
+      "headline": "Etika Belajar & Sekolah",
+      "prompt": "Kalau anak memakai AI untuk mengerjakan PR, cara mana yang bikin anak benar-benar pintar?",
+      "options": [
+        {
+          "id": "copy",
+          "label": "Minta langsung jawaban akhir lalu salin",
+          "isCorrect": false,
+          "feedback": "Menyalin langsung membuat anak bingung saat ujian dan berisiko menyalin jawaban AI yang ngawur."
+        },
+        {
+          "id": "learn",
+          "label": "Minta jelaskan langkahnya pakai contoh sehari-hari, lalu kerjakan sendiri",
+          "isCorrect": true,
+          "feedback": "Tepat! AI jadi teman belajar seperti kakak di rumah—otak anak tetap berlatih dan paham konsepnya."
+        }
+      ],
+      "facilitatorNote": "Ajak orang tua dan guru berdiskusi: kapan anak boleh memakai AI, dan bagaimana mengecek hasil belajarnya?"
+    }
+  ],
+  "resultCard": {
+    "mode": "badge_export",
+    "headline": "Sertifikat Warga Melek AI",
+    "subcopy": "Nama panggilan opsional hanya dipakai untuk menggambar sertifikat di HP-mu. Tidak dikirim ke mana pun.",
+    "primaryCta": "Simpan Gambar",
+    "secondaryCta": "Bagikan ke WA",
+    "facilitatorLinkLabel": "Mode Bareng / Cetak PDF A4",
+    "shareTextTemplate": "Aku baru selesai belajar 3 modul Warga Melek AI (anti-tipu, cara kerja AI, dan contoh pesan jualan WA). Coba gratis & hemat kuota di https://literai.dev/"
+  }
+}

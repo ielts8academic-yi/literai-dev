@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  activePath?: string;
+  trustText?: string;
+}
+
+const {
+  title,
+  description,
+  ogImage = '/og/modul-1.png',
+  activePath = '/',
+  trustText = 'Hemat Kuota: 120 KB • Tanpa Daftar • Tanpa Minta KTP/OTP',
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL('https://literai.dev');
+const canonicalUrl = new URL(activePath, siteUrl).toString();
+const ogImageUrl = new URL(ogImage, siteUrl).toString();
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content="#1B365D" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Melek AI" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Warga Melek AI — literai.dev" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  </head>
+  <body>
+    <a class="skip-link no-print" href="#main-content">Lewati ke isi utama</a>
+
+    <div class="trust-bar no-print" role="banner">
+      {trustText}
+    </div>
+
+    <header class="app-header no-print">
+      <a href="/" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span class="brand-text">
+          <strong>Warga Melek AI</strong>
+          <small>literai.dev</small>
+        </span>
+      </a>
+      <a href="/fasilitator" class="header-link">Mode Bareng</a>
+    </header>
+
+    <main id="main-content" class="app-main">
+      <slot />
+    </main>
+
+    <nav class="bottom-nav no-print" aria-label="Navigasi modul">
+      <a href="/" class={`nav-item ${activePath === '/' ? 'is-current' : ''}`}>
+        Modul 1
+      </a>
+      <a
+        href="/modul/cara-kerja-ai"
+        class={`nav-item ${activePath.startsWith('/modul/cara-kerja-ai') ? 'is-current' : ''}`}
+      >
+        Modul 2
+      </a>
+      <a
+        href="/modul/usaha-belajar"
+        class={`nav-item ${activePath.startsWith('/modul/usaha-belajar') ? 'is-current' : ''}`}
+      >
+        Modul 3
+      </a>
+      <a
+        href="/penyimpanan"
+        class={`nav-item ${activePath.startsWith('/penyimpanan') ? 'is-current' : ''}`}
+      >
+        Simpan
+      </a>
+    </nav>
+  </body>
+</html>

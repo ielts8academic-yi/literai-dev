@@ -1,0 +1,28 @@
+{
+  "name": "Warga Melek AI (Offline)",
+  "short_name": "Melek AI",
+  "description": "Belajar kenali tipuan AI, cara kerja AI, dan contoh perintah praktis — hemat kuota, bisa offline.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1B365D",
+  "background_color": "#FFFFFF",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import module1 from '../content/modules/modul-1-anti-tipu.json';
+import module2 from '../content/modules/modul-2-cara-kerja-ai.json';
+import module3 from '../content/modules/modul-3-usaha-belajar.json';
+import type { LearningModule } from '../types/curriculum';
+
+const modules: LearningModule[] = [
+  module1 as LearningModule,
+  module2 as LearningModule,
+  module3 as LearningModule,
+];
+---
+
+<BaseLayout
+  title="Mode Bareng & Lembar Cetak A4 — Warga Melek AI"
+  description="Panduan fasilitator, lembar aktivitas A4 siap cetak hitam-putih, dan paket HTML offline untuk sesi kelompok di kelas atau balai desa."
+  activePath="/fasilitator"
+  trustText="Gratis untuk Guru, KKN, TBM & Karang Taruna"
+>
+  <div class="no-print">
+    <h1 class="page-title">Mode Bareng / Fasilitator</h1>
+    <p class="page-lead">
+      Pakai 1 HP bersama, cetak lembar aktivitas A4 hitam-putih, atau kirim paket HTML lewat Bluetooth tanpa kuota.
+    </p>
+
+    <div class="hub-list">
+      {modules.map((mod) => (
+        <section class="hub-card">
+          <h2>{mod.trackLabel}: {mod.title}</h2>
+          <p>Durasi sesi kelompok: sekitar {mod.estimatedMinutes + 10} menit (dengan diskusi).</p>
+          <div class="hub-actions">
+            <a
+              href={`${mod.route}?mode=fasilitator`}
+              class="btn btn-primary btn-block"
+            >
+              Buka Mode Bareng
+            </a>
+            <a
+              href={mod.printablePdfUrl}
+              download
+              class="btn btn-outline btn-block"
+            >
+              Unduh Lembar Cetak (PDF A4)
+            </a>
+          </div>
+        </section>
+      ))}
+
+      <section class="hub-card">
+        <h2>Kirim Paket Offline (Bluetooth / Quick Share)</h2>
+        <p>
+          File tunggal berisi Modul 1–3 untuk dibagikan langsung ke HP peserta tanpa internet.
+        </p>
+        <div class="hub-actions">
+          <a
+            href="/paket-offline-melek-ai.html"
+            download="paket-offline-melek-ai.html"
+            class="btn btn-wa btn-block"
+          >
+            Unduh Paket Offline (.html)
+          </a>
+          <button
+            type="button"
+            class="btn btn-outline btn-block"
+            onclick="window.print()"
+          >
+            Cetak Panduan Sesi Ini (A4)
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Printable A4 Unplugged Facilitator Sheet -->
+  <section class="worksheet-preview">
+    <h1 style="margin:0 0 4px;font-size:16pt;">Lembar Aktivitas Tanpa Sinyal — Warga Melek AI</h1>
+    <p style="margin:0;font-size:10pt;">Sumber: literai.dev • Gratis untuk Guru, Mahasiswa KKN, TBM &amp; Karang Taruna</p>
+
+    <div class="worksheet-section">
+      <strong>Modul 1: Pesan Darurat &amp; Video Palsu (15 Menit)</strong>
+      <p style="margin:4px 0;">
+        Bacakan pesan: <em>&ldquo;Kak, aku kecelakaan... tolong transfer Rp 1,5 juta <strong>sekarang</strong> ke <strong>rekening temanku</strong>!&rdquo;</em>
+      </p>
+      <p style="margin:4px 0;">Diskusi: Apa 2 kata yang membuat orang panik dan lupa mengecek fakta?</p>
+      <div class="worksheet-write-line"></div>
+      <p style="margin:6px 0 2px;"><strong>Latihan Kata Sandi Keluarga</strong> (isi di rumah, jangan diunggah):</p>
+      <div class="worksheet-write-line"></div>
+    </div>
+
+    <div class="worksheet-section">
+      <strong>Modul 2: Mesin Tebak Kata &amp; Aturan 3C (15 Menit)</strong>
+      <p style="margin:4px 0;">Tebak bersama: &ldquo;Hari ini hujan deras, jalan ke pasar jadi ______.&rdquo;</p>
+      <p style="margin:4px 0;">Lalu tanya: &ldquo;Siapa nama bupati Desa Fiktif X?&rdquo; — apakah AI harus mengaku tidak tahu?</p>
+      <p style="margin:4px 0;"><strong>Hafalkan Aturan 3C:</strong> (1) Cek Fakta &bull; (2) Cek Sumber &bull; (3) Cegah Data Pribadi.</p>
+    </div>
+
+    <div class="worksheet-section">
+      <strong>Modul 3: Rumus S-T-G untuk Pesan Jualan &amp; Belajar (15 Menit)</strong>
+      <p style="margin:4px 0;">Rumus: <strong>Siapa</strong> + <strong>Tugas</strong> + <strong>Gaya Bahasa</strong>.</p>
+      <p style="margin:4px 0;">Tuliskan 1 contoh permintaan jualan atau belajar:</p>
+      <div class="worksheet-write-line"></div>
+      <div class="worksheet-write-line"></div>
+    </div>
+
+    <div class="worksheet-section page-break">
+      <strong>Kunci Jawaban Fasilitator (Jangan Dibagikan Sebelum Diskusi)</strong>
+      <ol style="margin:6px 0 0;padding-left:18px;">
+        <li>Modul 1 Kasus 1: Tahan dulu, telepon balik ke nomor lama keluarga. Tanda bahaya: <em>sekarang</em> (mendesak) &amp; <em>rekening temanku</em> (rekening asing).</li>
+        <li>Modul 1 Kasus 2: Tutup video bansos palsu, cek ke kantor desa/RT/RW/situs resmi, jangan pernah kirim foto KTP atau OTP.</li>
+        <li>Modul 2: AI menebak kata berdasarkan pola, bukan fakta nyata. Ia bisa mengarang (ngawur pede) dan salah mengenali buah lokal seperti Salak bila contohnya kurang.</li>
+        <li>Modul 3: Untuk PR sekolah, minta AI menjelaskan langkahnya dengan contoh sehari-hari, bukan menyalin jawaban akhir.</li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
