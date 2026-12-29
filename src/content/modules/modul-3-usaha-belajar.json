@@ -51,13 +51,13 @@
       "type": "story",
       "variant": "comparison",
       "headline": "Perintah Samar vs. Perintah Jelas",
-      "body": "Bandingkan dua tab ini. Tidak perlu kuota internet untuk mencoba:",
+      "body": "Bandingkan dua contoh ini. Tidak perlu kuota internet untuk mencoba:",
       "comparison": {
         "vagueTitle": "Samar",
         "vaguePrompt": "Buatkan kata jualan keripik pisang.",
         "vagueOutput": "Ayo beli keripik pisang enak dan renyah. Harga terjangkau.",
         "vagueCritique": "Kaku dan terdengar sama persis dengan semua toko lain.",
-        "clearTitle": "Jelas (Rumus S-T-G)",
+        "clearTitle": "Jelas (S-T-G)",
         "clearFormula": "Siapa + Tugas + Gaya Bahasa",
         "clearPrompt": "Saya penjual keripik pisang rumahan. Buatkan pesan WA pendek untuk tetangga agar mau coba paket Rp 10 ribu. Gaya ramah dan santai.",
         "clearOutput": "Halo Ibu/Bapak tetangga 👋 Keripik pisang tipis renyah baru mateng nih! Pas buat teman teh sore. Rp 10.000/bungkus, siap antar ke rumah. Mau pesan berapa?"
