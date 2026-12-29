@@ -5,13 +5,14 @@ import { StorageManager } from '../components/StorageManager';
 
 <BaseLayout
   title="Kelola Penyimpanan Offline — Warga Melek AI"
-  description="Unduh atau hapus paket belajar offline Modul 1–3 agar hemat ruang HP dan tetap jalan tanpa sinyal."
+  description="Unduh atau hapus paket belajar offline Modul 1–3 agar hemat ruang perangkat dan tetap jalan tanpa sinyal."
   activePath="/penyimpanan"
-  trustText="Tanpa Akun • Semua Data Disimpan di HP Ini Saja"
+  trustText="Tanpa Akun • Semua Data Disimpan di Perangkat Ini Saja"
+  widePage={true}
 >
   <h1 class="page-title">Kelola Penyimpanan Offline</h1>
   <p class="page-lead">
-    Atur paket yang tersimpan di HP supaya hemat memori dan siap dibuka saat tidak ada sinyal.
+    Atur paket yang tersimpan di perangkat supaya hemat memori dan siap dibuka saat tidak ada sinyal.
   </p>
   <StorageManager client:load />
 </BaseLayout>

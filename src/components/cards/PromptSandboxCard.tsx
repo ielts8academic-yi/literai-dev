@@ -46,74 +46,78 @@ export function PromptSandboxCard({ card, onNext }: PromptSandboxCardProps) {
       <p class="card-text">{card.instruction}</p>
       <p class="formula-pill">{card.formulaHint}</p>
 
-      <div class="sandbox-row">
-        <span class="sandbox-label">{card.rows.productLabel}</span>
-        <div class="sandbox-chips">
-          {card.rows.product.map((label, i) => (
-            <button
-              key={label}
-              type="button"
-              class={`matrix-chip ${pIdx === i ? 'is-active' : ''}`}
-              aria-pressed={pIdx === i}
-              onClick={() => {
-                setPIdx(i);
-                setCopied(false);
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
+      <div class="sandbox-layout">
+        <div class="sandbox-controls">
+          <div class="sandbox-row">
+            <span class="sandbox-label">{card.rows.productLabel}</span>
+            <div class="sandbox-chips">
+              {card.rows.product.map((label, i) => (
+                <button
+                  key={label}
+                  type="button"
+                  class={`matrix-chip ${pIdx === i ? 'is-active' : ''}`}
+                  aria-pressed={pIdx === i}
+                  onClick={() => {
+                    setPIdx(i);
+                    setCopied(false);
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-      <div class="sandbox-row">
-        <span class="sandbox-label">{card.rows.audienceLabel}</span>
-        <div class="sandbox-chips">
-          {card.rows.audience.map((label, i) => (
-            <button
-              key={label}
-              type="button"
-              class={`matrix-chip ${aIdx === i ? 'is-active' : ''}`}
-              aria-pressed={aIdx === i}
-              onClick={() => {
-                setAIdx(i);
-                setCopied(false);
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
+          <div class="sandbox-row">
+            <span class="sandbox-label">{card.rows.audienceLabel}</span>
+            <div class="sandbox-chips">
+              {card.rows.audience.map((label, i) => (
+                <button
+                  key={label}
+                  type="button"
+                  class={`matrix-chip ${aIdx === i ? 'is-active' : ''}`}
+                  aria-pressed={aIdx === i}
+                  onClick={() => {
+                    setAIdx(i);
+                    setCopied(false);
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-      <div class="sandbox-row">
-        <span class="sandbox-label">{card.rows.toneLabel}</span>
-        <div class="sandbox-chips">
-          {card.rows.tone.map((label, i) => (
-            <button
-              key={label}
-              type="button"
-              class={`matrix-chip ${tIdx === i ? 'is-active' : ''}`}
-              aria-pressed={tIdx === i}
-              onClick={() => {
-                setTIdx(i);
-                setCopied(false);
-              }}
-            >
-              {label}
-            </button>
-          ))}
+          <div class="sandbox-row">
+            <span class="sandbox-label">{card.rows.toneLabel}</span>
+            <div class="sandbox-chips">
+              {card.rows.tone.map((label, i) => (
+                <button
+                  key={label}
+                  type="button"
+                  class={`matrix-chip ${tIdx === i ? 'is-active' : ''}`}
+                  aria-pressed={tIdx === i}
+                  onClick={() => {
+                    setTIdx(i);
+                    setCopied(false);
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="sandbox-output" role="region" aria-live="polite" aria-label="Hasil latihan offline">
-        <div class="mini-block">
-          <span class="mini-label">Perintah siap salin (0 KB internet)</span>
-          <p>{entry.promptText}</p>
-        </div>
-        <div class="mini-block is-result is-good">
-          <span class="mini-label">Contoh balasan AI</span>
-          <p>{entry.resultText}</p>
+        <div class="sandbox-output" role="region" aria-live="polite" aria-label="Hasil latihan offline">
+          <div class="mini-block">
+            <span class="mini-label">Perintah siap salin (0 KB internet)</span>
+            <p>{entry.promptText}</p>
+          </div>
+          <div class="mini-block is-result is-good">
+            <span class="mini-label">Contoh balasan AI</span>
+            <p>{entry.resultText}</p>
+          </div>
         </div>
       </div>
 

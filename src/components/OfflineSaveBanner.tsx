@@ -12,7 +12,7 @@ interface OfflineSaveBannerProps {
 }
 
 export function OfflineSaveBanner({
-  ctaLabel = 'Simpan ke HP (1,2 MB) — Buka Kapan Saja Tanpa Kuota',
+  ctaLabel = 'Simpan Offline (1,2 MB) — Buka Kapan Saja Tanpa Kuota',
 }: OfflineSaveBannerProps) {
   const [ctx, setCtx] = useState<BrowserContext>({
     isWhatsApp: false,

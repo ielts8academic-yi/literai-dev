@@ -38,6 +38,24 @@ export function ModuleRunner({ moduleData }: ModuleRunnerProps) {
   }, []);
 
   useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const target = e.target as HTMLElement | null;
+      if (target && target.closest('input, textarea, select, [contenteditable="true"]')) {
+        return;
+      }
+      if (e.key === 'ArrowRight' && step < totalScreens - 1) {
+        setStep((s) => Math.min(totalScreens - 1, s + 1));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (e.key === 'ArrowLeft' && step > 0) {
+        setStep((s) => Math.max(0, s - 1));
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [step, totalScreens]);
+
+  useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.dataset.facilitator = facilitatorMode ? 'true' : 'false';
     }
@@ -312,6 +330,7 @@ export function ModuleRunner({ moduleData }: ModuleRunnerProps) {
         ) : (
           <span />
         )}
+        <span class="kbd-hint">Tombol panah &#8592; / &#8594; untuk pindah langkah</span>
         <button
           type="button"
           class="btn btn-ghost"

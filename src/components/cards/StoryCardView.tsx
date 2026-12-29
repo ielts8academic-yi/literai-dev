@@ -105,8 +105,12 @@ export function StoryCardView({ card, facilitatorMode, onAdvance }: StoryCardVie
             </button>
           </div>
 
-          {compareTab === 'vague' ? (
-            <div class="compare-panel" role="tabpanel">
+          <div class="compare-panels">
+            <div
+              class={`compare-panel ${compareTab === 'vague' ? '' : 'is-tab-hidden'}`}
+              role="tabpanel"
+            >
+              <p class="compare-col-title">{card.comparison.vagueTitle}</p>
               <div class="mini-block">
                 <span class="mini-label">Perintah</span>
                 <p>{card.comparison.vaguePrompt}</p>
@@ -117,8 +121,12 @@ export function StoryCardView({ card, facilitatorMode, onAdvance }: StoryCardVie
               </div>
               <p class="compare-note is-warn">{card.comparison.vagueCritique}</p>
             </div>
-          ) : (
-            <div class="compare-panel" role="tabpanel">
+
+            <div
+              class={`compare-panel ${compareTab === 'clear' ? '' : 'is-tab-hidden'}`}
+              role="tabpanel"
+            >
+              <p class="compare-col-title is-good">{card.comparison.clearTitle}</p>
               <p class="formula-pill">{card.comparison.clearFormula}</p>
               <div class="mini-block">
                 <span class="mini-label">Perintah</span>
@@ -129,7 +137,7 @@ export function StoryCardView({ card, facilitatorMode, onAdvance }: StoryCardVie
                 <p>{card.comparison.clearOutput}</p>
               </div>
             </div>
-          )}
+          </div>
         </div>
       )}
 

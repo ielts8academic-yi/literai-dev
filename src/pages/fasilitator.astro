@@ -17,35 +17,38 @@ const modules: LearningModule[] = [
   description="Panduan fasilitator, lembar aktivitas A4 siap cetak hitam-putih, dan paket HTML offline untuk sesi kelompok di kelas atau balai desa."
   activePath="/fasilitator"
   trustText="Gratis untuk Guru, KKN, TBM & Karang Taruna"
+  widePage={true}
 >
   <div class="no-print">
     <h1 class="page-title">Mode Bareng / Fasilitator</h1>
     <p class="page-lead">
-      Pakai 1 HP bersama, cetak lembar aktivitas A4 hitam-putih, atau kirim paket HTML lewat Bluetooth tanpa kuota.
+      Pakai 1 HP atau laptop proyektor bersama, cetak lembar aktivitas A4 hitam-putih, atau kirim paket HTML lewat Bluetooth/USB tanpa kuota.
     </p>
 
     <div class="hub-list">
-      {modules.map((mod) => (
-        <section class="hub-card">
-          <h2>{mod.trackLabel}: {mod.title}</h2>
-          <p>Durasi sesi kelompok: sekitar {mod.estimatedMinutes + 10} menit (dengan diskusi).</p>
-          <div class="hub-actions">
-            <a
-              href={`${mod.route}?mode=fasilitator`}
-              class="btn btn-primary btn-block"
-            >
-              Buka Mode Bareng
-            </a>
-            <a
-              href={mod.printablePdfUrl}
-              download
-              class="btn btn-outline btn-block"
-            >
-              Unduh Lembar Cetak (PDF A4)
-            </a>
-          </div>
-        </section>
-      ))}
+      <div class="hub-modules-grid">
+        {modules.map((mod) => (
+          <section class="hub-card">
+            <h2>{mod.trackLabel}: {mod.title}</h2>
+            <p>Durasi sesi kelompok: sekitar {mod.estimatedMinutes + 10} menit (dengan diskusi).</p>
+            <div class="hub-actions">
+              <a
+                href={`${mod.route}?mode=fasilitator`}
+                class="btn btn-primary btn-block"
+              >
+                Buka Mode Bareng
+              </a>
+              <a
+                href={mod.printablePdfUrl}
+                download
+                class="btn btn-outline btn-block"
+              >
+                Unduh Lembar Cetak (PDF A4)
+              </a>
+            </div>
+          </section>
+        ))}
+      </div>
 
       <section class="hub-card">
         <h2>Kirim Paket Offline (Bluetooth / Quick Share)</h2>

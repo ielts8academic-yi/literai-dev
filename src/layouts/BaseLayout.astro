@@ -7,6 +7,7 @@ interface Props {
   ogImage?: string;
   activePath?: string;
   trustText?: string;
+  widePage?: boolean;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   ogImage = '/og/modul-1.png',
   activePath = '/',
   trustText = 'Hemat Kuota: 120 KB • Tanpa Daftar • Tanpa Minta KTP/OTP',
+  widePage = false,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://literaid.pages.dev');
@@ -69,10 +71,35 @@ const ogImageUrl = new URL(ogImage, siteUrl).toString();
           <small>literaid.pages.dev</small>
         </span>
       </a>
-      <a href="/fasilitator" class="header-link">Mode Bareng</a>
+      <nav class="desktop-nav" aria-label="Navigasi desktop">
+        <a href="/" class={`desk-nav-item ${activePath === '/' ? 'is-current' : ''}`}>
+          Modul 1
+        </a>
+        <a
+          href="/modul/cara-kerja-ai"
+          class={`desk-nav-item ${activePath.startsWith('/modul/cara-kerja-ai') ? 'is-current' : ''}`}
+        >
+          Modul 2
+        </a>
+        <a
+          href="/modul/usaha-belajar"
+          class={`desk-nav-item ${activePath.startsWith('/modul/usaha-belajar') ? 'is-current' : ''}`}
+        >
+          Modul 3
+        </a>
+        <a
+          href="/penyimpanan"
+          class={`desk-nav-item ${activePath.startsWith('/penyimpanan') ? 'is-current' : ''}`}
+        >
+          Simpan
+        </a>
+      </nav>
+      <a href="/fasilitator" class={`header-link ${activePath.startsWith('/fasilitator') ? 'is-current' : ''}`}>
+        Mode Bareng
+      </a>
     </header>
 
-    <main id="main-content" class="app-main">
+    <main id="main-content" class={`app-main ${widePage ? 'is-wide' : ''}`}>
       <slot />
     </main>
 
