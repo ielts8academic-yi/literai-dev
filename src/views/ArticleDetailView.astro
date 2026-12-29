@@ -33,8 +33,8 @@ const formattedDate = new Intl.DateTimeFormat(isEn ? 'en-US' : 'id-ID', {
   </p>
 
   <article>
-    <header style="margin-bottom: 22px;">
-      <div class="card-meta-row" style="margin-bottom: 10px;">
+    <header class="article-header">
+      <div class="card-meta-row card-meta-row-spaced">
         <span class="meta-tag is-teal">{entry.data.category}</span>
         <time datetime={entry.data.publishDate} class="tabular">{formattedDate}</time>
         <span class="tabular">
@@ -64,7 +64,7 @@ const formattedDate = new Intl.DateTimeFormat(isEn ? 'en-US' : 'id-ID', {
       </aside>
     )}
 
-    <aside class="course-cta-box" style="margin-top: 24px;">
+    <aside class="course-cta-box course-cta-box-spaced">
       <div>
         <h2>{isEn ? 'Put this knowledge into practice' : 'Latih pemahamanmu langsung'}</h2>
         <p>

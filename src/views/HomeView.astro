@@ -66,47 +66,66 @@ const formatDate = (iso: string) =>
       </div>
     </div>
 
-    <aside class="hero-brief" aria-label={isEn ? 'Platform facts' : 'Fakta ringkas platform'}>
-      <p class="hero-brief-title">
-        {isEn ? 'Built for 3T & Everyday Phones' : 'Dirancang untuk Daerah 3T & HP Harian'}
-      </p>
-      <div class="stat-strip">
-        <div class="stat-item">
-          <span class="stat-value">3</span>
-          <span class="stat-label">{isEn ? 'Interactive quiz modules' : 'Modul kuis interaktif'}</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">4</span>
-          <span class="stat-label">{isEn ? 'Self-paced courses' : 'Kursus bacaan mandiri'}</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">0</span>
-          <span class="stat-label">{isEn ? 'Logins or data trackers' : 'Akun atau pelacak data'}</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">&lt; 150 KB</span>
-          <span class="stat-label">{isEn ? 'Initial data transfer' : 'Batas kuota muat awal'}</span>
-        </div>
+    <aside class="hero-showcase" aria-label={isEn ? 'Real scam case preview' : 'Contoh nyata kasus penipuan AI'}>
+      <div class="hero-showcase-head">
+        <span class="hero-showcase-label">
+          {isEn ? 'Case 1 Preview • Module 1' : 'Cuplikan Kasus 1 • Modul 1'}
+        </span>
+        <span class="hero-showcase-pill">
+          {isEn ? 'Voice Clone Risk' : 'Risiko Kloning Suara'}
+        </span>
       </div>
-      <ul class="brief-checklist">
-        <li>
-          <span class="brief-check-icon" aria-hidden="true">✓</span>
-          <span>
-            {isEn
-              ? 'All simulators run 100% locally in your browser — works in Airplane Mode.'
-              : 'Seluruh simulasi berjalan 100% lokal di browser — tetap jalan saat Mode Pesawat.'}
-          </span>
-        </li>
-        <li>
-          <span class="brief-check-icon" aria-hidden="true">✓</span>
-          <span>
-            {isEn
-              ? 'Aligned with Indonesia PP TUNAS (GR 17/2025) — no personal data ever leaves your device.'
-              : 'Selaras prinsip PP TUNAS (PP No. 17/2025) — data latihan tidak pernah keluar dari HP.'}
-          </span>
-        </li>
-      </ul>
+
+      <div class="wa-bubble">
+        <div class="wa-bubble-head">
+          <span>{isEn ? 'Unknown Number' : 'Nomor Tak Dikenal'}</span>
+          <span>21:47</span>
+        </div>
+        <p class="wa-bubble-text">
+          {isEn
+            ? '“I had an accident and dropped my phone. Please transfer Rp 1.5M right now to my friend’s account!”'
+            : '“Kak, aku kecelakaan, HP jatuh ini pinjam HP orang. Tolong transfer Rp 1,5 juta sekarang ke rekening temanku!”'}
+        </p>
+      </div>
+
+      <div class="showcase-flags" aria-label={isEn ? 'Key red flags' : 'Tanda bahaya utama'}>
+        <span class="showcase-flag">
+          {isEn ? 'Flag 1: Forced Urgency' : 'Tanda 1: Mendesak / Panik'}
+        </span>
+        <span class="showcase-flag">
+          {isEn ? 'Flag 2: Unfamiliar Account' : 'Tanda 2: Rekening Asing'}
+        </span>
+      </div>
+
+      <p class="showcase-caption">
+        {isEn
+          ? 'Could your family pause and verify before transferring? Practice this real case offline.'
+          : 'Apakah keluargamu langsung tenang dan telepon balik ke nomor lama? Latih langsung secara offline.'}
+      </p>
+
+      <a href={localizePath('/quiz', lang)} class="inline-action-link">
+        {isEn ? 'Test your instinct in the 1-minute quiz' : 'Uji refleksmu di Kuis 1 Menit'} &#8594;
+      </a>
     </aside>
+  </section>
+
+  <section class="proof-strip" aria-label={isEn ? 'Platform guarantees' : 'Jaminan platform'}>
+    <div class="proof-item">
+      <span class="proof-value">3</span>
+      <span class="proof-label">{isEn ? 'Interactive quiz modules' : 'Modul kuis interaktif'}</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-value">4</span>
+      <span class="proof-label">{isEn ? 'Self-paced courses' : 'Kursus bacaan mandiri'}</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-value">0</span>
+      <span class="proof-label">{isEn ? 'Logins, cookies or PII' : 'Akun, cookie & pelacak'}</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-value">&lt; 150 KB</span>
+      <span class="proof-label">{isEn ? 'Offline-first PWA budget' : 'Batas kuota muat awal'}</span>
+    </div>
   </section>
 
   <section class="home-section" aria-labelledby="home-quiz-heading">
@@ -146,7 +165,7 @@ const formatDate = (iso: string) =>
     </div>
   </section>
 
-  <section class="home-section" aria-labelledby="home-learn-heading">
+  <section class="home-section home-section-band" aria-labelledby="home-learn-heading">
     <div class="section-header">
       <div>
         <p class="eyebrow">{isEn ? 'Learn Section' : 'Menu Belajar'}</p>

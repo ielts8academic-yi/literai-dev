@@ -109,23 +109,38 @@ export function ShareBadgeModal({
         onInput={(e) => setNickname((e.target as HTMLInputElement).value)}
       />
 
-      {previewUrl && (
-        <figure class="badge-preview-wrap">
-          <img
-            src={previewUrl}
-            alt={isEn ? 'Warga Melek AI Certificate Preview' : 'Pratinjau Sertifikat Warga Melek AI'}
-            class="badge-preview-img"
-          />
-          <figcaption class="badge-size-note">
-            {isEn
+      <figure class="badge-preview-wrap">
+        <div class="badge-preview-frame">
+          {previewUrl ? (
+            <img
+              src={previewUrl}
+              width={720}
+              height={900}
+              alt={isEn ? 'Warga Melek AI Certificate Preview' : 'Pratinjau Sertifikat Warga Melek AI'}
+              class="badge-preview-img"
+            />
+          ) : (
+            <span class="pack-meta">
+              {isEn ? 'Preparing certificate…' : 'Menyiapkan sertifikat…'}
+            </span>
+          )}
+        </div>
+        <figcaption class="badge-size-note">
+          {sizeKb > 0
+            ? isEn
               ? `Image size: ${sizeKb} KB (WhatsApp-friendly)`
-              : `Ukuran gambar: ${sizeKb} KB (hemat kuota WhatsApp)`}
-          </figcaption>
-        </figure>
-      )}
+              : `Ukuran gambar: ${sizeKb} KB (hemat kuota WhatsApp)`
+            : ''}
+        </figcaption>
+      </figure>
 
       <div class="btn-stack">
-        <button type="button" class="btn btn-primary btn-block" onClick={handleDownload}>
+        <button
+          type="button"
+          class="btn btn-primary btn-block"
+          disabled={!previewUrl}
+          onClick={handleDownload}
+        >
           {isEn ? 'Save Certificate Image' : 'Simpan Gambar'}
         </button>
         <button type="button" class="btn btn-wa btn-block" onClick={handleShareWa}>
@@ -140,11 +155,9 @@ export function ShareBadgeModal({
         </a>
       </div>
 
-      {statusMsg && (
-        <p class="save-hint" role="status">
-          {statusMsg}
-        </p>
-      )}
+      <p class="live-status-slot" role="status" aria-live="polite">
+        {statusMsg}
+      </p>
     </div>
   );
 }

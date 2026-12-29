@@ -94,12 +94,12 @@ const modules = getModules(lang);
   </div>
 
   <section class="worksheet-preview">
-    <h2 style="margin:0 0 4px;font-size:16pt;color:#000000;">
+    <h2 class="worksheet-heading">
       {isEn
         ? 'Offline Activity Sheet — Warga Melek AI'
         : 'Lembar Aktivitas Tanpa Sinyal — Warga Melek AI'}
     </h2>
-    <p style="margin:0;font-size:10pt;">
+    <p class="worksheet-meta">
       {isEn
         ? 'Source: literaid.pages.dev • Free for Teachers, KKN Students, TBM & Community Groups'
         : 'Sumber: literaid.pages.dev • Gratis untuk Guru, Mahasiswa KKN, TBM & Karang Taruna'}
@@ -111,7 +111,7 @@ const modules = getModules(lang);
           ? 'Module 1: Urgent Scam Call & Fake Video (15 Min)'
           : 'Modul 1: Pesan Darurat & Video Palsu (15 Menit)'}
       </strong>
-      <p style="margin:4px 0;">
+      <p class="worksheet-p">
         {isEn ? (
           <>
             Read aloud: <em>&ldquo;I had an accident… please transfer Rp 1.5M <strong>right now</strong> to <strong>my friend&rsquo;s account</strong>!&rdquo;</em>
@@ -122,13 +122,13 @@ const modules = getModules(lang);
           </>
         )}
       </p>
-      <p style="margin:4px 0;">
+      <p class="worksheet-p">
         {isEn
           ? 'Discuss: Which 2 phrases push people to panic and skip verifying?'
           : 'Diskusi: Apa 2 kata yang membuat orang panik dan lupa mengecek fakta?'}
       </p>
       <div class="worksheet-write-line"></div>
-      <p style="margin:6px 0 2px;">
+      <p class="worksheet-p-tight">
         <strong>
           {isEn
             ? 'Family Safe-Word Practice (agree at home, never post online):'
@@ -144,17 +144,17 @@ const modules = getModules(lang);
           ? 'Module 2: Word Guesser & 3C Rule (15 Min)'
           : 'Modul 2: Mesin Tebak Kata & Aturan 3C (15 Menit)'}
       </strong>
-      <p style="margin:4px 0;">
+      <p class="worksheet-p">
         {isEn
           ? 'Guess together: "Heavy rain fell all morning, so the market road became ______."'
           : 'Tebak bersama: "Hari ini hujan deras, jalan ke pasar jadi ______."'}
       </p>
-      <p style="margin:4px 0;">
+      <p class="worksheet-p">
         {isEn
           ? 'Then ask: "Who is the Regent of Fictional District X?" — should AI admit it does not know?'
           : 'Lalu tanya: "Siapa nama bupati Desa Fiktif X?" — apakah AI harus mengaku tidak tahu?'}
       </p>
-      <p style="margin:4px 0;">
+      <p class="worksheet-p">
         <strong>
           {isEn
             ? 'Remember the 3C Rule: (1) Check Facts • (2) Check Sources • (3) Curb Personal Data.'
@@ -169,14 +169,14 @@ const modules = getModules(lang);
           ? 'Module 3: R-T-S Prompt Formula for Shops & Study (15 Min)'
           : 'Modul 3: Rumus S-T-G untuk Pesan Jualan & Belajar (15 Menit)'}
       </strong>
-      <p style="margin:4px 0;">
+      <p class="worksheet-p">
         {isEn ? (
           <>Formula: <strong>Role</strong> + <strong>Task</strong> + <strong>Style</strong>.</>
         ) : (
           <>Rumus: <strong>Siapa</strong> + <strong>Tugas</strong> + <strong>Gaya Bahasa</strong>.</>
         )}
       </p>
-      <p style="margin:4px 0;">
+      <p class="worksheet-p">
         {isEn
           ? 'Write 1 clear prompt for a local business or study question:'
           : 'Tuliskan 1 contoh permintaan jualan atau belajar:'}
@@ -191,7 +191,7 @@ const modules = getModules(lang);
           ? 'Facilitator Answer Key (Keep Hidden Until After Discussion)'
           : 'Kunci Jawaban Fasilitator (Jangan Dibagikan Sebelum Diskusi)'}
       </strong>
-      <ol style="margin:6px 0 0;padding-inline-start:18px;">
+      <ol class="worksheet-answers">
         <li>
           {isEn
             ? 'Module 1 Case 1: Pause and call back on the relative’s saved number. Red flags: "right now" (forced urgency) & "my friend’s account" (unfamiliar bank account).'

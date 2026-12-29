@@ -76,8 +76,8 @@ export async function generateBadgeBlob({
   const fallbackName = isEn ? 'AI-Ready Citizen' : 'Warga Siaga AI';
   const safeName = (nickname.trim() || fallbackName).slice(0, 28);
   ctx.fillStyle = '#0F172A';
-  ctx.font = 'bold 48px system-ui, -apple-system, sans-serif';
-  ctx.fillText(safeName, 360, 578);
+  ctx.font = 'bold 44px system-ui, -apple-system, sans-serif';
+  ctx.fillText(safeName, 360, 576, 580);
 
   ctx.strokeStyle = '#CBD5E1';
   ctx.lineWidth = 2;
@@ -87,12 +87,12 @@ export async function generateBadgeBlob({
   ctx.stroke();
 
   ctx.fillStyle = '#0B6B6F';
-  ctx.font = 'bold 34px system-ui, -apple-system, sans-serif';
-  ctx.fillText(headlineText, 360, 672);
+  ctx.font = 'bold 28px system-ui, -apple-system, sans-serif';
+  ctx.fillText(headlineText, 360, 668, 580);
 
   ctx.fillStyle = '#162C4E';
-  ctx.font = '600 28px system-ui, -apple-system, sans-serif';
-  ctx.fillText(scoreText, 360, 722);
+  ctx.font = '600 22px system-ui, -apple-system, sans-serif';
+  ctx.fillText(scoreText, 360, 714, 580);
 
   const dateStr = new Intl.DateTimeFormat(isEn ? 'en-US' : 'id-ID', {
     day: 'numeric',

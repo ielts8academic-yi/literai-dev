@@ -148,11 +148,9 @@ export function StorageManager({ lang = 'id' }: StorageManagerProps) {
         </div>
 
         <div class="storage-right-col">
-          {message && (
-            <p class="feedback-box is-ok" role="status" aria-live="polite">
-              {message}
-            </p>
-          )}
+          <div role="status" aria-live="polite">
+            {message && <p class="feedback-box is-ok">{message}</p>}
+          </div>
 
           <ul class="pack-list">
             {OFFLINE_PACKS.map((pack) => {

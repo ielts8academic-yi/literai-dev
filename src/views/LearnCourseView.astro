@@ -28,7 +28,7 @@ const lessons = course.lessons[lang];
   </p>
 
   <header>
-    <div class="card-meta-row" style="margin-bottom: 10px;">
+    <div class="card-meta-row card-meta-row-spaced">
       <span class="course-index">
         {isEn ? `COURSE ${course.index}` : `KURSUS ${course.index}`}
       </span>
@@ -42,9 +42,23 @@ const lessons = course.lessons[lang];
     <p class="page-lead">{course.summary[lang]}</p>
   </header>
 
+  <nav class="course-toc" aria-label={isEn ? 'Lessons in this course' : 'Daftar pelajaran dalam kursus ini'}>
+    <p class="course-toc-title">{isEn ? 'In This Course' : 'Isi Kursus Ini'}</p>
+    <ol class="course-toc-list">
+      {lessons.map((lesson, idx) => (
+        <li>
+          <a href={`#lesson-${idx + 1}`} class="course-toc-link">
+            <span class="meta-tag">{lesson.number}</span>
+            <span>{lesson.title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
   <div class="lesson-list">
-    {lessons.map((lesson) => (
-      <section class="lesson-card">
+    {lessons.map((lesson, idx) => (
+      <section id={`lesson-${idx + 1}`} class="lesson-card">
         <div class="card-meta-row">
           <span class="meta-tag">{lesson.number}</span>
           <span class="tabular">
