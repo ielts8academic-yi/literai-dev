@@ -1,5 +1,5 @@
 # Optional P1 Cloudflare Worker + D1 anonymous telemetry configuration.
-# NOT required for P0 static hosting on Cloudflare Pages (literai.dev).
+# NOT required for P0 static hosting on Cloudflare Pages (literai.pages.dev).
 # To activate later:
 #   1. npx wrangler d1 create literai-telemetry
 #   2. Paste the returned database_id below
@@ -10,9 +10,10 @@
 name = "literai-telemetry"
 main = "workers/telemetry/index.ts"
 compatibility_date = "2026-09-01"
-routes = [
-  { pattern = "literai.dev/api/telemetry", zone_name = "literai.dev" }
-]
+# Custom domain route (uncomment only if a custom domain is added on Cloudflare DNS)
+# routes = [
+#   { pattern = "your-domain.example/api/telemetry", zone_name = "your-domain.example" }
+# ]
 
 [[d1_databases]]
 binding = "DB"

@@ -27,7 +27,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paket Offline Warga Melek AI (Modul 1-3) — literai.dev</title>
+<title>Paket Offline Warga Melek AI (Modul 1-3) — literai.pages.dev</title>
 <style>
 :root{--navy:#1B365D;--teal:#0D7377;--bg:#F0F4F8;--card:#fff;--ink:#101828;--muted:#475467;--bd:#CBD5E1;--ok:#067647;--okbg:#ECFDF3;--bad:#B42318;--badbg:#FEF3F2;--wa:#128C7E;--wab:#E7F8E8}
 *{box-sizing:border-box}
@@ -66,7 +66,7 @@ canvas{max-width:100%;height:auto;border:1px solid var(--bd);border-radius:8px}
 </style>
 </head>
 <body>
-<div class="bar nopr">Paket Offline 0 KB Kuota • Tanpa Daftar • Tanpa Minta KTP/OTP • literai.dev</div>
+<div class="bar nopr">Paket Offline 0 KB Kuota • Tanpa Daftar • Tanpa Minta KTP/OTP • literai.pages.dev</div>
 <div class="wrap">
   <div class="top nopr">
     <h1>Warga Melek AI</h1>
@@ -107,7 +107,7 @@ function drawBadge(){
   ctx.fillStyle='#0D7377';ctx.font='bold 32px system-ui,sans-serif';
   ctx.fillText('Tuntas 3 Modul Offline',360,510);
   ctx.fillStyle='#1B365D';ctx.font='bold 28px system-ui,sans-serif';
-  ctx.fillText('literai.dev',360,810);
+  ctx.fillText('literai.pages.dev',360,810);
 }
 function next(){const mod=MODS[m];if(s<mod.cards.length){s++;wpR=0;wpP=null;rev=false;render();window.scrollTo(0,0)}}
 function render(){

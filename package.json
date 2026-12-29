@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Warga Melek AI — Offline-first AI literacy PWA for Indonesia's 3T regions (literai.dev)",
+  "description": "Warga Melek AI — Offline-first AI literacy PWA for Indonesia's 3T regions (literai.pages.dev)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/build-standalone-html.mjs",

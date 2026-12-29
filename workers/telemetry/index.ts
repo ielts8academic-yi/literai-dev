@@ -1,5 +1,5 @@
 // Optional P1 Cloudflare Worker for batched zero-PII module completion events.
-// Bound to literai.dev/api/telemetry in wrangler.toml when activated.
+// Deployed as a Cloudflare Worker route when P1 telemetry is enabled for literai.pages.dev.
 
 export interface Env {
   DB: D1Database;

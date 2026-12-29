@@ -107,7 +107,7 @@ export async function generateBadgeBlob({
   // Footer link for organic WA viral loop
   ctx.fillStyle = '#1B365D';
   ctx.font = 'bold 26px system-ui, -apple-system, sans-serif';
-  ctx.fillText('literai.dev', 360, 836);
+  ctx.fillText('literai.pages.dev', 360, 836);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(

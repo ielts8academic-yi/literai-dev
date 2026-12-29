@@ -1,7 +1,7 @@
 # AGENTS.md — AI Literacy 3T Indonesia (Modules 1–3)
 
 ## 1. Mission & Product Context
-You are building **Warga Melek AI** (`https://literai.dev`), an independent, **$0/month**, **offline-first** AI literacy Progressive Web App (PWA) for citizens in Indonesia's 3T (*terdepan, terluar, tertinggal*) regions.
+You are building **Warga Melek AI** (`https://literai.pages.dev`), an independent, **$0/month**, **offline-first** AI literacy Progressive Web App (PWA) for citizens in Indonesia's 3T (*terdepan, terluar, tertinggal*) regions.
 
 * **Primary Wedge:** Individual citizens (B2C) discovering the site via forwarded WhatsApp links on entry-level Android phones with bursty/slow 3G connectivity.
 * **Secondary Wedge:** Embedded **Mode Fasilitator** (*Mode Bareng / Cetak PDF A4*) for teachers, *Mahasiswa KKN*, *TBM*, and *Karang Taruna* leading group sessions offline.
@@ -25,5 +25,5 @@ You are building **Warga Melek AI** (`https://literai.dev`), an independent, **$
 ## 3. Tech Stack & Architecture
 * **Framework:** Astro 5 (`output: 'static'`) + Preact islands (`@astrojs/preact`).
 * **PWA & Storage:** `@vite-pwa/astro` (Workbox) + `idb-keyval` (IndexedDB).
-* **Hosting:** Cloudflare Pages (`https://literai.dev`, free tier, unlimited static bandwidth).
+* **Hosting:** Cloudflare Pages (`https://literai.pages.dev`, free tier, unlimited static bandwidth).
 * **Content Decoupling:** Lesson copy and simulator matrices live in `src/content/modules/*.json`, typed by `src/types/curriculum.ts`.

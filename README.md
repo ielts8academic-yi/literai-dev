@@ -1,4 +1,4 @@
-# Warga Melek AI — literai.dev
+# Warga Melek AI — literai.pages.dev
 
 Offline-first, **$0/month** AI literacy Progressive Web App (PWA) for Indonesia's 3T (*terdepan, terluar, tertinggal*) regions.
 
@@ -35,16 +35,17 @@ Outputs:
 - `dist/packs/modul-*.json` — Tier 1 JSON packs
 - `dist/printable/modul-*-a4.pdf` — B&W A4 printable activity kits + facilitator answer keys
 
-## Deploying Free to Cloudflare Pages (`literai.dev`)
+## Deploying Free to Cloudflare Pages (`literai.pages.dev`)
 
 1. Sign in at [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
 2. Select repository **`ielts8academic-yi/literai-dev`** (branch: `main`).
-3. Build settings:
+3. Set **Project name** to **`literai`** so the free URL is **`https://literai.pages.dev`**.
+4. Build settings:
    - **Framework preset:** `Astro`
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
-4. Click **Save and Deploy** (unlimited free static bandwidth, 500 builds/month).
-5. Add custom domain: **Custom domains** → **Set up a custom domain** → enter **`literai.dev`** (follow the automatic DNS record if domain DNS is on Cloudflare, or add the provided CNAME).
+   - **Environment variable:** `NODE_VERSION` = `22`
+5. Click **Save and Deploy** (unlimited free static bandwidth, 500 builds/month).
 
 ## Optional P1 Anonymous Telemetry (Cloudflare Worker + D1)
 Disabled by default (`PUBLIC_TELEMETRY_ENDPOINT` unset → zero `/api/telemetry` requests on P0). To enable later:
