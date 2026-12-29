@@ -133,7 +133,11 @@ export function StorageManager() {
                   </a>
                   <p class="pack-meta">
                     Perkiraan ~{pack.approxKb} KB
-                    {done ? ` • Selesai (${done.score}/${done.maxScore || 1})` : ''}
+                    {done
+                      ? done.maxScore > 0
+                        ? ` • Selesai (${done.score}/${done.maxScore})`
+                        : ' • Selesai'
+                      : ''}
                   </p>
                 </div>
                 <span class={`status-pill ${cached ? 'is-ready' : 'is-online'}`}>
