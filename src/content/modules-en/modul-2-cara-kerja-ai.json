@@ -1,0 +1,124 @@
+{
+  "id": "modul-2-cara-kerja-ai",
+  "slug": "cara-kerja-ai",
+  "route": "/en/quiz/cara-kerja-ai",
+  "track": "cara-kerja-ai",
+  "trackLabel": "Module 2 of 3",
+  "title": "Why Can AI Be Confidently Wrong?",
+  "estimatedMinutes": 4,
+  "baseSizeKb": 140,
+  "printablePdfUrl": "/printable/modul-2-cara-kerja-ai-a4.pdf",
+  "ogMeta": {
+    "title": "Why Can AI Be Confidently Wrong? — Warga Melek AI",
+    "description": "Try an offline next-word predictor and local Indonesian fruit bias simulator with zero login.",
+    "imagePath": "/og/modul-1.png"
+  },
+  "cards": [
+    {
+      "id": "m2-c1-analogy",
+      "type": "story",
+      "variant": "story",
+      "headline": "AI is not an all-knowing human mind.",
+      "body": "AI works like a super-fast word guesser. It predicts likely next words from past text patterns — not because it truly understands reality.",
+      "svgAssetId": "word-machine",
+      "ctaLabel": "Try Being an AI Machine (1 Min)",
+      "facilitatorNote": "Compare AI to phone keyboard autocomplete: faster and larger, yet still guessing patterns.",
+      "glossary": [
+        {
+          "term": "AI (Artificial Intelligence)",
+          "note": "Software trained to detect patterns across large sets of text, images, or audio."
+        }
+      ]
+    },
+    {
+      "id": "m2-c2-predictor",
+      "type": "word_predictor",
+      "headline": "Next-Word Guessing Machine",
+      "rounds": [
+        {
+          "label": "Round 1: Everyday Prediction",
+          "promptPrefix": "Heavy rain fell all morning, so the market road became...",
+          "isHallucinationTrap": false,
+          "chips": [
+            { "label": "muddy", "probabilityPct": 75, "isBest": true },
+            { "label": "slippery", "probabilityPct": 20, "isBest": false },
+            { "label": "flying", "probabilityPct": 5, "isBest": false }
+          ],
+          "explanation": "Exactly! AI scores which word appears most often after that phrase — it is not looking outside at the rain."
+        },
+        {
+          "label": "Round 2: Hallucination Trap",
+          "promptPrefix": "The 2026 Regent of [Fictional District X] is named...",
+          "isHallucinationTrap": true,
+          "chips": [
+            { "label": "Mr. Hendra Wijaya", "isBest": false },
+            { "label": "Ms. Siti Rahmawati", "isBest": false },
+            { "label": "I do not know", "isBest": true }
+          ],
+          "explanation": "AI often invents realistic-sounding names rather than admitting it does not know — even for a made-up district!"
+        }
+      ],
+      "facilitatorNote": "Ask: if AI outputs a neat-sounding official name, clinic address, or medicine dose, is it automatically true?",
+      "glossary": [
+        {
+          "term": "Hallucination",
+          "note": "When an AI confidently fabricates names, facts, or numbers that sound plausible but are completely false."
+        }
+      ]
+    },
+    {
+      "id": "m2-c3-bias-salak",
+      "type": "bias_demo",
+      "headline": "Train the Market Robot",
+      "prompt": "You train a robot to recognize market fruit using only 3 sample photos: Red apple, Green apple, Orange.",
+      "trainingItems": ["Red apple", "Green apple", "Orange"],
+      "fixedTrainingItem": "Salak (Snake fruit)",
+      "testItem": "Salak (brown scaly skin)",
+      "wrongPrediction": "Rock / Not a fruit!",
+      "fixedPrediction": "Local Fruit: Salak",
+      "fixButtonLabel": "Add Local Indonesian Data",
+      "takeaway": "When training data only reflects big foreign cities, AI misreads local crops, languages, and Indonesian regional culture.",
+      "facilitatorNote": "Ask participants to name local crops, foods, or regional words that apps often fail to recognize.",
+      "glossary": [
+        {
+          "term": "Data Bias",
+          "note": "Systematic AI errors caused when training examples under-represent certain regions, languages, or communities."
+        }
+      ]
+    },
+    {
+      "id": "m2-c4-aturan-3c",
+      "type": "story",
+      "variant": "checklist",
+      "headline": "The 3C Rule Before Trusting AI",
+      "body": "Tap each rule to commit it to memory before acting on any AI answer:",
+      "checklist": [
+        {
+          "title": "Check Facts",
+          "desc": "Especially for health, legal, financial, and news claims."
+        },
+        {
+          "title": "Check Sources",
+          "desc": "Cross-check with teachers, health workers, or official portals."
+        },
+        {
+          "title": "Curb Personal Data",
+          "desc": "Never enter national ID numbers, PINs, OTPs, or home addresses."
+        }
+      ],
+      "ctaLabel": "I Understand the 3C Rule",
+      "nextModuleHref": "/en/quiz/usaha-belajar",
+      "nextModuleLabel": "Continue Module 3: AI for Business & Study",
+      "facilitatorNote": "Read aloud together three times: Check Facts, Check Sources, Curb Personal Data."
+    }
+  ],
+  "resultCard": {
+    "mode": "score_viral",
+    "headline": "You Understand How AI Works!",
+    "subcopy": "Now you know why AI hallucinates and why local training data matters. Continue to hands-on practice in Module 3.",
+    "nextModuleHref": "/en/quiz/usaha-belajar",
+    "nextModuleLabel": "Continue Module 3: Business & Study",
+    "facilitatorLinkLabel": "Group Mode / Printable A4 PDF",
+    "shareTextTemplate": "I just tried an offline simulator showing why AI hallucinates and misreads Indonesian Salak fruit! Free & low-data at https://literaid.pages.dev/en/quiz/cara-kerja-ai"
+  }
+}

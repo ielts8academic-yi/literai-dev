@@ -1,21 +1,28 @@
 import { useState } from 'preact/hooks';
 import type { FamilyPasswordCard as FamilyPasswordCardType } from '../../types/curriculum';
+import type { Locale } from '../../lib/i18n/ui';
 
 interface FamilyPasswordCardProps {
   card: FamilyPasswordCardType;
+  lang?: Locale;
   onNext: () => void;
 }
 
-export function FamilyPasswordCard({ card, onNext }: FamilyPasswordCardProps) {
+export function FamilyPasswordCard({ card, lang = 'id', onNext }: FamilyPasswordCardProps) {
   const [question, setQuestion] = useState(card.suggestions[0] ?? '');
   const [answer, setAnswer] = useState('');
+  const isEn = lang === 'en';
 
   return (
     <div class="card-body">
       <h2 class="card-heading">{card.headline}</h2>
       <p class="card-text">{card.body}</p>
 
-      <div class="suggestion-list" role="group" aria-label="Contoh pertanyaan keluarga">
+      <div
+        class="suggestion-list"
+        role="group"
+        aria-label={isEn ? 'Sample family questions' : 'Contoh pertanyaan keluarga'}
+      >
         {card.suggestions.map((s) => (
           <button
             key={s}
@@ -30,7 +37,7 @@ export function FamilyPasswordCard({ card, onNext }: FamilyPasswordCardProps) {
       </div>
 
       <label class="field-label" for="fam-q">
-        Pertanyaan rahasia keluargamu:
+        {isEn ? 'Your family verification question:' : 'Pertanyaan rahasia keluargamu:'}
       </label>
       <input
         id="fam-q"
@@ -42,7 +49,7 @@ export function FamilyPasswordCard({ card, onNext }: FamilyPasswordCardProps) {
       />
 
       <label class="field-label" for="fam-a">
-        Kata kunci jawaban (opsional):
+        {isEn ? 'Secret safe-word answer (optional):' : 'Kata kunci jawaban (opsional):'}
       </label>
       <input
         id="fam-a"
@@ -54,11 +61,14 @@ export function FamilyPasswordCard({ card, onNext }: FamilyPasswordCardProps) {
       />
 
       <div class="reminder-card">
-        <p class="reminder-tag">Kartu Pengingat Lokal</p>
-        <p class="reminder-q">{question.trim() || 'Pilih atau tulis pertanyaan keluargamu.'}</p>
+        <p class="reminder-tag">{isEn ? 'Local Reminder Card' : 'Kartu Pengingat Lokal'}</p>
+        <p class="reminder-q">
+          {question.trim() ||
+            (isEn ? 'Select or type your family question.' : 'Pilih atau tulis pertanyaan keluargamu.')}
+        </p>
         {answer.trim() && (
           <p class="reminder-a">
-            Kata sandi: <strong>{answer.trim()}</strong>
+            {isEn ? 'Safe word:' : 'Kata sandi:'} <strong>{answer.trim()}</strong>
           </p>
         )}
         <p class="reminder-rule">{card.reminderText}</p>
@@ -69,7 +79,7 @@ export function FamilyPasswordCard({ card, onNext }: FamilyPasswordCardProps) {
       </p>
 
       <button type="button" class="btn btn-primary btn-block cta-spaced" onClick={onNext}>
-        Lihat Skor &amp; Simpan
+        {isEn ? 'View Score & Save Offline' : 'Lihat Skor & Simpan'}
       </button>
     </div>
   );

@@ -15,4 +15,25 @@ const modules = defineCollection({
   }).passthrough(),
 });
 
-export const collections = { modules };
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  schema: z.object({
+    articleSlug: z.string(),
+    lang: z.enum(['id', 'en']),
+    title: z.string(),
+    summary: z.string(),
+    category: z.string(),
+    publishDate: z.string(),
+    readingMinutes: z.number(),
+    relatedQuizHref: z.string(),
+    relatedQuizLabel: z.string(),
+    sources: z.array(
+      z.object({
+        label: z.string(),
+        url: z.string().url(),
+      })
+    ),
+  }),
+});
+
+export const collections = { modules, articles };

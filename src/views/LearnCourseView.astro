@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { CourseDef } from '../content/courses/courses';
+import { localizePath, type Locale } from '../lib/i18n/ui';
+
+interface Props {
+  lang: Locale;
+  course: CourseDef;
+}
+
+const { lang, course } = Astro.props;
+const isEn = lang === 'en';
+const activePath = localizePath(`/learn/${course.slug}`, lang);
+const learnHomeHref = localizePath('/learn', lang);
+const lessons = course.lessons[lang];
+---
+
+<BaseLayout
+  title={`${course.title[lang]} — Warga Melek AI`}
+  description={course.summary[lang]}
+  activePath={activePath}
+  lang={lang}
+>
+  <p class="breadcrumb">
+    <a href={learnHomeHref}>
+      &#8592; {isEn ? 'Back to All Courses' : 'Kembali ke Daftar Kursus'}
+    </a>
+  </p>
+
+  <header>
+    <div class="card-meta-row card-meta-row-spaced">
+      <span class="course-index">
+        {isEn ? `COURSE ${course.index}` : `KURSUS ${course.index}`}
+      </span>
+      <span class="meta-tag is-teal">{course.level[lang]}</span>
+      <span class="tabular">
+        {lessons.length} {isEn ? 'lessons' : 'pelajaran'} · {course.totalMinutes}{' '}
+        {isEn ? 'min' : 'menit'}
+      </span>
+    </div>
+    <h1 class="page-title">{course.title[lang]}</h1>
+    <p class="page-lead">{course.summary[lang]}</p>
+  </header>
+
+  <nav class="course-toc" aria-label={isEn ? 'Lessons in this course' : 'Daftar pelajaran dalam kursus ini'}>
+    <p class="course-toc-title">{isEn ? 'In This Course' : 'Isi Kursus Ini'}</p>
+    <ol class="course-toc-list">
+      {lessons.map((lesson, idx) => (
+        <li>
+          <a href={`#lesson-${idx + 1}`} class="course-toc-link">
+            <span class="meta-tag">{lesson.number}</span>
+            <span>{lesson.title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  <div class="lesson-list">
+    {lessons.map((lesson, idx) => (
+      <section id={`lesson-${idx + 1}`} class="lesson-card">
+        <div class="card-meta-row">
+          <span class="meta-tag">{lesson.number}</span>
+          <span class="tabular">
+            ~{lesson.durationMin} {isEn ? 'min read' : 'menit baca'}
+          </span>
+        </div>
+        <h2>{lesson.title}</h2>
+        <p>{lesson.summary}</p>
+        <ul class="lesson-points">
+          {lesson.keyPoints.map((pt) => (
+            <li>{pt}</li>
+          ))}
+        </ul>
+        <div class="takeaway-bar">{lesson.takeaway}</div>
+      </section>
+    ))}
+  </div>
+
+  <aside class="course-cta-box">
+    <div>
+      <h2>{isEn ? 'Ready to apply what you read?' : 'Siap mempraktikkan materi ini?'}</h2>
+      <p>
+        {isEn
+          ? 'Test your judgment with the interactive offline quiz — zero login, instant feedback.'
+          : 'Uji pemahamanmu lewat simulasi interaktif tanpa sinyal — tanpa akun dan langsung dapat umpan balik.'}
+      </p>
+    </div>
+    <a href={course.quizHref[lang]} class="btn btn-light">
+      {course.quizCtaLabel[lang]}
+    </a>
+  </aside>
+</BaseLayout>

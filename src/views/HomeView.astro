@@ -1,0 +1,262 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getModules } from '../lib/modules/registry';
+import { COURSES } from '../content/courses/courses';
+import { localizePath, type Locale } from '../lib/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const activePath = localizePath('/', lang);
+const modules = getModules(lang);
+
+const articles = (await getCollection('articles', ({ data }) => data.lang === lang))
+  .sort((a, b) => b.data.publishDate.localeCompare(a.data.publishDate))
+  .slice(0, 2);
+
+const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat(isEn ? 'en-US' : 'id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(`${iso}T00:00:00Z`));
+---
+
+<BaseLayout
+  title={
+    isEn
+      ? 'Warga Melek AI — Offline-First AI Literacy for Indonesia'
+      : 'Warga Melek AI — Literasi AI Gratis & Offline untuk Indonesia'
+  }
+  description={
+    isEn
+      ? 'Free, offline-first AI literacy platform for Indonesia: interactive scam-defense quizzes, structured courses, and low-data articles with zero login.'
+      : 'Platform literasi AI gratis dan hemat kuota untuk Indonesia: kuis anti-tipu AI, kursus terstruktur, dan artikel tanpa daftar akun.'
+  }
+  activePath={activePath}
+  lang={lang}
+  widePage={true}
+>
+  <section class="hero-grid" aria-labelledby="hero-heading">
+    <div>
+      <p class="eyebrow">
+        {isEn ? 'Independent Public AI Literacy • Indonesia' : 'Literasi AI Publik Independen • Indonesia'}
+      </p>
+      <h1 id="hero-heading" class="display-title">
+        {isEn
+          ? 'Practical AI literacy built to work even without signal.'
+          : 'Paham AI dengan tenang, hemat kuota, dan tetap jalan tanpa sinyal.'}
+      </h1>
+      <p class="hero-lead">
+        {isEn
+          ? 'Spot 3-second voice-cloning scams, understand why AI hallucinates, and practice clear prompting for small businesses and studying — free forever with zero login.'
+          : 'Kenali penipuan kloning suara 3 detik, pahami kenapa AI bisa ngawur dengan percaya diri, dan latih perintah praktis untuk UMKM serta belajar — gratis selamanya tanpa daftar akun.'}
+      </p>
+      <div class="hero-cta-row">
+        <a href={localizePath('/quiz', lang)} class="btn btn-primary">
+          {isEn ? 'Start 1-Minute Scam Quiz' : 'Mulai Kuis Anti-Tipu (1 Menit)'}
+        </a>
+        <a href={localizePath('/learn', lang)} class="btn btn-outline">
+          {isEn ? 'Browse Courses' : 'Lihat Kursus'}
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-showcase" aria-label={isEn ? 'Real scam case preview' : 'Contoh nyata kasus penipuan AI'}>
+      <div class="hero-showcase-head">
+        <span class="hero-showcase-label">
+          {isEn ? 'Case 1 Preview • Module 1' : 'Cuplikan Kasus 1 • Modul 1'}
+        </span>
+        <span class="hero-showcase-pill">
+          {isEn ? 'Voice Clone Risk' : 'Risiko Kloning Suara'}
+        </span>
+      </div>
+
+      <div class="wa-bubble">
+        <div class="wa-bubble-head">
+          <span>{isEn ? 'Unknown Number' : 'Nomor Tak Dikenal'}</span>
+          <span>21:47</span>
+        </div>
+        <p class="wa-bubble-text">
+          {isEn
+            ? '“I had an accident and dropped my phone. Please transfer Rp 1.5M right now to my friend’s account!”'
+            : '“Kak, aku kecelakaan, HP jatuh ini pinjam HP orang. Tolong transfer Rp 1,5 juta sekarang ke rekening temanku!”'}
+        </p>
+      </div>
+
+      <div class="showcase-flags" aria-label={isEn ? 'Key red flags' : 'Tanda bahaya utama'}>
+        <span class="showcase-flag">
+          {isEn ? 'Flag 1: Forced Urgency' : 'Tanda 1: Mendesak / Panik'}
+        </span>
+        <span class="showcase-flag">
+          {isEn ? 'Flag 2: Unfamiliar Account' : 'Tanda 2: Rekening Asing'}
+        </span>
+      </div>
+
+      <p class="showcase-caption">
+        {isEn
+          ? 'Could your family pause and verify before transferring? Practice this real case offline.'
+          : 'Apakah keluargamu langsung tenang dan telepon balik ke nomor lama? Latih langsung secara offline.'}
+      </p>
+
+      <a href={localizePath('/quiz', lang)} class="inline-action-link">
+        {isEn ? 'Test your instinct in the 1-minute quiz' : 'Uji refleksmu di Kuis 1 Menit'} &#8594;
+      </a>
+    </aside>
+  </section>
+
+  <section class="proof-strip" aria-label={isEn ? 'Platform guarantees' : 'Jaminan platform'}>
+    <div class="proof-item">
+      <span class="proof-value">3</span>
+      <span class="proof-label">{isEn ? 'Interactive quiz modules' : 'Modul kuis interaktif'}</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-value">4</span>
+      <span class="proof-label">{isEn ? 'Self-paced courses' : 'Kursus bacaan mandiri'}</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-value">0</span>
+      <span class="proof-label">{isEn ? 'Logins, cookies or PII' : 'Akun, cookie & pelacak'}</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-value">&lt; 150 KB</span>
+      <span class="proof-label">{isEn ? 'Offline-first PWA budget' : 'Batas kuota muat awal'}</span>
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-quiz-heading">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">{isEn ? 'Quiz Section' : 'Menu Kuis'}</p>
+        <h2 id="home-quiz-heading" class="section-title">
+          {isEn ? 'Three interactive modules in one Quiz hub' : 'Tiga modul interaktif di menu Kuis'}
+        </h2>
+        <p>
+          {isEn
+            ? 'Practice spotting red flags, predicting words like an AI, fixing local data bias, and crafting prompts offline.'
+            : 'Latih ketelitian mengenali tanda bahaya penipuan, mencoba mesin tebak kata, memperbaiki bias buah lokal, dan meracik perintah tanpa kuota.'}
+        </p>
+      </div>
+      <a href={localizePath('/quiz', lang)} class="inline-action-link">
+        {isEn ? 'Open Quiz Hub' : 'Buka Semua Kuis'} &#8594;
+      </a>
+    </div>
+
+    <div class="editorial-grid-3">
+      {modules.map((mod) => (
+        <article class="surface-card">
+          <div class="card-meta-row">
+            <span class="meta-tag is-teal">{mod.trackLabel}</span>
+            <span class="tabular">~{mod.estimatedMinutes} {isEn ? 'min' : 'mnt'}</span>
+          </div>
+          <h3>{mod.title}</h3>
+          <p>{mod.ogMeta.description}</p>
+          <div class="card-footer-action">
+            <a href={mod.route} class="btn btn-outline btn-block">
+              {isEn ? `Open ${mod.trackLabel}` : `Mulai ${mod.trackLabel}`}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="home-section home-section-band" aria-labelledby="home-learn-heading">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">{isEn ? 'Learn Section' : 'Menu Belajar'}</p>
+        <h2 id="home-learn-heading" class="section-title">
+          {isEn ? 'Self-paced courses for families, shops & educators' : 'Kursus terstruktur untuk keluarga, UMKM & pengajar'}
+        </h2>
+        <p>
+          {isEn
+            ? 'Read concise step-by-step lessons before testing your judgment in the interactive quiz.'
+            : 'Pelajari ringkasan terstruktur per topik sebelum mempraktikkannya di simulasi kuis.'}
+        </p>
+      </div>
+      <a href={localizePath('/learn', lang)} class="inline-action-link">
+        {isEn ? 'View All 4 Courses' : 'Lihat Semua 4 Kursus'} &#8594;
+      </a>
+    </div>
+
+    <div class="editorial-grid-2">
+      {COURSES.slice(0, 2).map((course) => (
+        <article class="surface-card">
+          <div class="card-meta-row">
+            <span class="course-index">{isEn ? `COURSE ${course.index}` : `KURSUS ${course.index}`}</span>
+            <span class="meta-tag">{course.level[lang]}</span>
+            <span class="tabular">{course.totalMinutes} {isEn ? 'min' : 'mnt'}</span>
+          </div>
+          <h3>{course.title[lang]}</h3>
+          <p>{course.summary[lang]}</p>
+          <div class="card-footer-action">
+            <a href={localizePath(`/learn/${course.slug}`, lang)} class="inline-action-link">
+              {isEn ? `Read Course ${course.index}` : `Baca Kursus ${course.index}`} &#8594;
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-articles-heading">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">{isEn ? 'Articles' : 'Artikel Terbaru'}</p>
+        <h2 id="home-articles-heading" class="section-title">
+          {isEn ? 'Grounded briefings on AI safety & inclusion in Indonesia' : 'Bacaan ringkas tentang keamanan & inklusi AI di Indonesia'}
+        </h2>
+      </div>
+      <a href={localizePath('/articles', lang)} class="inline-action-link">
+        {isEn ? 'Read All Articles' : 'Lihat Semua Artikel'} &#8594;
+      </a>
+    </div>
+
+    <div class="editorial-grid-2">
+      {articles.map((entry) => (
+        <article class="article-row">
+          <div class="card-meta-row">
+            <span class="meta-tag">{entry.data.category}</span>
+            <time datetime={entry.data.publishDate} class="tabular">
+              {formatDate(entry.data.publishDate)}
+            </time>
+            <span class="tabular">{entry.data.readingMinutes} {isEn ? 'min read' : 'mnt baca'}</span>
+          </div>
+          <h3>
+            <a
+              href={localizePath(`/articles/${entry.data.articleSlug}`, lang)}
+              class="article-row-link"
+            >
+              {entry.data.title}
+            </a>
+          </h3>
+          <p class="article-summary">{entry.data.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-fac-heading">
+    <div class="course-cta-box">
+      <div>
+        <h2 id="home-fac-heading">
+          {isEn
+            ? 'Teaching in a classroom, village hall, or KKN outreach?'
+            : 'Mengajar di sekolah, balai desa, TBM, atau kegiatan KKN?'}
+        </h2>
+        <p>
+          {isEn
+            ? 'Switch to large-text Group Mode, print black-and-white A4 worksheets, or share one standalone < 50 KB HTML file via Bluetooth without internet.'
+            : 'Gunakan Mode Bareng berhuruf besar, cetak lembar aktivitas A4 hitam-putih, atau kirim satu file HTML (< 50 KB) lewat Bluetooth tanpa kuota.'}
+        </p>
+      </div>
+      <a href={localizePath('/fasilitator', lang)} class="btn btn-light">
+        {isEn ? 'Open Group Mode & A4 Kit' : 'Buka Mode Bareng & PDF A4'}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

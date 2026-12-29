@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath, type Locale } from '../lib/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const activePath = localizePath('/about', lang);
+---
+
+<BaseLayout
+  title={isEn ? 'About Us — Warga Melek AI' : 'Tentang Kami — Warga Melek AI'}
+  description={
+    isEn
+      ? 'Why Warga Melek AI exists: independent, $0/month, offline-first AI literacy built for Indonesia’s 3T regions and everyday citizens.'
+      : 'Misi Warga Melek AI: platform literasi AI independen, gratis, dan bisa offline untuk masyarakat dan daerah 3T di Indonesia.'
+  }
+  activePath={activePath}
+  lang={lang}
+>
+  <header>
+    <p class="eyebrow">{isEn ? 'About Us' : 'Tentang Kami'}</p>
+    <h1 class="page-title">
+      {isEn
+        ? 'Independent AI literacy built for every corner of Indonesia'
+        : 'Literasi AI independen yang dirancang untuk seluruh penjuru Indonesia'}
+    </h1>
+    <p class="page-lead">
+      {isEn
+        ? 'Warga Melek AI is a public-interest, offline-first learning platform created so citizens, families, small businesses, and teachers — especially in Indonesia’s 3T regions — can navigate AI safely without barriers.'
+        : 'Warga Melek AI adalah platform belajar independen berbasis offline-first agar keluarga, pelajar, pelaku UMKM, dan guru — terutama di wilayah 3T — dapat menghadapi AI dengan aman tanpa hambatan kuota maupun biaya.'}
+    </p>
+  </header>
+
+  <div class="prose">
+    <h2>{isEn ? 'Why We Built This' : 'Mengapa Kami Membangun Ini'}</h2>
+    <p>
+      {isEn
+        ? 'AI tools and AI-enabled scams have arrived in WhatsApp family groups faster than clear, practical public education. Yet most AI courses assume fiber Wi-Fi, flagship phones, credit cards, or fluent technical English.'
+        : 'Teknologi AI sekaligus modus penipuan berbasis AI sudah masuk ke grup WhatsApp keluarga jauh lebih cepat daripada edukasi publik yang membumi. Sementara itu, sebagian besar materi AI masih menuntut kuota besar, daftar akun, atau istilah teknis berbahasa asing.'}
+    </p>
+    <p>
+      {isEn
+        ? 'Inspired by Indonesia’s four national digital literacy pillars (Digital Skill, Safety, Culture, and Ethics) and grassroots community facilitators, every page here is engineered to load quickly on entry-level Android phones over slow 3G and keep working in Airplane Mode.'
+        : 'Terinspirasi empat pilar literasi digital nasional (Cakap, Aman, Budaya, dan Etika Digital) serta kerja para penggerak komunitas akar rumput, setiap halaman di sini dirancang ringan untuk HP Android harian di jaringan 3G lambat dan tetap berjalan saat Mode Pesawat.'}
+    </p>
+
+    <h2>{isEn ? 'Non-Negotiable Public Guardrails' : 'Prinsip Kerja Tanpa Kompromi'}</h2>
+  </div>
+
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th scope="col">{isEn ? 'Principle' : 'Prinsip'}</th>
+          <th scope="col">{isEn ? 'What It Means for You' : 'Artinya bagi Pengguna'}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>{isEn ? 'Zero Live AI APIs' : 'Tanpa API AI Langsung'}</strong></td>
+          <td>
+            {isEn
+              ? 'All interactive simulators run locally from static JSON data — zero server cost, zero outages, and 100% Airplane Mode support.'
+              : 'Seluruh simulasi berjalan 100% lokal dari data statis di perangkat — tanpa biaya server, tanpa gangguan jaringan, dan bisa dibuka tanpa sinyal.'}
+          </td>
+        </tr>
+        <tr>
+          <td><strong>{isEn ? 'Zero Login & Zero PII' : 'Tanpa Akun & Tanpa PII'}</strong></td>
+          <td>
+            {isEn
+              ? 'Aligned with Indonesia PP TUNAS (GR No. 17/2025). No accounts, tracking cookies, or ad pixels. Family safe words and certificate nicknames never leave your device.'
+              : 'Selaras prinsip PP TUNAS (PP No. 17/2025). Tanpa pendaftaran akun, tanpa cookie pelacak, dan input latihan hanya tersimpan di HP-mu sendiri.'}
+          </td>
+        </tr>
+        <tr>
+          <td><strong>{isEn ? 'Ultra-Low Bandwidth' : 'Super Hemat Kuota'}</strong></td>
+          <td>
+            {isEn
+              ? 'System fonts only, zero heavy UI libraries, < 150 KB gzipped critical loads, and a single < 50 KB standalone HTML pack for Bluetooth sharing.'
+              : 'Memakai huruf bawaan perangkat, tanpa pustaka berat, muat awal < 150 KB gzipped, serta satu file HTML < 50 KB untuk berbagi lewat Bluetooth.'}
+          </td>
+        </tr>
+        <tr>
+          <td><strong>{isEn ? 'Built for Group Teaching' : 'Siap untuk Sesi Kelompok'}</strong></td>
+          <td>
+            {isEn
+              ? 'Free Group Mode with hidden quiz answers and black-and-white A4 printable sheets for teachers, KKN teams, TBM reading rooms, and youth groups.'
+              : 'Tersedia Mode Bareng dengan jawaban tersembunyi serta lembar cetak A4 hitam-putih gratis untuk guru, mahasiswa KKN, TBM, dan Karang Taruna.'}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hero-cta-row">
+    <a href={localizePath('/quiz', lang)} class="btn btn-primary">
+      {isEn ? 'Try the Interactive Quiz' : 'Coba Kuis Interaktif'}
+    </a>
+    <a href={localizePath('/career', lang)} class="btn btn-outline">
+      {isEn ? 'Join as a Volunteer / Contributor' : 'Bergabung sebagai Relawan / Kontributor'}
+    </a>
+  </div>
+</BaseLayout>

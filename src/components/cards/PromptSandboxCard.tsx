@@ -1,16 +1,19 @@
 import { useState } from 'preact/hooks';
 import type { PromptSandboxCard as PromptSandboxCardType } from '../../types/curriculum';
+import type { Locale } from '../../lib/i18n/ui';
 
 interface PromptSandboxCardProps {
   card: PromptSandboxCardType;
+  lang?: Locale;
   onNext: () => void;
 }
 
-export function PromptSandboxCard({ card, onNext }: PromptSandboxCardProps) {
+export function PromptSandboxCard({ card, lang = 'id', onNext }: PromptSandboxCardProps) {
   const [pIdx, setPIdx] = useState(0);
   const [aIdx, setAIdx] = useState(0);
   const [tIdx, setTIdx] = useState(0);
   const [copied, setCopied] = useState(false);
+  const isEn = lang === 'en';
 
   const key = `${pIdx}-${aIdx}-${tIdx}`;
   const entry = card.precomputedOutputs[key] ?? {
@@ -109,13 +112,20 @@ export function PromptSandboxCard({ card, onNext }: PromptSandboxCardProps) {
           </div>
         </div>
 
-        <div class="sandbox-output" role="region" aria-live="polite" aria-label="Hasil latihan offline">
+        <div
+          class="sandbox-output"
+          role="region"
+          aria-live="polite"
+          aria-label={isEn ? 'Offline prompt sandbox output' : 'Hasil latihan offline'}
+        >
           <div class="mini-block">
-            <span class="mini-label">Perintah siap salin (0 KB internet)</span>
+            <span class="mini-label">
+              {isEn ? 'Ready-to-copy prompt (0 KB data)' : 'Perintah siap salin (0 KB internet)'}
+            </span>
             <p>{entry.promptText}</p>
           </div>
           <div class="mini-block is-result is-good">
-            <span class="mini-label">Contoh balasan AI</span>
+            <span class="mini-label">{isEn ? 'Sample AI response' : 'Contoh balasan AI'}</span>
             <p>{entry.resultText}</p>
           </div>
         </div>
@@ -123,10 +133,16 @@ export function PromptSandboxCard({ card, onNext }: PromptSandboxCardProps) {
 
       <div class="btn-stack cta-spaced">
         <button type="button" class="btn btn-outline btn-block" onClick={handleCopy}>
-          {copied ? 'Perintah Disalin' : 'Salin Contoh Perintah'}
+          {copied
+            ? isEn
+              ? 'Prompt Copied'
+              : 'Perintah Disalin'
+            : isEn
+            ? 'Copy Sample Prompt'
+            : 'Salin Contoh Perintah'}
         </button>
         <button type="button" class="btn btn-primary btn-block" onClick={onNext}>
-          Lanjut: Etika Belajar &amp; Sekolah
+          {isEn ? 'Next: Ethical Study & Schoolwork' : 'Lanjut: Etika Belajar & Sekolah'}
         </button>
       </div>
     </div>

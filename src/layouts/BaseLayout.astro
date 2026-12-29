@@ -1,13 +1,27 @@
 ---
-import '../styles/global.css';
+import '../styles/tokens.css';
+import '../styles/shell.css';
+import '../styles/editorial.css';
+import '../styles/interactive.css';
+import {
+  getAlternateUrl,
+  getLocaleFromPath,
+  getMainNav,
+  isNavActive,
+  localizePath,
+  SITE_COPY,
+  type Locale,
+} from '../lib/i18n/ui';
 
 interface Props {
   title: string;
   description: string;
   ogImage?: string;
   activePath?: string;
+  lang?: Locale;
   trustText?: string;
   widePage?: boolean;
+  canonicalPath?: string;
 }
 
 const {
@@ -15,31 +29,54 @@ const {
   description,
   ogImage = '/og/modul-1.png',
   activePath = '/',
-  trustText = 'Hemat Kuota: 120 KB • Tanpa Daftar • Tanpa Minta KTP/OTP',
+  lang: propLang,
+  trustText,
   widePage = false,
+  canonicalPath,
 } = Astro.props;
 
+const lang: Locale = propLang ?? getLocaleFromPath(activePath);
+const copy = SITE_COPY[lang];
+const navItems = getMainNav(lang);
+const resolvedTrustText = trustText ?? copy.defaultTrustBar;
+
 const siteUrl = Astro.site ?? new URL('https://literaid.pages.dev');
-const canonicalUrl = new URL(activePath, siteUrl).toString();
+const canonicalUrl = new URL(canonicalPath ?? activePath, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
+
+const idAltPath = getAlternateUrl(activePath, 'id');
+const enAltPath = getAlternateUrl(activePath, 'en');
+const idAltUrl = new URL(idAltPath, siteUrl).toString();
+const enAltUrl = new URL(enAltPath, siteUrl).toString();
+
+const homeHref = localizePath('/', lang);
+const facilitatorHref = localizePath('/fasilitator', lang);
+const storageHref = localizePath('/penyimpanan', lang);
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="theme-color" content="#1B365D" />
+    <link rel="alternate" hreflang="id" href={idAltUrl} />
+    <link rel="alternate" hreflang="en" href={enAltUrl} />
+    <link rel="alternate" hreflang="x-default" href={idAltUrl} />
+    <meta name="theme-color" content="#162C4E" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Melek AI" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Warga Melek AI — literaid.pages.dev" />
-    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'id_ID'} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'id_ID' : 'en_US'} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -57,74 +94,195 @@ const ogImageUrl = new URL(ogImage, siteUrl).toString();
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
   </head>
   <body>
-    <a class="skip-link no-print" href="#main-content">Lewati ke isi utama</a>
+    <a class="skip-link no-print" href="#main-content">{copy.skipToContent}</a>
 
-    <div class="trust-bar no-print" role="banner">
-      {trustText}
+    <div class="trust-bar no-print">
+      <div class="trust-bar-inner">{resolvedTrustText}</div>
     </div>
 
-    <header class="app-header no-print">
-      <a href="/" class="brand-link">
-        <span class="brand-mark" aria-hidden="true">AI</span>
-        <span class="brand-text">
-          <strong>Warga Melek AI</strong>
-          <small>literaid.pages.dev</small>
-        </span>
-      </a>
-      <nav class="desktop-nav" aria-label="Navigasi desktop">
-        <a href="/" class={`desk-nav-item ${activePath === '/' ? 'is-current' : ''}`}>
-          Modul 1
+    <header class="site-header no-print">
+      <div class="header-inner">
+        <a href={homeHref} class="brand-link">
+          <span class="brand-mark" aria-hidden="true">AI</span>
+          <span class="brand-text">
+            <strong>{copy.brandName}</strong>
+            <small>{copy.brandTagline}</small>
+          </span>
         </a>
-        <a
-          href="/modul/cara-kerja-ai"
-          class={`desk-nav-item ${activePath.startsWith('/modul/cara-kerja-ai') ? 'is-current' : ''}`}
-        >
-          Modul 2
-        </a>
-        <a
-          href="/modul/usaha-belajar"
-          class={`desk-nav-item ${activePath.startsWith('/modul/usaha-belajar') ? 'is-current' : ''}`}
-        >
-          Modul 3
-        </a>
-        <a
-          href="/penyimpanan"
-          class={`desk-nav-item ${activePath.startsWith('/penyimpanan') ? 'is-current' : ''}`}
-        >
-          Simpan
-        </a>
-      </nav>
-      <a href="/fasilitator" class={`header-link ${activePath.startsWith('/fasilitator') ? 'is-current' : ''}`}>
-        Mode Bareng
-      </a>
+
+        <nav class="desktop-nav" aria-label={copy.mainNavLabel}>
+          {navItems.map((item) => {
+            const current = isNavActive(item.key, activePath);
+            return (
+              <a
+                href={item.href}
+                class={`desk-nav-item ${current ? 'is-current' : ''}`}
+                aria-current={current ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label={lang === 'id' ? 'Pilihan bahasa' : 'Language switcher'}>
+            {lang === 'id' ? (
+              <>
+                <span class="lang-pill is-active" aria-current="true">ID</span>
+                <a href={enAltPath} class="lang-pill" hreflang="en" aria-label={copy.langSwitchLabel}>
+                  EN
+                </a>
+              </>
+            ) : (
+              <>
+                <a href={idAltPath} class="lang-pill" hreflang="id" aria-label={copy.langSwitchLabel}>
+                  ID
+                </a>
+                <span class="lang-pill is-active" aria-current="true">EN</span>
+              </>
+            )}
+          </div>
+
+          <a
+            href={lang === 'id' ? enAltPath : idAltPath}
+            class="lang-mobile-btn"
+            hreflang={lang === 'id' ? 'en' : 'id'}
+            aria-label={copy.langSwitchLabel}
+          >
+            {lang === 'id' ? 'EN' : 'ID'}
+          </a>
+
+          <details class="mobile-menu" id="mobile-nav-menu">
+            <summary class="menu-trigger" aria-label={copy.menuOpenLabel}>
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16" />
+                <path d="M4 12h16" />
+                <path d="M4 17h16" />
+              </svg>
+              <span class="menu-trigger-label">{copy.menuButton}</span>
+            </summary>
+            <nav class="mobile-drawer" aria-label={copy.mainNavLabel}>
+              <ul class="mobile-nav-list">
+                {navItems.map((item) => {
+                  const current = isNavActive(item.key, activePath);
+                  return (
+                    <li>
+                      <a
+                        href={item.href}
+                        class={`mobile-nav-link ${current ? 'is-current' : ''}`}
+                        aria-current={current ? 'page' : undefined}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div class="mobile-drawer-utils">
+                <a href={facilitatorHref} class="mobile-util-link">
+                  {copy.utilityFacilitator}
+                </a>
+                <a href={storageHref} class="mobile-util-link">
+                  {copy.utilityStorage}
+                </a>
+              </div>
+            </nav>
+          </details>
+        </div>
+      </div>
     </header>
 
     <main id="main-content" class={`app-main ${widePage ? 'is-wide' : ''}`}>
       <slot />
     </main>
 
-    <nav class="bottom-nav no-print" aria-label="Navigasi modul">
-      <a href="/" class={`nav-item ${activePath === '/' ? 'is-current' : ''}`}>
-        Modul 1
-      </a>
-      <a
-        href="/modul/cara-kerja-ai"
-        class={`nav-item ${activePath.startsWith('/modul/cara-kerja-ai') ? 'is-current' : ''}`}
-      >
-        Modul 2
-      </a>
-      <a
-        href="/modul/usaha-belajar"
-        class={`nav-item ${activePath.startsWith('/modul/usaha-belajar') ? 'is-current' : ''}`}
-      >
-        Modul 3
-      </a>
-      <a
-        href="/penyimpanan"
-        class={`nav-item ${activePath.startsWith('/penyimpanan') ? 'is-current' : ''}`}
-      >
-        Simpan
-      </a>
-    </nav>
+    <footer class="site-footer no-print">
+      <div class="footer-inner">
+        <div class="footer-brand-col">
+          <a href={homeHref} class="footer-brand">
+            <span class="brand-mark brand-mark-sm" aria-hidden="true">AI</span>
+            <strong>{copy.brandName}</strong>
+          </a>
+          <p class="footer-mission">{copy.footerMission}</p>
+          <p class="footer-privacy">{copy.footerPrivacyNote}</p>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">{copy.footerNavHeading}</h2>
+          <ul class="footer-list">
+            {navItems.map((item) => (
+              <li>
+                <a href={item.href} class="footer-link">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">{copy.footerToolsHeading}</h2>
+          <ul class="footer-list">
+            <li>
+              <a href={facilitatorHref} class="footer-link">
+                {copy.utilityFacilitator}
+              </a>
+            </li>
+            <li>
+              <a href={storageHref} class="footer-link">
+                {copy.utilityStorage}
+              </a>
+            </li>
+            <li>
+              <a
+                href="/paket-offline-melek-ai.html"
+                download="paket-offline-melek-ai.html"
+                class="footer-link"
+              >
+                {copy.footerOfflineHtml}
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/ielts8academic-yi/literai-dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-link"
+              >
+                {copy.footerGithub}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const menu = document.getElementById('mobile-nav-menu');
+        if (!menu) return;
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && menu.hasAttribute('open')) {
+            menu.removeAttribute('open');
+            menu.querySelector('summary')?.focus();
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (menu.hasAttribute('open') && !menu.contains(e.target)) {
+            menu.removeAttribute('open');
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

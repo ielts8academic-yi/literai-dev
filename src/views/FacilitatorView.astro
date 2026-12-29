@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getModules } from '../lib/modules/registry';
+import { localizePath, type Locale } from '../lib/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const activePath = localizePath('/fasilitator', lang);
+const modules = getModules(lang);
+---
+
+<BaseLayout
+  title={
+    isEn
+      ? 'Group Mode & Printable A4 Sheets — Warga Melek AI'
+      : 'Mode Bareng & Lembar Cetak A4 — Warga Melek AI'
+  }
+  description={
+    isEn
+      ? 'Facilitator guide, black-and-white printable A4 activity sheets, and standalone offline HTML pack for classrooms and village halls.'
+      : 'Panduan fasilitator, lembar aktivitas A4 siap cetak hitam-putih, dan paket HTML offline untuk sesi kelompok di kelas atau balai desa.'
+  }
+  activePath={activePath}
+  lang={lang}
+  trustText={
+    isEn
+      ? 'Free for Teachers, KKN Teams, Reading Rooms (TBM) & Youth Groups'
+      : 'Gratis untuk Guru, KKN, TBM & Karang Taruna'
+  }
+  widePage={true}
+>
+  <div class="no-print">
+    <p class="eyebrow">{isEn ? 'Facilitator Toolkit' : 'Perangkat Fasilitator'}</p>
+    <h1 class="page-title">{isEn ? 'Group Mode / Facilitator' : 'Mode Bareng / Fasilitator'}</h1>
+    <p class="page-lead">
+      {isEn
+        ? 'Share one phone or projector laptop together, print black-and-white A4 activity sheets, or send the standalone HTML pack over Bluetooth/USB with zero data.'
+        : 'Pakai 1 HP atau laptop proyektor bersama, cetak lembar aktivitas A4 hitam-putih, atau kirim paket HTML lewat Bluetooth/USB tanpa kuota.'}
+    </p>
+
+    <div class="hub-list">
+      <div class="hub-modules-grid">
+        {modules.map((mod) => (
+          <section class="hub-card">
+            <h2>
+              {mod.trackLabel}: {mod.title}
+            </h2>
+            <p>
+              {isEn
+                ? `Group workshop duration: ~${mod.estimatedMinutes + 10} minutes (with discussion).`
+                : `Durasi sesi kelompok: sekitar ${mod.estimatedMinutes + 10} menit (dengan diskusi).`}
+            </p>
+            <div class="hub-actions">
+              <a href={`${mod.route}?mode=fasilitator`} class="btn btn-primary btn-block">
+                {isEn ? 'Open Group Mode' : 'Buka Mode Bareng'}
+              </a>
+              <a href={mod.printablePdfUrl} download class="btn btn-outline btn-block">
+                {isEn ? 'Download Printable Sheet (A4 PDF)' : 'Unduh Lembar Cetak (PDF A4)'}
+              </a>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <section class="hub-card">
+        <h2>
+          {isEn
+            ? 'Share Offline Pack (Bluetooth / Quick Share)'
+            : 'Kirim Paket Offline (Bluetooth / Quick Share)'}
+        </h2>
+        <p>
+          {isEn
+            ? 'One standalone HTML file containing Modules 1–3 to share directly to participant phones without internet.'
+            : 'File tunggal berisi Modul 1–3 untuk dibagikan langsung ke HP peserta tanpa internet.'}
+        </p>
+        <div class="hub-actions">
+          <a
+            href="/paket-offline-melek-ai.html"
+            download="paket-offline-melek-ai.html"
+            class="btn btn-wa btn-block"
+          >
+            {isEn ? 'Download Offline Pack (.html)' : 'Unduh Paket Offline (.html)'}
+          </a>
+          <button type="button" class="btn btn-outline btn-block" onclick="window.print()">
+            {isEn ? 'Print This Session Guide (A4)' : 'Cetak Panduan Sesi Ini (A4)'}
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="worksheet-preview">
+    <h2 class="worksheet-heading">
+      {isEn
+        ? 'Offline Activity Sheet — Warga Melek AI'
+        : 'Lembar Aktivitas Tanpa Sinyal — Warga Melek AI'}
+    </h2>
+    <p class="worksheet-meta">
+      {isEn
+        ? 'Source: literaid.pages.dev • Free for Teachers, KKN Students, TBM & Community Groups'
+        : 'Sumber: literaid.pages.dev • Gratis untuk Guru, Mahasiswa KKN, TBM & Karang Taruna'}
+    </p>
+
+    <div class="worksheet-section">
+      <strong>
+        {isEn
+          ? 'Module 1: Urgent Scam Call & Fake Video (15 Min)'
+          : 'Modul 1: Pesan Darurat & Video Palsu (15 Menit)'}
+      </strong>
+      <p class="worksheet-p">
+        {isEn ? (
+          <>
+            Read aloud: <em>&ldquo;I had an accident… please transfer Rp 1.5M <strong>right now</strong> to <strong>my friend&rsquo;s account</strong>!&rdquo;</em>
+          </>
+        ) : (
+          <>
+            Bacakan pesan: <em>&ldquo;Kak, aku kecelakaan... tolong transfer Rp 1,5 juta <strong>sekarang</strong> ke <strong>rekening temanku</strong>!&rdquo;</em>
+          </>
+        )}
+      </p>
+      <p class="worksheet-p">
+        {isEn
+          ? 'Discuss: Which 2 phrases push people to panic and skip verifying?'
+          : 'Diskusi: Apa 2 kata yang membuat orang panik dan lupa mengecek fakta?'}
+      </p>
+      <div class="worksheet-write-line"></div>
+      <p class="worksheet-p-tight">
+        <strong>
+          {isEn
+            ? 'Family Safe-Word Practice (agree at home, never post online):'
+            : 'Latihan Kata Sandi Keluarga (isi di rumah, jangan diunggah):'}
+        </strong>
+      </p>
+      <div class="worksheet-write-line"></div>
+    </div>
+
+    <div class="worksheet-section">
+      <strong>
+        {isEn
+          ? 'Module 2: Word Guesser & 3C Rule (15 Min)'
+          : 'Modul 2: Mesin Tebak Kata & Aturan 3C (15 Menit)'}
+      </strong>
+      <p class="worksheet-p">
+        {isEn
+          ? 'Guess together: "Heavy rain fell all morning, so the market road became ______."'
+          : 'Tebak bersama: "Hari ini hujan deras, jalan ke pasar jadi ______."'}
+      </p>
+      <p class="worksheet-p">
+        {isEn
+          ? 'Then ask: "Who is the Regent of Fictional District X?" — should AI admit it does not know?'
+          : 'Lalu tanya: "Siapa nama bupati Desa Fiktif X?" — apakah AI harus mengaku tidak tahu?'}
+      </p>
+      <p class="worksheet-p">
+        <strong>
+          {isEn
+            ? 'Remember the 3C Rule: (1) Check Facts • (2) Check Sources • (3) Curb Personal Data.'
+            : 'Hafalkan Aturan 3C: (1) Cek Fakta • (2) Cek Sumber • (3) Cegah Data Pribadi.'}
+        </strong>
+      </p>
+    </div>
+
+    <div class="worksheet-section">
+      <strong>
+        {isEn
+          ? 'Module 3: R-T-S Prompt Formula for Shops & Study (15 Min)'
+          : 'Modul 3: Rumus S-T-G untuk Pesan Jualan & Belajar (15 Menit)'}
+      </strong>
+      <p class="worksheet-p">
+        {isEn ? (
+          <>Formula: <strong>Role</strong> + <strong>Task</strong> + <strong>Style</strong>.</>
+        ) : (
+          <>Rumus: <strong>Siapa</strong> + <strong>Tugas</strong> + <strong>Gaya Bahasa</strong>.</>
+        )}
+      </p>
+      <p class="worksheet-p">
+        {isEn
+          ? 'Write 1 clear prompt for a local business or study question:'
+          : 'Tuliskan 1 contoh permintaan jualan atau belajar:'}
+      </p>
+      <div class="worksheet-write-line"></div>
+      <div class="worksheet-write-line"></div>
+    </div>
+
+    <div class="worksheet-section page-break">
+      <strong>
+        {isEn
+          ? 'Facilitator Answer Key (Keep Hidden Until After Discussion)'
+          : 'Kunci Jawaban Fasilitator (Jangan Dibagikan Sebelum Diskusi)'}
+      </strong>
+      <ol class="worksheet-answers">
+        <li>
+          {isEn
+            ? 'Module 1 Case 1: Pause and call back on the relative’s saved number. Red flags: "right now" (forced urgency) & "my friend’s account" (unfamiliar bank account).'
+            : 'Modul 1 Kasus 1: Tahan dulu, telepon balik ke nomor lama keluarga. Tanda bahaya: sekarang (mendesak) & rekening temanku (rekening asing).'}
+        </li>
+        <li>
+          {isEn
+            ? 'Module 1 Case 2: Close fake cash-aid videos, verify with official offices/portals, and never share ID photos or OTP codes.'
+            : 'Modul 1 Kasus 2: Tutup video bansos palsu, cek ke kantor desa/RT/RW/situs resmi, jangan pernah kirim foto KTP atau OTP.'}
+        </li>
+        <li>
+          {isEn
+            ? 'Module 2: AI predicts words from statistical patterns, not lived reality. It can hallucinate facts and misclassify local produce like Salak when local data is missing.'
+            : 'Modul 2: AI menebak kata berdasarkan pola, bukan fakta nyata. Ia bisa mengarang (ngawur pede) dan salah mengenali buah lokal seperti Salak bila contohnya kurang.'}
+        </li>
+        <li>
+          {isEn
+            ? 'Module 3: For schoolwork, ask AI to explain the steps using everyday examples rather than copying the final answer.'
+            : 'Modul 3: Untuk PR sekolah, minta AI menjelaskan langkahnya dengan contoh sehari-hari, bukan menyalin jawaban akhir.'}
+        </li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

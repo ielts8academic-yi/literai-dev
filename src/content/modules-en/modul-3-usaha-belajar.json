@@ -1,0 +1,172 @@
+{
+  "id": "modul-3-usaha-belajar",
+  "slug": "usaha-belajar",
+  "route": "/en/quiz/usaha-belajar",
+  "track": "usaha-belajar",
+  "trackLabel": "Module 3 of 3",
+  "title": "How to Ask AI Clearly (Without Guesswork)",
+  "estimatedMinutes": 4,
+  "baseSizeKb": 150,
+  "printablePdfUrl": "/printable/modul-3-usaha-belajar-a4.pdf",
+  "ogMeta": {
+    "title": "How to Ask AI Clearly — Warga Melek AI",
+    "description": "Practice writing clear prompts for small businesses, study help, and export a lightweight certificate offline.",
+    "imagePath": "/og/modul-1.png"
+  },
+  "cards": [
+    {
+      "id": "m3-c1-need-picker",
+      "type": "story",
+      "variant": "need_picker",
+      "headline": "Which everyday task would you like AI to help with?",
+      "body": "Pick one goal closest to your daily routine:",
+      "needOptions": [
+        {
+          "id": "warung",
+          "label": "Small Shop / Farm Produce",
+          "desc": "WhatsApp promos & daily stock updates",
+          "icon": "warung",
+          "tip": "State what you sell, who your buyers are, and your preferred friendly tone."
+        },
+        {
+          "id": "belajar",
+          "label": "Studying / School Homework",
+          "desc": "Step-by-step explanations with daily examples",
+          "icon": "belajar",
+          "tip": "Ask AI to explain the method first instead of copying the final answer."
+        },
+        {
+          "id": "surat",
+          "label": "Community Notices & Letters",
+          "desc": "Neighborhood clean-up or meeting invites",
+          "icon": "surat",
+          "tip": "Never type citizen ID numbers or private contact details into any AI chat."
+        }
+      ],
+      "ctaLabel": "Compare Vague vs. Clear Prompts",
+      "facilitatorNote": "Ask for a show of hands: who wants AI help for small business, studying, or community notices?"
+    },
+    {
+      "id": "m3-c2-comparison",
+      "type": "story",
+      "variant": "comparison",
+      "headline": "Vague Prompt vs. Clear Prompt",
+      "body": "Compare these two examples — works 100% offline with zero data:",
+      "comparison": {
+        "vagueTitle": "Vague",
+        "vaguePrompt": "Write an ad for banana chips.",
+        "vagueOutput": "Buy tasty crispy banana chips today. Affordable price.",
+        "vagueCritique": "Stiff and generic — sounds identical to every other seller.",
+        "clearTitle": "Clear (R-T-S)",
+        "clearFormula": "Role + Task + Style",
+        "clearPrompt": "I run a homemade banana chip stall. Write a short WhatsApp message for neighbors to try a Rp 10,000 pack in a warm, friendly tone.",
+        "clearOutput": "Hi neighbors! Freshly fried thin, crispy banana chips are ready for afternoon tea. Rp 10,000/pack with nearby home drop-off. Reply to reserve yours!"
+      },
+      "ctaLabel": "Try the Offline Prompt Sandbox",
+      "facilitatorNote": "Repeat the R-T-S formula together: Role (who we are), Task (what we need), Style (tone).",
+      "glossary": [
+        {
+          "term": "Prompt",
+          "note": "The written instruction or request you give an AI tool to guide its response."
+        }
+      ]
+    },
+    {
+      "id": "m3-c3-sandbox",
+      "type": "prompt_sandbox",
+      "headline": "Offline Prompt Sandbox (0 KB Data)",
+      "instruction": "Tap 3 rows below to build a ready-to-copy prompt and preview the output:",
+      "formulaHint": "R-T-S Formula: Role + Task + Style",
+      "rows": {
+        "productLabel": "1. What are you selling?",
+        "product": ["Banana Chips", "Fresh Fish", "Garden Produce"],
+        "audienceLabel": "2. Who is buying?",
+        "audience": ["Neighbor WA Group", "Market Shoppers"],
+        "toneLabel": "3. Preferred tone?",
+        "tone": ["Warm & Friendly", "Short WA Status"]
+      },
+      "precomputedOutputs": {
+        "0-0-0": {
+          "promptText": "I sell homemade banana chips. Write a warm, casual WhatsApp group message for neighbors highlighting crispiness for afternoon snacks.",
+          "resultText": "Hello neighbors, fresh batch of crispy homemade banana chips just came off the stove! Light, crunchy, and great with afternoon coffee. Limited packs today — reply here to reserve!"
+        },
+        "0-0-1": {
+          "promptText": "I sell banana chips. Write 2 short sentences for a WhatsApp Status targeting nearby neighbors with price and how to order.",
+          "resultText": "Fresh crispy banana chips ready! Rp 10,000/pack, nearby delivery available. Message now before today's batch sells out."
+        },
+        "0-1-0": {
+          "promptText": "I sell banana chips at the local market. Write a friendly invitation for market shoppers to stop by and taste a sample.",
+          "resultText": "Good morning! Looking for a crunchy family snack? Drop by our banana chip stall — fried fresh this morning, free taste sample before you buy!"
+        },
+        "0-1-1": {
+          "promptText": "I run a market stall selling banana chips. Write a brief WhatsApp Status announcing morning stall stock.",
+          "resultText": "Banana chips stocked at the market stall this morning! Rp 10,000/pack, bundle 3 and save. Come visit!"
+        },
+        "1-0-0": {
+          "promptText": "I sell fresh morning-catch fish. Write a friendly WhatsApp message for neighbors so they can reserve before noon.",
+          "resultText": "Hi everyone, fresh morning catch just landed! Firm flesh, clear eyes, cleaned free on request. Reply before noon if you want some for lunch!"
+        },
+        "1-0-1": {
+          "promptText": "I sell fresh fish. Write a concise WhatsApp Status for neighbors needing dinner ingredients today.",
+          "resultText": "Fresh fish just arrived this morning! Free cleaning and nearby drop-off. Send a message to hold your order."
+        },
+        "1-1-0": {
+          "promptText": "I am a market fish vendor. Write a friendly note for regular market buyers about this morning's catch.",
+          "resultText": "Good morning regular customers! Today's dawn catch is fresh on ice — come early for the widest pick of sizes for family meals."
+        },
+        "1-1-1": {
+          "promptText": "I sell fish at the local market. Write a short WhatsApp Status announcing today's fresh stock.",
+          "resultText": "Fresh dawn-catch fish now at the market stall! Fair prices, top quality. Stop by early!"
+        },
+        "2-0-0": {
+          "promptText": "I am a smallholder farmer selling fresh garden vegetables and chilies. Write a warm WhatsApp message for neighbors.",
+          "resultText": "Good morning neighbors! Just harvested fresh greens, bananas, and chilies straight from our garden. Need ingredients for today's cooking? Pick up or I can drop by."
+        },
+        "2-0-1": {
+          "promptText": "I sell homegrown garden produce. Write 2 short WhatsApp Status lines for nearby neighbors.",
+          "resultText": "Fresh garden harvest picked this morning! Limited baskets available — chat now to reserve before midday."
+        },
+        "2-1-0": {
+          "promptText": "I am a farmer selling fresh produce at the market. Write a welcoming pitch for market shoppers.",
+          "resultText": "Stop by our table! Crisp greens, bananas, and spices picked at dawn so they stay sweet and fresh longer in your kitchen."
+        },
+        "2-1-1": {
+          "promptText": "I sell garden produce at the market. Write a quick WhatsApp Status update for morning shoppers.",
+          "resultText": "Fresh farm harvest now at the market! Straight from the grower at fair prices. Come early!"
+        }
+      },
+      "facilitatorNote": "Challenge one volunteer to pick a combination and read the generated message aloud in their own local voice."
+    },
+    {
+      "id": "m3-c4-ethics",
+      "type": "choice_quiz",
+      "countsTowardScore": false,
+      "headline": "Ethical Study & Schoolwork",
+      "prompt": "When a student uses AI for homework, which habit actually builds real skills?",
+      "options": [
+        {
+          "id": "copy",
+          "label": "Ask for the final answer and copy it verbatim",
+          "isCorrect": false,
+          "feedback": "Blindly copying leaves students stuck during exams and risks copying AI hallucinations."
+        },
+        {
+          "id": "learn",
+          "label": "Ask AI to explain steps with everyday examples, then solve independently",
+          "isCorrect": true,
+          "feedback": "Exactly! AI works best as a study coach — keeping human reasoning in charge."
+        }
+      ],
+      "facilitatorNote": "Ask parents and teachers: how can we check whether a student truly understood the homework?"
+    }
+  ],
+  "resultCard": {
+    "mode": "badge_export",
+    "headline": "Warga Melek AI Certificate",
+    "subcopy": "Your optional nickname is used only to draw this image on your device. Nothing is sent online.",
+    "primaryCta": "Save Image",
+    "secondaryCta": "Share on WhatsApp",
+    "facilitatorLinkLabel": "Group Mode / Printable A4 PDF",
+    "shareTextTemplate": "I completed all 3 Warga Melek AI modules (scam defense, how AI works, and practical prompting). Try it free & offline at https://literaid.pages.dev/en/quiz"
+  }
+}

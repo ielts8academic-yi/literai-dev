@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath, type Locale } from '../lib/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const activePath = localizePath('/articles', lang);
+
+const entries = (await getCollection('articles', ({ data }) => data.lang === lang)).sort((a, b) =>
+  b.data.publishDate.localeCompare(a.data.publishDate)
+);
+
+const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat(isEn ? 'en-US' : 'id-ID', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date(`${iso}T00:00:00Z`));
+---
+
+<BaseLayout
+  title={isEn ? 'Articles — AI Safety & Literacy Briefings | Warga Melek AI' : 'Artikel — Bacaan Keamanan & Literasi AI | Warga Melek AI'}
+  description={
+    isEn
+      ? 'Concise, source-backed articles on AI voice-cloning scams, Indonesia PP TUNAS child digital safety, 3T offline inclusion, and practical prompting.'
+      : 'Artikel ringkas berbasis sumber resmi tentang penipuan kloning suara AI, PP TUNAS, inklusi literasi AI daerah 3T, dan panduan UMKM/pelajar.'
+  }
+  activePath={activePath}
+  lang={lang}
+>
+  <header>
+    <p class="eyebrow">{isEn ? 'Articles & Briefings' : 'Artikel & Panduan Ringkas'}</p>
+    <h1 class="page-title">
+      {isEn ? 'Clear Reading on AI in Everyday Life' : 'Bacaan Jernih tentang AI Sehari-hari'}
+    </h1>
+    <p class="page-lead">
+      {isEn
+        ? 'Lightweight, source-cited explainers grounded in Indonesian regulatory advisories (Komdigi, OJK, PP TUNAS) and practical grassroots literacy.'
+        : 'Tulisan hemat kuota berbasis rujukan resmi (Komdigi, OJK, PP TUNAS) serta pengalaman literasi akar rumput di Indonesia.'}
+    </p>
+  </header>
+
+  <div class="article-feed">
+    {entries.map((entry) => (
+      <article class="article-row">
+        <div class="card-meta-row">
+          <span class="meta-tag is-teal">{entry.data.category}</span>
+          <time datetime={entry.data.publishDate} class="tabular">
+            {formatDate(entry.data.publishDate)}
+          </time>
+          <span class="tabular">
+            {entry.data.readingMinutes} {isEn ? 'min read' : 'menit baca'}
+          </span>
+        </div>
+        <h2>
+          <a href={localizePath(`/articles/${entry.data.articleSlug}`, lang)} class="article-row-link">
+            {entry.data.title}
+          </a>
+        </h2>
+        <p class="article-summary">{entry.data.summary}</p>
+        <div>
+          <a href={localizePath(`/articles/${entry.data.articleSlug}`, lang)} class="inline-action-link">
+            {isEn ? 'Read article' : 'Baca selengkapnya'} &#8594;
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

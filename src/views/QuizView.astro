@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ModuleRunner } from '../components/ModuleRunner';
+import { getModules } from '../lib/modules/registry';
+import { localizePath, type Locale } from '../lib/i18n/ui';
+import type { LearningModule } from '../types/curriculum';
+
+interface Props {
+  lang: Locale;
+  activeSlug: string;
+  activePath: string;
+  canonicalPath?: string;
+}
+
+const { lang, activeSlug, activePath, canonicalPath } = Astro.props;
+const isEn = lang === 'en';
+const modules = getModules(lang);
+const activeModule: LearningModule =
+  modules.find((m) => m.slug === activeSlug) ?? modules[0];
+
+const moduleRouteFor = (mod: LearningModule) => {
+  if (mod.slug === 'anti-tipu') return localizePath('/quiz', lang);
+  return localizePath(`/quiz/${mod.slug}`, lang);
+};
+
+const shortLabel: Record<string, { id: string; en: string }> = {
+  'anti-tipu': { id: 'Asli atau Tipuan AI?', en: 'Real or AI Scam?' },
+  'cara-kerja-ai': { id: 'Kenapa AI Bisa Ngawur?', en: 'Why AI Hallucinates' },
+  'usaha-belajar': { id: 'Minta Tolong ke AI', en: 'Clear AI Prompting' },
+};
+---
+
+<BaseLayout
+  title={activeModule.ogMeta.title}
+  description={activeModule.ogMeta.description}
+  ogImage={activeModule.ogMeta.imagePath}
+  activePath={activePath}
+  canonicalPath={canonicalPath}
+  lang={lang}
+  trustText={
+    isEn
+      ? `Low-Data: ~${activeModule.baseSizeKb} KB • Zero Login • 100% Offline Simulators`
+      : `Hemat Kuota: ~${activeModule.baseSizeKb} KB • Tanpa Daftar • 100% Simulasi Offline`
+  }
+>
+  <header class="quiz-hub-header no-print">
+    <p class="eyebrow">{isEn ? 'Interactive Quiz — All 3 Modules' : 'Kuis Interaktif — Seluruh 3 Modul'}</p>
+    <h1 class="page-title">
+      {isEn ? 'Test Your AI Readiness' : 'Uji Kesiapan Hadapi AI'}
+    </h1>
+    <p class="page-lead">
+      {isEn
+        ? 'Switch freely across all three interactive modules below. Every simulator runs locally on your device with zero login.'
+        : 'Pilih salah satu dari tiga modul interaktif di bawah ini. Seluruh simulasi berjalan 100% lokal di perangkatmu tanpa akun.'}
+    </p>
+
+    <nav
+      class="quiz-module-nav"
+      aria-label={isEn ? 'Select quiz module' : 'Pilih modul kuis'}
+    >
+      {modules.map((mod, idx) => {
+        const isActive = mod.slug === activeModule.slug;
+        const href = moduleRouteFor(mod);
+        const label = shortLabel[mod.slug]?.[lang] ?? mod.title;
+        return (
+          <a
+            href={href}
+            class={`quiz-tab ${isActive ? 'is-active' : ''}`}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            <span class="quiz-tab-text">
+              <span class="quiz-tab-kicker">
+                {isEn ? `Module ${idx + 1}` : `Modul ${idx + 1}`}
+              </span>
+              <span class="quiz-tab-title">{label}</span>
+            </span>
+            <span class="quiz-tab-badge">
+              ~{mod.estimatedMinutes} {isEn ? 'min' : 'mnt'}
+            </span>
+          </a>
+        );
+      })}
+    </nav>
+  </header>
+
+  <ModuleRunner client:load moduleData={activeModule} lang={lang} />
+</BaseLayout>

@@ -1,0 +1,81 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath, type Locale } from '../lib/i18n/ui';
+
+interface Props {
+  lang: Locale;
+  entry: CollectionEntry<'articles'>;
+}
+
+const { lang, entry } = Astro.props;
+const isEn = lang === 'en';
+const { Content } = await render(entry);
+const activePath = localizePath(`/articles/${entry.data.articleSlug}`, lang);
+
+const formattedDate = new Intl.DateTimeFormat(isEn ? 'en-US' : 'id-ID', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(new Date(`${entry.data.publishDate}T00:00:00Z`));
+---
+
+<BaseLayout
+  title={`${entry.data.title} — Warga Melek AI`}
+  description={entry.data.summary}
+  activePath={activePath}
+  lang={lang}
+>
+  <p class="breadcrumb">
+    <a href={localizePath('/articles', lang)}>
+      &#8592; {isEn ? 'Back to All Articles' : 'Kembali ke Daftar Artikel'}
+    </a>
+  </p>
+
+  <article>
+    <header class="article-header">
+      <div class="card-meta-row card-meta-row-spaced">
+        <span class="meta-tag is-teal">{entry.data.category}</span>
+        <time datetime={entry.data.publishDate} class="tabular">{formattedDate}</time>
+        <span class="tabular">
+          {entry.data.readingMinutes} {isEn ? 'min read' : 'menit baca'}
+        </span>
+      </div>
+      <h1 class="page-title">{entry.data.title}</h1>
+      <p class="page-lead">{entry.data.summary}</p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {entry.data.sources.length > 0 && (
+      <aside class="sources-box" aria-label={isEn ? 'Sources and references' : 'Sumber dan referensi'}>
+        <h2>{isEn ? 'Sources & References' : 'Sumber & Referensi'}</h2>
+        <ul>
+          {entry.data.sources.map((src) => (
+            <li>
+              <a href={src.url} target="_blank" rel="noopener noreferrer">
+                {src.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+
+    <aside class="course-cta-box course-cta-box-spaced">
+      <div>
+        <h2>{isEn ? 'Put this knowledge into practice' : 'Latih pemahamanmu langsung'}</h2>
+        <p>
+          {isEn
+            ? 'Run the offline interactive quiz — takes 1–4 minutes with instant explanations.'
+            : 'Coba simulasi interaktif tanpa sinyal — cukup 1–4 menit dengan pembahasan langsung.'}
+        </p>
+      </div>
+      <a href={entry.data.relatedQuizHref} class="btn btn-light">
+        {entry.data.relatedQuizLabel}
+      </a>
+    </aside>
+  </article>
+</BaseLayout>

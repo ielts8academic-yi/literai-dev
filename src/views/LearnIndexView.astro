@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COURSES } from '../content/courses/courses';
+import { localizePath, type Locale } from '../lib/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const activePath = localizePath('/learn', lang);
+---
+
+<BaseLayout
+  title={isEn ? 'Learn — Free Offline AI Literacy Courses | Warga Melek AI' : 'Belajar — Kursus Literasi AI Gratis & Offline | Warga Melek AI'}
+  description={
+    isEn
+      ? 'Four structured, self-paced AI literacy courses covering scam defense, how AI works, practical prompting, and 3T workshop facilitation.'
+      : 'Empat kursus mandiri literasi AI yang terstruktur: keamanan anti-tipu, cara kerja AI, rumus perintah S-T-G, dan panduan fasilitator 3T.'
+  }
+  activePath={activePath}
+  lang={lang}
+  widePage={true}
+>
+  <header class="quiz-hub-header">
+    <p class="eyebrow">{isEn ? 'Self-Paced Courses' : 'Kursus Mandiri'}</p>
+    <h1 class="page-title">
+      {isEn ? 'Structured AI Literacy Courses' : 'Kursus Terstruktur Literasi AI'}
+    </h1>
+    <p class="page-lead">
+      {isEn
+        ? 'Short, jargon-free reading courses built for slow connections and everyday Indonesian life. Finish any course and verify your understanding in the Quiz section.'
+        : 'Kursus bacaan singkat berbahasa sehari-hari untuk koneksi terbatas dan kebutuhan nyata di Indonesia. Setelah membaca, uji pemahamanmu di menu Kuis.'}
+    </p>
+  </header>
+
+  <div class="editorial-grid-2">
+    {COURSES.map((course) => {
+      const courseLessons = course.lessons[lang];
+      const courseHref = localizePath(`/learn/${course.slug}`, lang);
+      return (
+        <article class="surface-card">
+          <div class="card-meta-row">
+            <span class="course-index">
+              {isEn ? `COURSE ${course.index}` : `KURSUS ${course.index}`}
+            </span>
+            <span class="meta-tag">{course.level[lang]}</span>
+            <span class="tabular">
+              {courseLessons.length} {isEn ? 'lessons' : 'pelajaran'} · {course.totalMinutes}{' '}
+              {isEn ? 'min' : 'menit'}
+            </span>
+          </div>
+
+          <h2>{course.title[lang]}</h2>
+          <p>{course.summary[lang]}</p>
+
+          <p class="pack-meta">
+            <strong>{isEn ? 'For:' : 'Cocok untuk:'}</strong> {course.audience[lang]}
+          </p>
+
+          <ol class="course-outline-list">
+            {courseLessons.map((lesson) => (
+              <li>{lesson.title}</li>
+            ))}
+          </ol>
+
+          <div class="card-footer-action">
+            <a href={courseHref} class="btn btn-primary btn-block">
+              {isEn ? `Open Course ${course.index}` : `Mulai Kursus ${course.index}`}
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</BaseLayout>

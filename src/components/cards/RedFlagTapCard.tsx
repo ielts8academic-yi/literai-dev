@@ -1,11 +1,13 @@
 import { useState } from 'preact/hooks';
 import type { RedFlagTapCard as RedFlagTapCardType } from '../../types/curriculum';
+import type { Locale } from '../../lib/i18n/ui';
 
 interface RedFlagTapCardProps {
   card: RedFlagTapCardType;
   linkedQuizWasCorrect?: boolean;
   alreadySolved?: boolean;
   facilitatorMode: boolean;
+  lang?: Locale;
   onSolved: () => void;
   onNext: () => void;
 }
@@ -15,11 +17,13 @@ export function RedFlagTapCard({
   linkedQuizWasCorrect,
   alreadySolved = false,
   facilitatorMode,
+  lang = 'id',
   onSolved,
   onNext,
 }: RedFlagTapCardProps) {
   const [tapped, setTapped] = useState<Record<number, boolean>>({});
   const [revealAll, setRevealAll] = useState(false);
+  const isEn = lang === 'en';
 
   const redFlagIndices = card.messageSegments
     .map((s, idx) => (s.isRedFlag ? idx : -1))
@@ -51,7 +55,15 @@ export function RedFlagTapCard({
 
       <h2 class="card-heading">{card.instruction}</h2>
       <p class="tap-counter">
-        Ditemukan: <strong>{foundCount}</strong> dari {card.requiredTaps} tanda bahaya
+        {isEn ? (
+          <>
+            Found: <strong>{foundCount}</strong> of {card.requiredTaps} red flags
+          </>
+        ) : (
+          <>
+            Ditemukan: <strong>{foundCount}</strong> dari {card.requiredTaps} tanda bahaya
+          </>
+        )}
       </p>
 
       <div class="wa-bubble wa-bubble-tap">
@@ -101,13 +113,13 @@ export function RedFlagTapCard({
             if (!alreadySolved) onSolved();
           }}
         >
-          Tampilkan Semua Tanda Bahaya
+          {isEn ? 'Reveal All Red Flags' : 'Tampilkan Semua Tanda Bahaya'}
         </button>
       )}
 
       {solved && (
         <button type="button" class="btn btn-primary btn-block cta-spaced" onClick={onNext}>
-          Lanjut Kasus 2
+          {isEn ? 'Continue to Case 2' : 'Lanjut Kasus 2'}
         </button>
       )}
     </div>

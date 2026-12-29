@@ -1,14 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { LearningModule, ModuleCard } from '../types/curriculum';
-import { StoryCardView } from './cards/StoryCardView';
-import { ChoiceQuizCard } from './cards/ChoiceQuizCard';
-import { RedFlagTapCard } from './cards/RedFlagTapCard';
-import { WordPredictorCard } from './cards/WordPredictorCard';
-import { BiasRobotCard } from './cards/BiasRobotCard';
-import { PromptSandboxCard } from './cards/PromptSandboxCard';
-import { FamilyPasswordCard } from './cards/FamilyPasswordCard';
-import { OfflineSaveBanner } from './OfflineSaveBanner';
-import { ShareBadgeModal } from './ShareBadgeModal';
+import type { Locale } from '../lib/i18n/ui';
+import { ModuleCardSwitch, type QuizAnswerState } from './ModuleCardSwitch';
+import { ModuleResultScreen } from './ModuleResultScreen';
 import {
   attachUniversalSyncListeners,
   saveLocalCompletion,
@@ -16,15 +10,15 @@ import {
 
 interface ModuleRunnerProps {
   moduleData: LearningModule;
+  lang?: Locale;
 }
 
-export function ModuleRunner({ moduleData }: ModuleRunnerProps) {
-  const totalScreens = moduleData.cards.length + 1; // +1 for Result screen
+export function ModuleRunner({ moduleData, lang = 'id' }: ModuleRunnerProps) {
+  const isEn = lang === 'en';
+  const totalScreens = moduleData.cards.length + 1;
   const [step, setStep] = useState(0);
   const [facilitatorMode, setFacilitatorMode] = useState(false);
-  const [answers, setAnswers] = useState<
-    Record<string, { optionId: string; isCorrect: boolean }>
-  >({});
+  const [answers, setAnswers] = useState<Record<string, QuizAnswerState>>({});
   const [solvedRedFlags, setSolvedRedFlags] = useState<Record<string, boolean>>({});
   const savedOnceRef = useRef(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -68,18 +62,14 @@ export function ModuleRunner({ moduleData }: ModuleRunnerProps) {
   );
   const maxScore = scoredCards.length;
   const currentScore = scoredCards.reduce((sum, c) => {
-    if (c.type === 'choice_quiz') {
-      return sum + (answers[c.id]?.isCorrect ? 1 : 0);
-    }
-    if (c.type === 'redflag_tap') {
-      return sum + (solvedRedFlags[c.id] ? 1 : 0);
-    }
+    if (c.type === 'choice_quiz') return sum + (answers[c.id]?.isCorrect ? 1 : 0);
+    if (c.type === 'redflag_tap') return sum + (solvedRedFlags[c.id] ? 1 : 0);
     return sum;
   }, 0);
 
   const isResultScreen = step >= moduleData.cards.length;
   const activeCard: ModuleCard | undefined = moduleData.cards[step];
-  const progressPct = Math.round(((step + 1) / totalScreens) * 100);
+  const progressRatio = (step + 1) / totalScreens;
 
   useEffect(() => {
     if (isResultScreen && !savedOnceRef.current) {
@@ -114,15 +104,12 @@ export function ModuleRunner({ moduleData }: ModuleRunnerProps) {
     const dx = t.clientX - start.x;
     const dy = Math.abs(t.clientY - start.y);
     if (Math.abs(dx) < 70 || dy > 50) return;
-    if (dx > 0 && step > 0) {
-      goBack();
-    }
+    if (dx > 0 && step > 0) goBack();
   }
 
-  const shareText = moduleData.resultCard.shareTextTemplate
-    .replace('{score}', String(currentScore))
-    .replace('{max}', String(maxScore || 3));
-  const waShareUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+  const stepLabel = isEn
+    ? `Step ${step + 1} of ${totalScreens}`
+    : `Langkah ${step + 1} dari ${totalScreens}`;
 
   return (
     <section
@@ -131,10 +118,14 @@ export function ModuleRunner({ moduleData }: ModuleRunnerProps) {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
+      <p class="sr-only" role="status" aria-live="polite">
+        {stepLabel}
+      </p>
+
       <div class="runner-toolbar no-print">
         <div class="runner-meta">
           <span class="module-kicker">{moduleData.trackLabel}</span>
-          <h1 class="module-title">{moduleData.title}</h1>
+          <h2 class="module-title">{moduleData.title}</h2>
         </div>
         <button
           type="button"
@@ -142,13 +133,22 @@ export function ModuleRunner({ moduleData }: ModuleRunnerProps) {
           aria-pressed={facilitatorMode}
           onClick={() => setFacilitatorMode((m) => !m)}
         >
-          {facilitatorMode ? 'Mode Bareng: ON' : 'Mode Bareng'}
+          {facilitatorMode
+            ? isEn
+              ? 'Group Mode: ON'
+              : 'Mode Bareng: ON'
+            : isEn
+            ? 'Group Mode'
+            : 'Mode Bareng'}
         </button>
       </div>
 
-      <div class="progress-wrap no-print" aria-label={`Langkah ${step + 1} dari ${totalScreens}`}>
+      <div class="progress-wrap no-print" aria-label={stepLabel}>
         <div class="progress-track">
-          <div class="progress-fill" style={{ width: `${progressPct}%` }} />
+          <div
+            class="progress-fill"
+            style={{ transform: `scaleX(${progressRatio})` }}
+          />
         </div>
         <span class="progress-text">
           {step + 1}/{totalScreens}
@@ -157,180 +157,56 @@ export function ModuleRunner({ moduleData }: ModuleRunnerProps) {
 
       {facilitatorMode && (
         <div class="fac-banner no-print" role="note">
-          <strong>Mode Fasilitator aktif:</strong> Teks diperbesar dan jawaban kuis disembunyikan
-          sampai diketuk.{' '}
+          <strong>{isEn ? 'Facilitator Mode active:' : 'Mode Fasilitator aktif:'}</strong>{' '}
+          {isEn
+            ? 'Text is enlarged and quiz answers stay hidden until tapped.'
+            : 'Teks diperbesar dan jawaban kuis disembunyikan sampai diketuk.'}{' '}
           <button type="button" class="text-link-btn" onClick={() => window.print()}>
-            Cetak Lembar A4
+            {isEn ? 'Print A4 Sheet' : 'Cetak Lembar A4'}
           </button>
         </div>
       )}
 
       <article class="stage-card">
         {!isResultScreen && activeCard && (
-          <>
-            {activeCard.type === 'story' && (
-              <StoryCardView
-                card={activeCard}
-                facilitatorMode={facilitatorMode}
-                onAdvance={goNext}
-              />
-            )}
-
-            {activeCard.type === 'choice_quiz' && (
-              <ChoiceQuizCard
-                card={activeCard}
-                selectedOptionId={answers[activeCard.id]?.optionId}
-                facilitatorMode={facilitatorMode}
-                audioPack={moduleData.audioPack}
-                audioComingSoonNote={moduleData.audioComingSoonNote}
-                onSelect={(optionId, isCorrect) =>
-                  setAnswers((prev) => ({
-                    ...prev,
-                    [activeCard.id]: { optionId, isCorrect },
-                  }))
-                }
-                onNext={goNext}
-              />
-            )}
-
-            {activeCard.type === 'redflag_tap' && (
-              <RedFlagTapCard
-                card={activeCard}
-                linkedQuizWasCorrect={
-                  activeCard.linkedQuizCardId
-                    ? answers[activeCard.linkedQuizCardId]?.isCorrect
-                    : undefined
-                }
-                alreadySolved={Boolean(solvedRedFlags[activeCard.id])}
-                facilitatorMode={facilitatorMode}
-                onSolved={() =>
-                  setSolvedRedFlags((prev) => ({ ...prev, [activeCard.id]: true }))
-                }
-                onNext={goNext}
-              />
-            )}
-
-            {activeCard.type === 'word_predictor' && (
-              <WordPredictorCard
-                card={activeCard}
-                facilitatorMode={facilitatorMode}
-                onNext={goNext}
-              />
-            )}
-
-            {activeCard.type === 'bias_demo' && (
-              <BiasRobotCard card={activeCard} onNext={goNext} />
-            )}
-
-            {activeCard.type === 'prompt_sandbox' && (
-              <PromptSandboxCard card={activeCard} onNext={goNext} />
-            )}
-
-            {activeCard.type === 'family_password_local' && (
-              <FamilyPasswordCard card={activeCard} onNext={goNext} />
-            )}
-
-            {activeCard.glossary && activeCard.glossary.length > 0 && (
-              <div class="glossary-wrap no-print">
-                {activeCard.glossary.map((g) => (
-                  <details key={g.term} class="glossary-item">
-                    <summary class="glossary-summary">Arti istilah: {g.term}</summary>
-                    <p class="glossary-body">{g.note}</p>
-                  </details>
-                ))}
-              </div>
-            )}
-
-            {facilitatorMode && activeCard.facilitatorNote && (
-              <aside class="facilitator-note">
-                <strong>Catatan Fasilitator:</strong> {activeCard.facilitatorNote}
-              </aside>
-            )}
-          </>
+          <ModuleCardSwitch
+            card={activeCard}
+            moduleData={moduleData}
+            lang={lang}
+            facilitatorMode={facilitatorMode}
+            answers={answers}
+            solvedRedFlags={solvedRedFlags}
+            onSelectAnswer={(cardId, optionId, isCorrect) =>
+              setAnswers((prev) => ({ ...prev, [cardId]: { optionId, isCorrect } }))
+            }
+            onSolveRedFlag={(cardId) =>
+              setSolvedRedFlags((prev) => ({ ...prev, [cardId]: true }))
+            }
+            onAdvance={goNext}
+          />
         )}
 
         {isResultScreen && (
-          <div class="card-body result-body">
-            {moduleData.resultCard.mode === 'score_viral' ? (
-              <>
-                <div class="score-emblem" aria-live="polite">
-                  {maxScore > 0 ? (
-                    <>
-                      <span class="score-label">Skor Kamu</span>
-                      <span class="score-value">
-                        {currentScore}/{maxScore}
-                      </span>
-                    </>
-                  ) : (
-                    <span class="score-value">Selesai</span>
-                  )}
-                </div>
-                <h2 class="card-heading center-text">
-                  {maxScore > 0
-                    ? `Skor Kamu: ${currentScore}/${maxScore} — ${moduleData.resultCard.headline}`
-                    : moduleData.resultCard.headline}
-                </h2>
-                <p class="card-text center-text">{moduleData.resultCard.subcopy}</p>
-
-                <OfflineSaveBanner ctaLabel={moduleData.resultCard.primaryCta} />
-
-                <a
-                  href={waShareUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-wa btn-block cta-spaced"
-                >
-                  {moduleData.resultCard.secondaryCta ?? 'Bagikan ke Grup Keluarga (WA)'}
-                </a>
-
-                {moduleData.resultCard.nextModuleHref && (
-                  <a
-                    href={moduleData.resultCard.nextModuleHref}
-                    class="btn btn-outline btn-block cta-spaced-sm"
-                  >
-                    {moduleData.resultCard.nextModuleLabel ?? 'Lanjut Modul Berikutnya'}
-                  </a>
-                )}
-
-                <div class="result-footer-links no-print">
-                  <a href={`/fasilitator?modul=${moduleData.slug}`}>
-                    {moduleData.resultCard.facilitatorLinkLabel ?? 'Mode Bareng / Cetak PDF A4'}
-                  </a>
-                  <a href={moduleData.printablePdfUrl} download>
-                    Unduh Lembar Cetak (PDF A4)
-                  </a>
-                </div>
-              </>
-            ) : (
-              <>
-                <h2 class="card-heading center-text">{moduleData.resultCard.headline}</h2>
-                <p class="card-text center-text">{moduleData.resultCard.subcopy}</p>
-                <ShareBadgeModal
-                  headlineText="Tuntas 3 Modul Warga Melek AI"
-                  scoreText="Siaga Tipuan • Paham AI • Siap Berkarya"
-                  shareText={shareText}
-                />
-                <div class="result-footer-links no-print">
-                  <a href={`/fasilitator?modul=${moduleData.slug}`}>
-                    {moduleData.resultCard.facilitatorLinkLabel ?? 'Mode Bareng / Cetak PDF A4'}
-                  </a>
-                  <a href="/">Ulangi dari Modul 1</a>
-                </div>
-              </>
-            )}
-          </div>
+          <ModuleResultScreen
+            moduleData={moduleData}
+            lang={lang}
+            currentScore={currentScore}
+            maxScore={maxScore}
+          />
         )}
       </article>
 
       <div class="step-controls no-print">
         {step > 0 ? (
           <button type="button" class="btn btn-ghost" onClick={goBack}>
-            Kembali
+            {isEn ? 'Back' : 'Kembali'}
           </button>
         ) : (
           <span />
         )}
-        <span class="kbd-hint">Tombol panah &#8592; / &#8594; untuk pindah langkah</span>
+        <span class="kbd-hint">
+          {isEn ? 'Use ← / → arrow keys to switch steps' : 'Tombol panah ← / → untuk pindah langkah'}
+        </span>
         <button
           type="button"
           class="btn btn-ghost"
@@ -339,7 +215,13 @@ export function ModuleRunner({ moduleData }: ModuleRunnerProps) {
             savedOnceRef.current = false;
           }}
         >
-          {isResultScreen ? 'Ulangi Modul' : 'Mulai Ulang'}
+          {isResultScreen
+            ? isEn
+              ? 'Retake Module'
+              : 'Ulangi Modul'
+            : isEn
+            ? 'Start Over'
+            : 'Mulai Ulang'}
         </button>
       </div>
     </section>

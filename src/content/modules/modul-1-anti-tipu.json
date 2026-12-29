@@ -1,7 +1,7 @@
 {
   "id": "modul-1-anti-tipu",
   "slug": "anti-tipu",
-  "route": "/",
+  "route": "/quiz",
   "track": "warga-aman",
   "trackLabel": "Modul 1 dari 3",
   "title": "Asli atau Tipuan AI?",
@@ -145,9 +145,9 @@
     "subcopy": "Simpan modul ini supaya bisa dibuka kapan saja tanpa kuota, dan ajak keluarga ikut tes 1 menit ini.",
     "primaryCta": "Simpan Offline (1,2 MB) — Buka Kapan Saja Tanpa Kuota",
     "secondaryCta": "Kirim Tes Ini ke Grup Keluarga (WA)",
-    "nextModuleHref": "/modul/cara-kerja-ai",
+    "nextModuleHref": "/quiz/cara-kerja-ai",
     "nextModuleLabel": "Lanjut Modul 2: Kenapa AI Bisa Ngawur?",
     "facilitatorLinkLabel": "Mode Bareng / Cetak PDF A4",
-    "shareTextTemplate": "Aku dapat skor {score}/{max} di Tes Anti-Tipu AI! Coba cek apakah keluargamu bisa bedakan suara asli vs penipu AI di sini (gratis, hemat kuota, tanpa daftar): https://literaid.pages.dev/"
+    "shareTextTemplate": "Aku dapat skor {score}/{max} di Tes Anti-Tipu AI! Coba cek apakah keluargamu bisa bedakan suara asli vs penipu AI di sini (gratis, hemat kuota, tanpa daftar): https://literaid.pages.dev/quiz"
   }
 }

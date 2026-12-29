@@ -1,17 +1,25 @@
 import { useState } from 'preact/hooks';
 import type { StoryCard } from '../../types/curriculum';
+import type { Locale } from '../../lib/i18n/ui';
 import { InlineIllustration } from '../InlineIllustrations';
 
 interface StoryCardViewProps {
   card: StoryCard;
   facilitatorMode: boolean;
+  lang?: Locale;
   onAdvance: () => void;
 }
 
-export function StoryCardView({ card, facilitatorMode, onAdvance }: StoryCardViewProps) {
+export function StoryCardView({
+  card,
+  facilitatorMode,
+  lang = 'id',
+  onAdvance,
+}: StoryCardViewProps) {
   const [checked, setChecked] = useState<Record<number, boolean>>({});
   const [selectedNeed, setSelectedNeed] = useState<string | null>(null);
   const [compareTab, setCompareTab] = useState<'vague' | 'clear'>('vague');
+  const isEn = lang === 'en';
 
   const toggleCheck = (idx: number) => {
     setChecked((prev) => ({ ...prev, [idx]: !prev[idx] }));
@@ -24,10 +32,10 @@ export function StoryCardView({ card, facilitatorMode, onAdvance }: StoryCardVie
       <h2 class="card-heading">{card.headline}</h2>
       <p class="card-text">{card.body}</p>
 
-      {card.svgAssetId && <InlineIllustration assetId={card.svgAssetId} />}
+      {card.svgAssetId && <InlineIllustration assetId={card.svgAssetId} lang={lang} />}
 
       {card.variant === 'checklist' && card.checklist && (
-        <ul class="checklist" aria-label="Daftar aturan 3C">
+        <ul class="checklist" aria-label={isEn ? '3C rules checklist' : 'Daftar aturan 3C'}>
           {card.checklist.map((item, idx) => {
             const isChecked = Boolean(checked[idx]);
             return (
@@ -76,7 +84,7 @@ export function StoryCardView({ card, facilitatorMode, onAdvance }: StoryCardVie
           })}
           {activeNeed && (
             <div class="feedback-box is-ok" role="status">
-              <strong>Tips cepat:</strong> {activeNeed.tip}
+              <strong>{isEn ? 'Quick tip:' : 'Tips cepat:'}</strong> {activeNeed.tip}
             </div>
           )}
         </div>
@@ -84,7 +92,7 @@ export function StoryCardView({ card, facilitatorMode, onAdvance }: StoryCardVie
 
       {card.variant === 'comparison' && card.comparison && (
         <div class="compare-wrap">
-          <div class="tab-bar" role="tablist" aria-label="Perbandingan perintah AI">
+          <div class="tab-bar" role="tablist" aria-label={isEn ? 'AI prompt comparison' : 'Perbandingan perintah AI'}>
             <button
               type="button"
               role="tab"
@@ -112,11 +120,11 @@ export function StoryCardView({ card, facilitatorMode, onAdvance }: StoryCardVie
             >
               <p class="compare-col-title">{card.comparison.vagueTitle}</p>
               <div class="mini-block">
-                <span class="mini-label">Perintah</span>
+                <span class="mini-label">{isEn ? 'Prompt' : 'Perintah'}</span>
                 <p>{card.comparison.vaguePrompt}</p>
               </div>
               <div class="mini-block is-result">
-                <span class="mini-label">Hasil AI</span>
+                <span class="mini-label">{isEn ? 'AI Output' : 'Hasil AI'}</span>
                 <p>{card.comparison.vagueOutput}</p>
               </div>
               <p class="compare-note is-warn">{card.comparison.vagueCritique}</p>
@@ -129,11 +137,11 @@ export function StoryCardView({ card, facilitatorMode, onAdvance }: StoryCardVie
               <p class="compare-col-title is-good">{card.comparison.clearTitle}</p>
               <p class="formula-pill">{card.comparison.clearFormula}</p>
               <div class="mini-block">
-                <span class="mini-label">Perintah</span>
+                <span class="mini-label">{isEn ? 'Prompt' : 'Perintah'}</span>
                 <p>{card.comparison.clearPrompt}</p>
               </div>
               <div class="mini-block is-result is-good">
-                <span class="mini-label">Hasil AI</span>
+                <span class="mini-label">{isEn ? 'AI Output' : 'Hasil AI'}</span>
                 <p>{card.comparison.clearOutput}</p>
               </div>
             </div>
@@ -142,7 +150,11 @@ export function StoryCardView({ card, facilitatorMode, onAdvance }: StoryCardVie
       )}
 
       {facilitatorMode && card.variant === 'checklist' && card.checklist && (
-        <p class="print-only-tip">Ajak peserta menyebutkan contoh nyata untuk tiap aturan.</p>
+        <p class="print-only-tip">
+          {isEn
+            ? 'Ask participants to share one real-life example for each rule.'
+            : 'Ajak peserta menyebutkan contoh nyata untuk tiap aturan.'}
+        </p>
       )}
 
       {card.nextModuleHref ? (

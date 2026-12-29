@@ -8,7 +8,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   compressHTML: true,
   build: {
-    inlineStylesheets: 'always',
+    inlineStylesheets: 'never',
   },
   integrations: [
     preact(),
@@ -17,11 +17,12 @@ export default defineConfig({
       injectRegister: 'inline',
       manifest: false, // Served explicitly from public/manifest.webmanifest
       workbox: {
-        // Tier 0 ONLY: precache app shell (Module 1 at /) + core icons & manifest.
-        // Modules 2 & 3 (/modul/*), /packs/*, /audio/*, and /printable/* stay excluded
-        // from precache and are cached on explicit tap (Tier 1 / Tier 2) or first visit.
+        // Tier 0 ONLY: precache core landing shell (/) + primary Quiz entry (/quiz) + icons & manifest.
+        // Additional quiz modules, courses, articles, /en/*, /packs/*, /audio/*, and /printable/* stay
+        // excluded from precache and cache cleanly on explicit tap (Tier 1/2) or first visit.
         globPatterns: [
           'index.html',
+          'quiz/index.html',
           '404.html',
           'manifest.webmanifest',
           '_astro/*.{css,js}',
@@ -34,6 +35,12 @@ export default defineConfig({
           'og/**',
           'paket-offline-melek-ai.html',
           'modul/**',
+          'learn/**',
+          'articles/**',
+          'en/**',
+          'quiz/anti-tipu/**',
+          'quiz/cara-kerja-ai/**',
+          'quiz/usaha-belajar/**',
         ],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [
@@ -50,7 +57,14 @@ export default defineConfig({
           {
             // Tier 1: Matches cache name used by src/lib/offline/packManager.ts
             urlPattern: ({ url }) =>
+              url.pathname.startsWith('/quiz') ||
               url.pathname.startsWith('/modul/') ||
+              url.pathname.startsWith('/learn') ||
+              url.pathname.startsWith('/articles') ||
+              url.pathname.startsWith('/about') ||
+              url.pathname.startsWith('/career') ||
+              url.pathname.startsWith('/contact') ||
+              url.pathname.startsWith('/en') ||
               url.pathname.startsWith('/packs/') ||
               url.pathname === '/penyimpanan' ||
               url.pathname.startsWith('/penyimpanan/') ||
