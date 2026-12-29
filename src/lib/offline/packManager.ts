@@ -6,6 +6,7 @@ export const MEDIA_CACHE_NAME = 'melek-ai-media-v1';
 export interface OfflinePackDef {
   id: string;
   label: string;
+  labelEn: string;
   routeLabel: string;
   approxKb: number;
   urls: string[];
@@ -16,33 +17,56 @@ export const OFFLINE_PACKS: OfflinePackDef[] = [
   {
     id: 'modul-1-anti-tipu',
     label: 'Modul 1: Asli atau Tipuan AI?',
-    routeLabel: '/',
+    labelEn: 'Module 1: Real or AI Scam?',
+    routeLabel: '/quiz',
     approxKb: 120,
-    urls: ['/'],
+    urls: ['/quiz', '/quiz/', '/'],
     tier: 'tier0',
   },
   {
     id: 'modul-2-cara-kerja-ai',
     label: 'Modul 2: Kenapa AI Bisa Ngawur?',
-    routeLabel: '/modul/cara-kerja-ai',
+    labelEn: 'Module 2: Why Can AI Hallucinate?',
+    routeLabel: '/quiz/cara-kerja-ai',
     approxKb: 140,
-    urls: ['/modul/cara-kerja-ai', '/modul/cara-kerja-ai/', '/packs/modul-2-cara-kerja-ai.json'],
+    urls: [
+      '/quiz/cara-kerja-ai',
+      '/quiz/cara-kerja-ai/',
+      '/en/quiz/cara-kerja-ai',
+      '/packs/modul-2-cara-kerja-ai.json',
+    ],
     tier: 'tier1',
   },
   {
     id: 'modul-3-usaha-belajar',
     label: 'Modul 3: Cara Minta Tolong ke AI',
-    routeLabel: '/modul/usaha-belajar',
+    labelEn: 'Module 3: How to Ask AI Clearly',
+    routeLabel: '/quiz/usaha-belajar',
     approxKb: 150,
-    urls: ['/modul/usaha-belajar', '/modul/usaha-belajar/', '/packs/modul-3-usaha-belajar.json'],
+    urls: [
+      '/quiz/usaha-belajar',
+      '/quiz/usaha-belajar/',
+      '/en/quiz/usaha-belajar',
+      '/packs/modul-3-usaha-belajar.json',
+    ],
     tier: 'tier1',
   },
   {
     id: 'alat-bantu',
-    label: 'Halaman Penyimpanan & Mode Fasilitator',
-    routeLabel: '/fasilitator',
-    approxKb: 60,
-    urls: ['/penyimpanan', '/penyimpanan/', '/fasilitator', '/fasilitator/'],
+    label: 'Kursus Belajar, Penyimpanan & Mode Bareng',
+    labelEn: 'Learn Courses, Storage & Group Mode',
+    routeLabel: '/learn',
+    approxKb: 95,
+    urls: [
+      '/learn',
+      '/learn/',
+      '/en/learn',
+      '/en/quiz',
+      '/penyimpanan',
+      '/penyimpanan/',
+      '/fasilitator',
+      '/fasilitator/',
+    ],
     tier: 'tier1',
   },
 ];
@@ -54,8 +78,11 @@ export function hasCacheApi(): boolean {
 export async function isPackCached(pack: OfflinePackDef): Promise<boolean> {
   if (!hasCacheApi()) return false;
   if (pack.tier === 'tier0') {
-    const match = await caches.match('/');
-    return Boolean(match);
+    const [quizMatch, homeMatch] = await Promise.all([
+      caches.match('/quiz/index.html').then((m) => m ?? caches.match('/quiz')),
+      caches.match('/index.html').then((m) => m ?? caches.match('/')),
+    ]);
+    return Boolean(quizMatch || homeMatch);
   }
   const cache = await caches.open(PACK_CACHE_NAME);
   const checkUrl = pack.urls[0];

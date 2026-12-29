@@ -1,0 +1,19 @@
+---
+import LearnCourseView from '../../../views/LearnCourseView.astro';
+import { COURSES, type CourseDef } from '../../../content/courses/courses';
+
+export function getStaticPaths() {
+  return COURSES.map((course) => ({
+    params: { slug: course.slug },
+    props: { course },
+  }));
+}
+
+interface Props {
+  course: CourseDef;
+}
+
+const { course } = Astro.props;
+---
+
+<LearnCourseView lang="en" course={course} />

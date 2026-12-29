@@ -37,34 +37,45 @@ function collectJsGraph(entryRel, seen = new Set()) {
   return seen;
 }
 
-// 1. Landing page (/) critical transfer < 150 KB gzipped (HTML + islands + static JS/CSS graph)
-const indexHtml = fs.readFileSync(path.join(DIST, 'index.html'));
-const indexStr = indexHtml.toString('utf8');
-const directRefs = Array.from(
-  new Set(
-    [...indexStr.matchAll(/(?:src|href|component-url|renderer-url)=["'](\/_astro\/[^"']+)["']/g)].map(
-      (m) => m[1]
+function auditCriticalTransfer(label, htmlRelPath, limitKb = 150) {
+  const fullPath = path.join(DIST, htmlRelPath);
+  if (!fs.existsSync(fullPath)) {
+    fail(`Missing dist/${htmlRelPath}`);
+    return;
+  }
+  const htmlBuf = fs.readFileSync(fullPath);
+  const htmlStr = htmlBuf.toString('utf8');
+  const directRefs = Array.from(
+    new Set(
+      [...htmlStr.matchAll(/(?:src|href|component-url|renderer-url)=["'](\/_astro\/[^"']+)["']/g)].map(
+        (m) => m[1]
+      )
     )
-  )
-);
-const allAssets = new Set();
-for (const ref of directRefs) collectJsGraph(ref, allAssets);
-
-let landingRaw = indexHtml.length;
-let landingGz = gzSize(indexHtml);
-for (const rel of allAssets) {
-  const b = fs.readFileSync(path.join(DIST, rel));
-  landingRaw += b.length;
-  landingGz += gzSize(b);
-}
-const landingGzKb = (landingGz / 1024).toFixed(1);
-if (landingGz < 150 * 1024) {
-  pass(
-    `Landing / critical transfer: ${landingGzKb} KB gz (${(landingRaw / 1024).toFixed(1)} KB raw, ${allAssets.size} _astro assets)`
   );
-} else {
-  fail(`Landing / critical transfer is ${landingGzKb} KB gz (limit 150 KB gz)`);
+  const allAssets = new Set();
+  for (const ref of directRefs) collectJsGraph(ref, allAssets);
+
+  let rawBytes = htmlBuf.length;
+  let gzBytes = gzSize(htmlBuf);
+  for (const rel of allAssets) {
+    const b = fs.readFileSync(path.join(DIST, rel));
+    rawBytes += b.length;
+    gzBytes += gzSize(b);
+  }
+  const gzKb = (gzBytes / 1024).toFixed(1);
+  if (gzBytes < limitKb * 1024) {
+    pass(
+      `${label} critical transfer: ${gzKb} KB gz (${(rawBytes / 1024).toFixed(1)} KB raw, ${allAssets.size} _astro assets)`
+    );
+  } else {
+    fail(`${label} critical transfer is ${gzKb} KB gz (limit ${limitKb} KB gz)`);
+  }
 }
+
+// 1. Landing page (/) and Quiz entry (/quiz) critical transfers < 150 KB gzipped
+auditCriticalTransfer('Landing /', 'index.html', 150);
+auditCriticalTransfer('Quiz /quiz', path.join('quiz', 'index.html'), 150);
+auditCriticalTransfer('English Landing /en/', path.join('en', 'index.html'), 150);
 
 // 2. Standalone offline HTML < 500 KB
 const standalonePath = path.join(DIST, 'paket-offline-melek-ai.html');
@@ -151,21 +162,24 @@ if (fs.existsSync(path.join(DIST, 'sw.js'))) {
   fail('Missing dist/sw.js');
 }
 
-// 8. Card word-count guardrail check (max 45 words per card prose/body)
-const modulesDir = path.join(process.cwd(), 'src', 'content', 'modules');
-for (const f of fs.readdirSync(modulesDir).filter((n) => n.endsWith('.json'))) {
-  const mod = JSON.parse(fs.readFileSync(path.join(modulesDir, f), 'utf8'));
-  for (const c of mod.cards) {
-    const prose = [c.headline, c.body, c.scenarioBubble, c.prompt, c.instruction]
-      .filter(Boolean)
-      .join(' ');
-    const wc = prose.trim() ? prose.trim().split(/\s+/).length : 0;
-    if (wc > 45) {
-      fail(`Card ${c.id} in ${f} exceeds 45 words (${wc} words)`);
+// 8. Card word-count guardrail check (max 45 words per card prose/body) across ID & EN modules
+for (const dirName of ['modules', 'modules-en']) {
+  const modulesDir = path.join(process.cwd(), 'src', 'content', dirName);
+  if (!fs.existsSync(modulesDir)) continue;
+  for (const f of fs.readdirSync(modulesDir).filter((n) => n.endsWith('.json'))) {
+    const mod = JSON.parse(fs.readFileSync(path.join(modulesDir, f), 'utf8'));
+    for (const c of mod.cards) {
+      const prose = [c.headline, c.body, c.scenarioBubble, c.prompt, c.instruction]
+        .filter(Boolean)
+        .join(' ');
+      const wc = prose.trim() ? prose.trim().split(/\s+/).length : 0;
+      if (wc > 45) {
+        fail(`Card ${c.id} in ${dirName}/${f} exceeds 45 words (${wc} words)`);
+      }
     }
   }
 }
-pass('Card word-count check (<=45 words) complete');
+pass('Card word-count check (<=45 words across ID & EN modules) complete');
 
 if (failed) process.exit(1);
 console.log('\nAll budget & guardrail checks passed.');

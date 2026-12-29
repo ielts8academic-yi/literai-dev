@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { StorageManager } from '../components/StorageManager';
+import { localizePath, type Locale } from '../lib/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const activePath = localizePath('/penyimpanan', lang);
+---
+
+<BaseLayout
+  title={
+    isEn
+      ? 'Offline Storage Manager — Warga Melek AI'
+      : 'Kelola Penyimpanan Offline — Warga Melek AI'
+  }
+  description={
+    isEn
+      ? 'Download or remove offline learning packs (Modules 1–3) to save phone space and keep learning in Airplane Mode.'
+      : 'Unduh atau hapus paket belajar offline Modul 1–3 agar hemat ruang perangkat dan tetap jalan tanpa sinyal.'
+  }
+  activePath={activePath}
+  lang={lang}
+  trustText={
+    isEn
+      ? 'Zero Accounts • All Data Stays Locally on This Device'
+      : 'Tanpa Akun • Semua Data Disimpan di Perangkat Ini Saja'
+  }
+  widePage={true}
+>
+  <p class="eyebrow">{isEn ? 'Offline PWA Control' : 'Kontrol Offline PWA'}</p>
+  <h1 class="page-title">
+    {isEn ? 'Manage Offline Storage' : 'Kelola Penyimpanan Offline'}
+  </h1>
+  <p class="page-lead">
+    {isEn
+      ? 'Choose which modules stay cached on this device so you save storage and can open lessons anytime without signal.'
+      : 'Atur paket yang tersimpan di perangkat supaya hemat memori dan siap dibuka saat tidak ada sinyal.'}
+  </p>
+  <StorageManager client:load lang={lang} />
+</BaseLayout>

@@ -10,9 +10,15 @@ import {
   type OfflinePackDef,
 } from '../lib/offline/packManager';
 import { getLocalProgress, type ModuleCompletionRecord } from '../lib/offline/syncQueue';
+import { localizePath, type Locale } from '../lib/i18n/ui';
 
-export function StorageManager() {
-  const [usedMb, setUsedMb] = useState('0,0');
+interface StorageManagerProps {
+  lang?: Locale;
+}
+
+export function StorageManager({ lang = 'id' }: StorageManagerProps) {
+  const isEn = lang === 'en';
+  const [usedMb, setUsedMb] = useState(isEn ? '0.0' : '0,0');
   const [packStates, setPackStates] = useState<Record<string, boolean>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
   const [progressMap, setProgressMap] = useState<Record<string, ModuleCompletionRecord>>({});
@@ -23,7 +29,7 @@ export function StorageManager() {
       getStorageSummaryMB(),
       getLocalProgress(),
     ]);
-    setUsedMb(summary.usedMb);
+    setUsedMb(isEn ? summary.usedMb.replace(',', '.') : summary.usedMb);
     setProgressMap(prog);
 
     const entries = await Promise.all(
@@ -41,10 +47,15 @@ export function StorageManager() {
     setMessage('');
     try {
       await downloadPack(pack.urls);
-      setMessage(`${pack.label} siap dibuka offline.`);
+      const label = isEn ? pack.labelEn : pack.label;
+      setMessage(isEn ? `${label} is now ready offline.` : `${label} siap dibuka offline.`);
       await refresh();
     } catch {
-      setMessage('Gagal mengunduh. Pastikan ada sinyal atau Wi-Fi, lalu coba lagi.');
+      setMessage(
+        isEn
+          ? 'Download failed. Check your Wi-Fi or mobile signal and try again.'
+          : 'Gagal mengunduh. Pastikan ada sinyal atau Wi-Fi, lalu coba lagi.'
+      );
     } finally {
       setBusyId(null);
     }
@@ -55,7 +66,10 @@ export function StorageManager() {
     setMessage('');
     try {
       await deletePack(pack.urls);
-      setMessage(`${pack.label} dihapus dari penyimpanan offline.`);
+      const label = isEn ? pack.labelEn : pack.label;
+      setMessage(
+        isEn ? `Removed ${label} from offline storage.` : `${label} dihapus dari penyimpanan offline.`
+      );
       await refresh();
     } finally {
       setBusyId(null);
@@ -67,10 +81,18 @@ export function StorageManager() {
     setMessage('');
     try {
       await downloadAllTier1Packs();
-      setMessage('Semua paket Modul 2–3 sudah siap offline.');
+      setMessage(
+        isEn
+          ? 'All offline packs (Modules 1–3 & Courses) are ready.'
+          : 'Semua paket Modul 1–3 & Kursus sudah siap offline.'
+      );
       await refresh();
     } catch {
-      setMessage('Sinyal terputus saat mengunduh. Ketuk lagi untuk melanjutkan.');
+      setMessage(
+        isEn
+          ? 'Signal dropped while downloading. Tap again to resume.'
+          : 'Sinyal terputus saat mengunduh. Ketuk lagi untuk melanjutkan.'
+      );
     } finally {
       setBusyId(null);
     }
@@ -81,7 +103,7 @@ export function StorageManager() {
     setMessage('');
     try {
       await clearAllOptionalPacks();
-      setMessage('Semua paket tambahan dihapus.');
+      setMessage(isEn ? 'All optional packs removed.' : 'Semua paket tambahan dihapus.');
       await refresh();
     } finally {
       setBusyId(null);
@@ -92,9 +114,13 @@ export function StorageManager() {
     <div class="storage-wrap">
       <div class="storage-desktop-grid">
         <div class="storage-summary-card">
-          <p class="storage-eyebrow">Ruang perangkat yang dipakai</p>
+          <p class="storage-eyebrow">{isEn ? 'Device storage used' : 'Ruang perangkat yang dipakai'}</p>
           <p class="storage-figure">{usedMb} MB</p>
-          <p class="storage-sub">Lebih kecil dari 1 foto WhatsApp (sekitar 1,5–3 MB).</p>
+          <p class="storage-sub">
+            {isEn
+              ? 'Smaller than a single WhatsApp photo (~1.5–3 MB).'
+              : 'Lebih kecil dari 1 foto WhatsApp (sekitar 1,5–3 MB).'}
+          </p>
           <div class="btn-stack cta-spaced-sm">
             <button
               type="button"
@@ -102,7 +128,13 @@ export function StorageManager() {
               disabled={busyId !== null}
               onClick={handleDownloadAll}
             >
-              {busyId === 'all' ? 'Mengunduh...' : 'Unduh Semua Paket Offline (Modul 2–3)'}
+              {busyId === 'all'
+                ? isEn
+                  ? 'Downloading…'
+                  : 'Mengunduh…'
+                : isEn
+                ? 'Download All Offline Packs'
+                : 'Unduh Semua Paket Offline'}
             </button>
             <button
               type="button"
@@ -110,7 +142,7 @@ export function StorageManager() {
               disabled={busyId !== null}
               onClick={handleClearAll}
             >
-              Hapus Semua Paket Tambahan
+              {isEn ? 'Clear Optional Packs' : 'Hapus Semua Paket Tambahan'}
             </button>
           </div>
         </div>
@@ -126,24 +158,36 @@ export function StorageManager() {
             {OFFLINE_PACKS.map((pack) => {
               const cached = Boolean(packStates[pack.id]);
               const done = progressMap[pack.id];
+              const packLabel = isEn ? pack.labelEn : pack.label;
+              const routeHref = localizePath(pack.routeLabel, lang);
               return (
                 <li key={pack.id} class="pack-item">
                   <div class="pack-head">
                     <div>
-                      <a href={pack.routeLabel} class="pack-title">
-                        {pack.label}
+                      <a href={routeHref} class="pack-title">
+                        {packLabel}
                       </a>
                       <p class="pack-meta">
-                        Perkiraan ~{pack.approxKb} KB
+                        {isEn ? `Approx. ~${pack.approxKb} KB` : `Perkiraan ~${pack.approxKb} KB`}
                         {done
                           ? done.maxScore > 0
-                            ? ` • Selesai (${done.score}/${done.maxScore})`
+                            ? isEn
+                              ? ` • Completed (${done.score}/${done.maxScore})`
+                              : ` • Selesai (${done.score}/${done.maxScore})`
+                            : isEn
+                            ? ' • Completed'
                             : ' • Selesai'
                           : ''}
                       </p>
                     </div>
                     <span class={`status-pill ${cached ? 'is-ready' : 'is-online'}`}>
-                      {cached ? 'Siap Offline (✓)' : 'Perlu Sinyal untuk Unduh'}
+                      {cached
+                        ? isEn
+                          ? 'Ready Offline (✓)'
+                          : 'Siap Offline (✓)'
+                        : isEn
+                        ? 'Needs Signal to Download'
+                        : 'Perlu Sinyal untuk Unduh'}
                     </span>
                   </div>
 
@@ -156,7 +200,13 @@ export function StorageManager() {
                           disabled={busyId !== null}
                           onClick={() => handleDownload(pack)}
                         >
-                          {busyId === pack.id ? 'Mengunduh...' : 'Unduh Paket'}
+                          {busyId === pack.id
+                            ? isEn
+                              ? 'Downloading…'
+                              : 'Mengunduh…'
+                            : isEn
+                            ? 'Download Pack'
+                            : 'Unduh Paket'}
                         </button>
                       ) : (
                         <button
@@ -165,7 +215,7 @@ export function StorageManager() {
                           disabled={busyId !== null}
                           onClick={() => handleDelete(pack)}
                         >
-                          Hapus
+                          {isEn ? 'Remove' : 'Hapus'}
                         </button>
                       )}
                     </div>
@@ -178,16 +228,22 @@ export function StorageManager() {
       </div>
 
       <div class="offline-share-card">
-        <h2>Kirim Tanpa Internet (Bluetooth / Quick Share / USB)</h2>
+        <h2>
+          {isEn
+            ? 'Share Without Internet (Bluetooth / Quick Share / USB)'
+            : 'Kirim Tanpa Internet (Bluetooth / Quick Share / USB)'}
+        </h2>
         <p>
-          Unduh satu file HTML mandiri (berisi Modul 1–3) untuk dibuka di HP atau laptop tanpa kuota.
+          {isEn
+            ? 'Download one self-contained HTML file (Modules 1–3) to open on any phone or laptop offline.'
+            : 'Unduh satu file HTML mandiri (berisi Modul 1–3) untuk dibuka di HP atau laptop tanpa kuota.'}
         </p>
         <a
           href="/paket-offline-melek-ai.html"
           download="paket-offline-melek-ai.html"
           class="btn btn-wa btn-block"
         >
-          Unduh Paket Offline (.html)
+          {isEn ? 'Download Offline Pack (.html)' : 'Unduh Paket Offline (.html)'}
         </a>
       </div>
     </div>

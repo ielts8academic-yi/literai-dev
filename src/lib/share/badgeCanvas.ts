@@ -1,53 +1,55 @@
 // Client-side HTML5 Canvas generator producing a < 80 KB shareable WhatsApp badge.
 // Runs 100% locally — optional nickname never leaves the device.
+import type { Locale } from '../i18n/ui';
 
 export interface BadgeOptions {
   nickname: string;
   headlineText: string;
   scoreText: string;
+  lang?: Locale;
 }
 
 export async function generateBadgeBlob({
   nickname,
   headlineText,
   scoreText,
+  lang = 'id',
 }: BadgeOptions): Promise<Blob> {
+  const isEn = lang === 'en';
   const canvas = document.createElement('canvas');
   canvas.width = 720;
   canvas.height = 900;
   const ctx = canvas.getContext('2d');
   if (!ctx) {
-    throw new Error('Perangkat tidak mendukung pembuatan gambar sertifikat.');
+    throw new Error(
+      isEn
+        ? 'This device does not support certificate image export.'
+        : 'Perangkat tidak mendukung pembuatan gambar sertifikat.'
+    );
   }
 
-  // Clean paper background
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, 720, 900);
 
-  // Outer civic frame
-  ctx.strokeStyle = '#1B365D';
+  ctx.strokeStyle = '#162C4E';
   ctx.lineWidth = 10;
   ctx.strokeRect(24, 24, 672, 852);
 
-  // Navy header block
-  ctx.fillStyle = '#1B365D';
+  ctx.fillStyle = '#162C4E';
   ctx.fillRect(24, 24, 672, 240);
 
-  // Teal accent rule
-  ctx.fillStyle = '#0D7377';
+  ctx.fillStyle = '#0B6B6F';
   ctx.fillRect(24, 264, 672, 16);
 
-  // Header text
   ctx.fillStyle = '#E2E8F0';
   ctx.font = '600 24px system-ui, -apple-system, sans-serif';
-  ctx.fillText('BUKTI BELAJAR MANDIRI', 64, 96);
+  ctx.fillText(isEn ? 'SELF-PACED COMPLETION RECORD' : 'BUKTI BELAJAR MANDIRI', 64, 96);
 
   ctx.fillStyle = '#FFFFFF';
   ctx.font = 'bold 46px system-ui, -apple-system, sans-serif';
-  ctx.fillText('SERTIFIKAT', 64, 158);
+  ctx.fillText(isEn ? 'CERTIFICATE' : 'SERTIFIKAT', 64, 158);
   ctx.fillText('WARGA MELEK AI', 64, 214);
 
-  // Seal circle with checkmark (pure vector, zero emoji dependency)
   ctx.fillStyle = '#ECFDF3';
   ctx.beginPath();
   ctx.arc(360, 392, 66, 0, Math.PI * 2);
@@ -66,18 +68,17 @@ export async function generateBadgeBlob({
   ctx.lineTo(392, 370);
   ctx.stroke();
 
-  // Recipient block
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#475467';
+  ctx.fillStyle = '#475569';
   ctx.font = '500 26px system-ui, -apple-system, sans-serif';
-  ctx.fillText('Diberikan kepada', 360, 514);
+  ctx.fillText(isEn ? 'Awarded to' : 'Diberikan kepada', 360, 514);
 
-  const safeName = (nickname.trim() || 'Warga Siaga AI').slice(0, 28);
-  ctx.fillStyle = '#101828';
+  const fallbackName = isEn ? 'AI-Ready Citizen' : 'Warga Siaga AI';
+  const safeName = (nickname.trim() || fallbackName).slice(0, 28);
+  ctx.fillStyle = '#0F172A';
   ctx.font = 'bold 48px system-ui, -apple-system, sans-serif';
   ctx.fillText(safeName, 360, 578);
 
-  // Divider
   ctx.strokeStyle = '#CBD5E1';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -85,27 +86,24 @@ export async function generateBadgeBlob({
   ctx.lineTo(600, 610);
   ctx.stroke();
 
-  // Achievement
-  ctx.fillStyle = '#0D7377';
+  ctx.fillStyle = '#0B6B6F';
   ctx.font = 'bold 34px system-ui, -apple-system, sans-serif';
   ctx.fillText(headlineText, 360, 672);
 
-  ctx.fillStyle = '#1B365D';
+  ctx.fillStyle = '#162C4E';
   ctx.font = '600 28px system-ui, -apple-system, sans-serif';
   ctx.fillText(scoreText, 360, 722);
 
-  // Date
-  const dateStr = new Intl.DateTimeFormat('id-ID', {
+  const dateStr = new Intl.DateTimeFormat(isEn ? 'en-US' : 'id-ID', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   }).format(new Date());
-  ctx.fillStyle = '#475467';
+  ctx.fillStyle = '#475569';
   ctx.font = '500 22px system-ui, -apple-system, sans-serif';
   ctx.fillText(dateStr, 360, 772);
 
-  // Footer link for organic WA viral loop
-  ctx.fillStyle = '#1B365D';
+  ctx.fillStyle = '#162C4E';
   ctx.font = 'bold 26px system-ui, -apple-system, sans-serif';
   ctx.fillText('literaid.pages.dev', 360, 836);
 
@@ -115,7 +113,7 @@ export async function generateBadgeBlob({
         if (blob) {
           resolve(blob);
         } else {
-          reject(new Error('Gagal membuat file gambar.'));
+          reject(new Error(isEn ? 'Could not generate image file.' : 'Gagal membuat file gambar.'));
         }
       },
       'image/jpeg',

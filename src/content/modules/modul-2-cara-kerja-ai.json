@@ -1,7 +1,7 @@
 {
   "id": "modul-2-cara-kerja-ai",
   "slug": "cara-kerja-ai",
-  "route": "/modul/cara-kerja-ai",
+  "route": "/quiz/cara-kerja-ai",
   "track": "cara-kerja-ai",
   "trackLabel": "Modul 2 dari 3",
   "title": "Kenapa AI Bisa Ngawur dengan Percaya Diri?",
@@ -107,7 +107,7 @@
         }
       ],
       "ctaLabel": "Saya Paham Aturan 3C",
-      "nextModuleHref": "/modul/usaha-belajar",
+      "nextModuleHref": "/quiz/usaha-belajar",
       "nextModuleLabel": "Lanjut Modul 3: Pakai AI untuk Usaha & Belajar",
       "facilitatorNote": "Baca bersama dengan lantang 3 kali: Cek Fakta, Cek Sumber, Cegah Data Pribadi."
     }
@@ -116,9 +116,9 @@
     "mode": "score_viral",
     "headline": "Paham Cara Kerja AI!",
     "subcopy": "Sekarang kamu tahu kenapa AI bisa ngawur dan kenapa contoh lokal itu penting. Lanjut praktik di Modul 3!",
-    "nextModuleHref": "/modul/usaha-belajar",
+    "nextModuleHref": "/quiz/usaha-belajar",
     "nextModuleLabel": "Lanjut Modul 3: Usaha & Belajar",
     "facilitatorLinkLabel": "Mode Bareng / Cetak PDF A4",
-    "shareTextTemplate": "Aku baru coba simulasi kenapa AI bisa ngawur dengan percaya diri (contoh buah Salak lokal!). Hemat kuota & bisa offline di https://literaid.pages.dev/modul/cara-kerja-ai"
+    "shareTextTemplate": "Aku baru coba simulasi kenapa AI bisa ngawur dengan percaya diri (contoh buah Salak lokal!). Hemat kuota & bisa offline di https://literaid.pages.dev/quiz/cara-kerja-ai"
   }
 }

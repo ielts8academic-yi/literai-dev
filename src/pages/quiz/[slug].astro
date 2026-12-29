@@ -1,0 +1,21 @@
+---
+import QuizView from '../../views/QuizView.astro';
+import { getModules } from '../../lib/modules/registry';
+
+export function getStaticPaths() {
+  return getModules('id').map((mod) => ({
+    params: { slug: mod.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const activeSlug = slug ?? 'anti-tipu';
+const canonicalPath = activeSlug === 'anti-tipu' ? '/quiz' : `/quiz/${activeSlug}`;
+---
+
+<QuizView
+  lang="id"
+  activeSlug={activeSlug}
+  activePath={`/quiz/${activeSlug}`}
+  canonicalPath={canonicalPath}
+/>

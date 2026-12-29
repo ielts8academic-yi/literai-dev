@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath, type Locale } from '../lib/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const activePath = localizePath('/contact', lang);
+
+const channels = [
+  {
+    tag: isEn ? 'Open Source & Bug Reports' : 'Kode Terbuka & Laporan Bug',
+    title: isEn ? 'GitHub Issues' : 'GitHub Issues',
+    desc: isEn
+      ? 'Report broken links, suggest new Indonesian scam case studies, or propose content improvements publicly.'
+      : 'Laporkan tautan rusak, usulkan contoh kasus penipuan AI terbaru, atau beri masukan materi secara terbuka.',
+    href: 'https://github.com/ielts8academic-yi/literai-dev/issues',
+    cta: isEn ? 'Open GitHub Issues' : 'Buka GitHub Issues',
+    external: true,
+  },
+  {
+    tag: isEn ? 'Educators & Group Sessions' : 'Pengajar & Sesi Kelompok',
+    title: isEn ? 'Facilitator & Offline Kit' : 'Panduan Fasilitator & Paket Offline',
+    desc: isEn
+      ? 'Planning a workshop for students, parents, KKN outreach, or village halls? Download printable A4 PDFs and the standalone HTML bundle directly.'
+      : 'Menyiapkan kelas untuk siswa, orang tua, KKN, atau balai desa? Unduh lembar cetak A4 dan paket HTML offline langsung tanpa formulir.',
+    href: localizePath('/fasilitator', lang),
+    cta: isEn ? 'Open Facilitator Hub' : 'Buka Mode Bareng',
+    external: false,
+  },
+  {
+    tag: isEn ? 'Share with Family' : 'Bagikan ke Keluarga',
+    title: isEn ? 'Forward Quiz via WhatsApp' : 'Kirim Kuis ke Grup WhatsApp',
+    desc: isEn
+      ? 'The fastest way to help protect relatives is forwarding the 1-minute AI scam quiz directly to your family group.'
+      : 'Cara tercepat membantu orang tua dan kerabat adalah meneruskan tautan tes anti-tipu 1 menit langsung ke grup keluarga.',
+    href: `https://wa.me/?text=${encodeURIComponent(
+      isEn
+        ? 'Try this free 1-minute AI scam check (offline-ready, zero login): https://literaid.pages.dev/en/quiz'
+        : 'Coba tes 1 menit bedakan suara keluarga asli vs penipu AI di sini (gratis, hemat kuota, tanpa daftar): https://literaid.pages.dev/quiz'
+    )}`,
+    cta: isEn ? 'Share on WhatsApp' : 'Bagikan via WhatsApp',
+    external: true,
+  },
+];
+
+const faqs = isEn
+  ? [
+      {
+        q: 'Why is there no contact form on this page?',
+        a: 'To stay 100% aligned with our Zero-PII & PP TUNAS privacy guardrails (strict CSP form-action: none) and $0/month static hosting. You never have to submit your email, phone number, or personal details into our servers.',
+      },
+      {
+        q: 'Can our school, TBM, or village office print and distribute the materials?',
+        a: 'Yes — freely and without registration. Visit Group Mode (/en/fasilitator) for black-and-white A4 PDFs and the single-file offline HTML pack.',
+      },
+      {
+        q: 'How do I report an AI scam case or suggest a regional language translation?',
+        a: 'Open a public issue on GitHub (never include real victims’ names, phone numbers, or bank details) so the community can turn the pattern into an anonymized learning card.',
+      },
+      {
+        q: 'Does Warga Melek AI work without an internet connection?',
+        a: 'Yes. Open Offline Storage (/en/penyimpanan) once while online, or download paket-offline-melek-ai.html to run all 3 interactive modules in Airplane Mode.',
+      },
+    ]
+  : [
+      {
+        q: 'Mengapa halaman ini tidak memakai formulir input data?',
+        a: 'Untuk menjaga komitmen 100% tanpa pengumpulan data pribadi (Zero-PII sesuai prinsip PP TUNAS) dan hosting statis gratis selamanya. Kamu tidak pernah diminta mengirim email, nomor HP, atau data pribadi ke server kami.',
+      },
+      {
+        q: 'Apakah sekolah, TBM, KKN, atau kantor desa boleh mencetak materinya?',
+        a: 'Ya, gratis dan tanpa izin berbelit. Buka halaman Mode Bareng (/fasilitator) untuk mengunduh lembar cetak A4 hitam-putih serta file paket HTML offline.',
+      },
+      {
+        q: 'Bagaimana cara mengusulkan kasus penipuan baru atau terjemahan bahasa daerah?',
+        a: 'Buka laporan di GitHub Issues (jangan sertakan nama asli korban, nomor HP, atau nomor rekening) agar pola modusnya bisa diolah menjadi kartu belajar anonim.',
+      },
+      {
+        q: 'Apakah situs ini benar-benar bisa dipakai tanpa sinyal internet?',
+        a: 'Ya. Buka menu Simpan Offline (/penyimpanan) sekali saat ada sinyal, atau unduh file tunggal paket-offline-melek-ai.html untuk dibuka dalam Mode Pesawat.',
+      },
+    ];
+---
+
+<BaseLayout
+  title={isEn ? 'Contact Us — Warga Melek AI' : 'Hubungi Kami — Warga Melek AI'}
+  description={
+    isEn
+      ? 'Reach the Warga Melek AI open-source community, download facilitator kits, and read answers to common privacy and offline questions.'
+      : 'Terhubung dengan komunitas terbuka Warga Melek AI, unduh panduan fasilitator, dan baca jawaban pertanyaan umum soal privasi serta akses offline.'
+  }
+  activePath={activePath}
+  lang={lang}
+  widePage={true}
+>
+  <header>
+    <p class="eyebrow">{isEn ? 'Contact Us' : 'Hubungi Kami'}</p>
+    <h1 class="page-title">
+      {isEn ? 'Connect without handing over personal data' : 'Terhubung tanpa perlu menyerahkan data pribadi'}
+    </h1>
+    <p class="page-lead">
+      {isEn
+        ? 'Because Warga Melek AI enforces a strict zero-PII policy (no backend forms or user tracking), we coordinate through open, direct, zero-cost channels below.'
+        : 'Karena Warga Melek AI menjaga kebijakan tanpa data pribadi (tanpa formulir pelacak maupun akun), koordinasi komunitas berjalan melalui kanal terbuka dan gratis di bawah ini.'}
+    </p>
+  </header>
+
+  <div class="editorial-grid-3" style="margin-bottom: 36px;">
+    {channels.map((ch) => (
+      <article class="surface-card">
+        <div class="card-meta-row">
+          <span class="meta-tag is-teal">{ch.tag}</span>
+        </div>
+        <h2>{ch.title}</h2>
+        <p>{ch.desc}</p>
+        <div class="card-footer-action">
+          <a
+            href={ch.href}
+            target={ch.external ? '_blank' : undefined}
+            rel={ch.external ? 'noopener noreferrer' : undefined}
+            class="btn btn-outline btn-block"
+          >
+            {ch.cta}
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="section-title" style="margin-bottom: 14px;">
+      {isEn ? 'Frequently Asked Questions' : 'Pertanyaan yang Sering Diajukan'}
+    </h2>
+    <div class="faq-list">
+      {faqs.map((item) => (
+        <details class="faq-item">
+          <summary class="faq-summary">{item.q}</summary>
+          <p class="faq-body">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -4,18 +4,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Halaman Tidak Ditemukan — Warga Melek AI"
-  description="Kembali ke halaman utama tes anti-tipu AI."
+  description="Kembali ke beranda atau buka menu Kuis Warga Melek AI."
   activePath="/404"
+  lang="id"
   trustText="Warga Melek AI • literaid.pages.dev"
 >
   <article class="stage-card">
     <div class="card-body">
-      <h1 class="card-heading">Halaman tidak ditemukan</h1>
+      <h1 class="card-heading">Halaman tidak ditemukan / Page not found</h1>
       <p class="card-text">
-        Alamat yang kamu buka belum tersedia atau sedang offline. Kembali ke Modul 1 untuk melanjutkan belajar.
+        Alamat yang kamu buka belum tersedia atau sedang offline. Pilih tujuan di bawah untuk melanjutkan belajar.
       </p>
-      <a href="/" class="btn btn-primary btn-block">Kembali ke Modul 1</a>
-      <a href="/penyimpanan" class="btn btn-outline btn-block">Kelola Penyimpanan</a>
+      <div class="btn-stack">
+        <a href="/quiz" class="btn btn-primary btn-block">Buka Kuis Interaktif (Modul 1–3)</a>
+        <a href="/" class="btn btn-outline btn-block">Kembali ke Beranda</a>
+        <a href="/en/" class="btn btn-outline btn-block">Open English Home</a>
+        <a href="/penyimpanan" class="btn btn-ghost btn-block">Kelola Penyimpanan Offline</a>
+      </div>
     </div>
   </article>
 </BaseLayout>

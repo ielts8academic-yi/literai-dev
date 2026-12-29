@@ -27,6 +27,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23162C4E'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23fff' font-family='system-ui' font-weight='800' font-size='14'%3EAI%3C/text%3E%3C/svg%3E">
 <title>Paket Offline Warga Melek AI (Modul 1-3) — literaid.pages.dev</title>
 <style>
 :root{--navy:#1B365D;--teal:#0D7377;--bg:#F0F4F8;--card:#fff;--ink:#101828;--muted:#475467;--bd:#CBD5E1;--ok:#067647;--okbg:#ECFDF3;--bad:#B42318;--badbg:#FEF3F2;--wa:#128C7E;--wab:#E7F8E8}

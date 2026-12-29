@@ -1,0 +1,153 @@
+{
+  "id": "modul-1-anti-tipu",
+  "slug": "anti-tipu",
+  "route": "/en/quiz",
+  "track": "warga-aman",
+  "trackLabel": "Module 1 of 3",
+  "title": "Real or AI Scam?",
+  "estimatedMinutes": 3,
+  "baseSizeKb": 120,
+  "audioComingSoonNote": "Low-data voice clone audio sample (Opus 18 KB) coming soon. Read the message above for now.",
+  "printablePdfUrl": "/printable/modul-1-anti-tipu-a4.pdf",
+  "ogMeta": {
+    "title": "1-Minute Test: Spot a Real Relative vs. an AI Voice Scam",
+    "description": "AI voice scams sound alarmingly real. Practice 3 real-world cases offline with zero login.",
+    "imagePath": "/og/modul-1.png"
+  },
+  "cards": [
+    {
+      "id": "m1-c1-wa-scam",
+      "type": "choice_quiz",
+      "countsTowardScore": true,
+      "headline": "Your phone rings late at night. It sounds just like your sibling.",
+      "scenarioSender": "Unknown Number",
+      "scenarioTime": "21:47",
+      "scenarioBubble": "I had a road accident and dropped my phone, borrowing a stranger's. Please transfer Rp 1.5 million right now to my friend's account!",
+      "prompt": "What is your first move?",
+      "options": [
+        {
+          "id": "transfer",
+          "label": "Transfer immediately to help",
+          "isCorrect": false,
+          "feedback": "Pause first. AI can mimic familiar voices from short clips. Always hang up and call their saved number."
+        },
+        {
+          "id": "hold",
+          "label": "Pause and verify another way",
+          "isCorrect": true,
+          "feedback": "Smart choice. Taking one calm minute to verify can protect your family's savings."
+        }
+      ],
+      "facilitatorNote": "Ask the group: has anyone received an urgent money request from an unknown number? What created the panic?",
+      "glossary": [
+        {
+          "term": "Voice Cloning",
+          "note": "An AI technique that mimics someone's voice using just a few seconds of audio from social videos or calls."
+        }
+      ]
+    },
+    {
+      "id": "m1-c2-redflags",
+      "type": "redflag_tap",
+      "countsTowardScore": true,
+      "linkedQuizCardId": "m1-c1-wa-scam",
+      "feedbackIfWrong": "Watch out! Scammers clone voices from social videos and create panic so you skip checking.",
+      "feedbackIfRight": "Spot on! You stayed calm. AI scammers rely on fear and urgency to block verification.",
+      "instruction": "Tap the 2 red flags in the message:",
+      "requiredTaps": 2,
+      "messageSegments": [
+        {
+          "text": "I had a road accident and dropped my phone. Please transfer Rp 1.5 million ",
+          "isRedFlag": false
+        },
+        {
+          "text": "right now",
+          "isRedFlag": true,
+          "flagLabel": "Forced Urgency",
+          "reason": "Scammers push you to act immediately so you do not have time to call back or think clearly."
+        },
+        {
+          "text": " to ",
+          "isRedFlag": false
+        },
+        {
+          "text": "my friend's account",
+          "isRedFlag": true,
+          "flagLabel": "Unfamiliar Account",
+          "reason": "Asking for transfers to an unknown person's bank account is a classic fraud signal."
+        },
+        {
+          "text": ", I will pay you back!",
+          "isRedFlag": false
+        }
+      ],
+      "facilitatorNote": "Ask participants to point out which words made them feel rushed before revealing the answers."
+    },
+    {
+      "id": "m1-c3-deepfake-bansos",
+      "type": "choice_quiz",
+      "countsTowardScore": true,
+      "svgAssetId": "deepfake-bansos",
+      "headline": "A viral video shows a public official promising Rp 5M cash aid.",
+      "prompt": "The face and voice look real. What is the safest response?",
+      "options": [
+        {
+          "id": "a",
+          "label": "A. Tap the link to claim",
+          "isCorrect": false,
+          "feedback": "Phishing links can drain bank accounts or hijack WhatsApp. Official aid is never distributed via random links."
+        },
+        {
+          "id": "b",
+          "label": "B. Send only an ID photo",
+          "isCorrect": false,
+          "feedback": "Stolen ID photos can be abused for fraudulent loans or fake bank accounts in your name."
+        },
+        {
+          "id": "c",
+          "label": "C. Close it, verify via official channels, never share OTP",
+          "isCorrect": true,
+          "feedback": "Correct! Verify directly with your local office or official government portal, and never share OTP codes."
+        }
+      ],
+      "facilitatorNote": "Discuss what other fake videos circulate in local chat groups (investments, giveaways, or cash aid).",
+      "glossary": [
+        {
+          "term": "Deepfake Video",
+          "note": "AI-generated video that maps a real person's face and voice onto words they never spoke."
+        },
+        {
+          "term": "OTP Code",
+          "note": "A secret one-time code sent by SMS or chat. Anyone who gets your OTP can take over your account."
+        }
+      ]
+    },
+    {
+      "id": "m1-c4-family-password",
+      "type": "family_password_local",
+      "headline": "Anti-Voice-Clone Shield: Family Safe Word",
+      "body": "Scammers can copy voices, not your private home memories. Pick or type a short verification question:",
+      "suggestions": [
+        "What is our pet's name at home?",
+        "What is Dad's favorite food?",
+        "What is our childhood nickname?"
+      ],
+      "customPlaceholder": "Type your own family question...",
+      "answerPlaceholder": "Short answer (stays on this device only)",
+      "reminderText": "If someone calls asking for urgent money: hang up, call their old number, and ask this safe-word question.",
+      "privacyNote": "Stored locally on this device only — never uploaded anywhere.",
+      "facilitatorNote": "Encourage every household to agree on one safe word tonight and never post it on social media."
+    }
+  ],
+  "resultCard": {
+    "mode": "score_viral",
+    "headline": "AI-Alert Citizen!",
+    "subcopy": "Save all modules offline for zero-data access anytime, and share this 1-minute check with your family.",
+    "primaryCta": "Save Offline (1.2 MB) — Works in Airplane Mode",
+    "secondaryCta": "Share Quiz to Family Group (WhatsApp)",
+    "nextModuleHref": "/en/quiz/cara-kerja-ai",
+    "nextModuleLabel": "Continue Module 2: Why AI Hallucinates",
+    "facilitatorLinkLabel": "Group Mode / Printable A4 PDF",
+    "shareTextTemplate": "I scored {score}/{max} on the AI Scam Spotter Quiz! See if your family can tell real voices from AI scams (free, offline-ready, no login): https://literaid.pages.dev/en/quiz"
+  }
+}

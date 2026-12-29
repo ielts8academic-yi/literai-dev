@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath, type Locale } from '../lib/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const activePath = localizePath('/career', lang);
+
+const repoIssuesBase = 'https://github.com/ielts8academic-yi/literai-dev/issues/new';
+
+const roles = [
+  {
+    type: isEn ? 'Community Volunteer' : 'Relawan Komunitas',
+    location: isEn ? 'Across Indonesia (3T Priority)' : 'Seluruh Indonesia (Prioritas 3T)',
+    title: isEn ? 'Community AI Literacy Facilitator' : 'Fasilitator Literasi AI Komunitas',
+    desc: isEn
+      ? 'Lead 15–30 minute offline group sessions in schools, TBM reading rooms, KKN villages, or youth organizations using Group Mode and printable A4 kits.'
+      : 'Memandu sesi diskusi offline 15–30 menit di sekolah, TBM, lokasi KKN, atau Karang Taruna memakai Mode Bareng dan lembar cetak A4.',
+    skills: isEn
+      ? ['Comfortable facilitating local discussions', 'No coding background required', 'Optional feedback reports on local scam patterns']
+      : ['Terbiasa memandu diskusi warga atau kelas', 'Tidak perlu latar belakang pemrograman', 'Opsional berbagi masukan kasus penipuan lokal'],
+    ctaHref: `${repoIssuesBase}?title=${encodeURIComponent(
+      isEn ? '[Volunteer] Community Facilitator Interest' : '[Relawan] Minat Fasilitator Komunitas'
+    )}`,
+    ctaLabel: isEn ? 'Express Interest on GitHub' : 'Ajukan Minat via GitHub',
+  },
+  {
+    type: isEn ? 'Content Contributor' : 'Kontributor Materi',
+    location: isEn ? 'Remote' : 'Jarak Jauh (Remote)',
+    title: isEn ? 'Plain-Language Curriculum & Article Writer' : 'Penulis Materi & Artikel Bahasa Sehari-hari',
+    desc: isEn
+      ? 'Draft crisp, fact-checked articles and quiz scenarios in Bahasa Indonesia and English while keeping every interactive card under 45 words.'
+      : 'Menyusun artikel berbasis rujukan resmi dan skenario kuis berbahasa Indonesia & Inggris dengan disiplin maksimal 45 kata per kartu.',
+    skills: isEn
+      ? ['Clear, jargon-free writing in ID or EN', 'Familiarity with Indonesian digital safety or UMKM context', 'Ability to cite official public sources']
+      : ['Menulis lugas tanpa istilah teknis rumit', 'Memahami konteks keamanan digital atau UMKM Indonesia', 'Terbiasa menyertakan sumber resmi yang dapat diverifikasi'],
+    ctaHref: `${repoIssuesBase}?title=${encodeURIComponent(
+      isEn ? '[Content] Article or Module Proposal' : '[Materi] Usulan Artikel atau Modul'
+    )}`,
+    ctaLabel: isEn ? 'Propose Content on GitHub' : 'Usulkan Materi via GitHub',
+  },
+  {
+    type: isEn ? 'Localization Contributor' : 'Kontributor Bahasa Daerah',
+    location: isEn ? 'Remote' : 'Jarak Jauh (Remote)',
+    title: isEn ? 'Regional Language & Cultural Reviewer' : 'Penerjemah & Peninjau Konteks Daerah',
+    desc: isEn
+      ? 'Adapt everyday scenarios, local crops, and printable A4 worksheets for regional Indonesian languages (Javanese, Sundanese, Bugis, Minang, Papuan Malay, and more).'
+      : 'Mengadaptasi contoh lokal, istilah hasil bumi, dan lembar cetak A4 ke bahasa daerah (Jawa, Sunda, Bugis, Minang, Melayu Papua, dan lainnya).',
+    skills: isEn
+      ? ['Native fluency in a regional Indonesian language', 'Sensitivity to local community examples', 'Review JSON or A4 printable drafts']
+      : ['Fasih bahasa daerah setempat', 'Peka terhadap contoh kehidupan warga lokal', 'Meninjau draf JSON atau lembar cetak A4'],
+    ctaHref: `${repoIssuesBase}?title=${encodeURIComponent(
+      isEn ? '[Localization] Regional Language Adaptation' : '[Bahasa Daerah] Usulan Adaptasi Lokal'
+    )}`,
+    ctaLabel: isEn ? 'Join Localization Effort' : 'Ikut Adaptasi Bahasa Daerah',
+  },
+  {
+    type: isEn ? 'Open-Source Engineering' : 'Kontributor Kode Terbuka',
+    location: isEn ? 'Remote (GitHub)' : 'Jarak Jauh (GitHub)',
+    title: isEn ? 'Web Performance & Offline PWA Engineer' : 'Pengembang Web Hemat Kuota & Offline PWA',
+    desc: isEn
+      ? 'Help keep Warga Melek AI under 150 KB gzipped, improve WCAG 2.2 accessibility, test entry-level Android WebViews, and maintain zero-PII static architecture.'
+      : 'Menjaga bobot situs di bawah 150 KB gzipped, meningkatkan aksesibilitas WCAG 2.2, menguji HP Android harian, dan menjaga arsitektur statis tanpa PII.',
+    skills: isEn
+      ? ['Astro 5, Preact, TypeScript, vanilla CSS', 'Workbox Service Workers & Cache API', 'Commitment to zero-tracker, zero-API-cost design']
+      : ['Astro 5, Preact, TypeScript, CSS murni', 'Workbox Service Worker & Cache API', 'Komitmen pada arsitektur tanpa pelacak dan gratis'],
+    ctaHref: 'https://github.com/ielts8academic-yi/literai-dev',
+    ctaLabel: isEn ? 'Explore Repository on GitHub' : 'Lihat Repositori di GitHub',
+  },
+];
+---
+
+<BaseLayout
+  title={isEn ? 'Career & Contributors — Warga Melek AI' : 'Karier & Kontributor — Warga Melek AI'}
+  description={
+    isEn
+      ? 'Join Warga Melek AI as an open-source contributor, community facilitator, curriculum writer, or regional language reviewer.'
+      : 'Bergabung bersama Warga Melek AI sebagai relawan fasilitator 3T, penulis materi, peninjau bahasa daerah, atau kontributor kode terbuka.'
+  }
+  activePath={activePath}
+  lang={lang}
+  widePage={true}
+>
+  <header>
+    <p class="eyebrow">{isEn ? 'Career & Open Collaboration' : 'Karier & Kolaborasi Terbuka'}</p>
+    <h1 class="page-title">
+      {isEn
+        ? 'Help bring free, offline AI literacy to more communities'
+        : 'Bantu perluas literasi AI gratis dan offline ke lebih banyak komunitas'}
+    </h1>
+    <p class="page-lead">
+      {isEn
+        ? 'Warga Melek AI is an independent, $0/month public-interest initiative. We do not collect CVs through web forms — collaborate transparently via GitHub or reach out through our Contact page.'
+        : 'Warga Melek AI adalah inisiatif publik independen yang beroperasi gratis. Kami tidak mengumpulkan CV lewat formulir pelacak — kamu bisa berkontribusi secara terbuka lewat GitHub atau kanal di halaman Hubungi Kami.'}
+    </p>
+  </header>
+
+  <div class="editorial-grid-2">
+    {roles.map((role) => (
+      <article class="surface-card">
+        <div class="card-meta-row">
+          <span class="meta-tag is-teal">{role.type}</span>
+          <span>{role.location}</span>
+        </div>
+        <h2>{role.title}</h2>
+        <p>{role.desc}</p>
+        <ul class="course-outline-list">
+          {role.skills.map((skill) => (
+            <li>{skill}</li>
+          ))}
+        </ul>
+        <div class="card-footer-action">
+          <a
+            href={role.ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline btn-block"
+          >
+            {role.ctaLabel}
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <aside class="course-cta-box" style="margin-top: 28px;">
+    <div>
+      <h2>
+        {isEn
+          ? 'Representing a school, KKN university team, TBM, or local NGO?'
+          : 'Mewakili sekolah, tim KKN kampus, TBM, atau komunitas daerah?'}
+      </h2>
+      <p>
+        {isEn
+          ? 'You never need permission to print our A4 worksheets or share our offline HTML bundle — everything is free to use.'
+          : 'Kamu tidak perlu izin khusus untuk mencetak lembar A4 atau membagikan paket HTML offline kami — semua bebas dipakai secara gratis.'}
+      </p>
+    </div>
+    <a href={localizePath('/contact', lang)} class="btn btn-light">
+      {isEn ? 'Contact Our Team' : 'Hubungi Tim Kami'}
+    </a>
+  </aside>
+</BaseLayout>

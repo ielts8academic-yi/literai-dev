@@ -1,18 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { ModuleRunner } from '../components/ModuleRunner';
-import module1 from '../content/modules/modul-1-anti-tipu.json';
-import type { LearningModule } from '../types/curriculum';
-
-const moduleData = module1 as LearningModule;
+import HomeView from '../views/HomeView.astro';
 ---
 
-<BaseLayout
-  title={moduleData.ogMeta.title}
-  description={moduleData.ogMeta.description}
-  ogImage={moduleData.ogMeta.imagePath}
-  activePath="/"
-  trustText="Hemat Kuota: 120 KB • Tanpa Daftar • Tanpa Minta KTP/OTP"
->
-  <ModuleRunner client:load moduleData={moduleData} />
-</BaseLayout>
+<HomeView lang="id" />

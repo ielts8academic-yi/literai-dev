@@ -1,20 +1,24 @@
 import { useState } from 'preact/hooks';
 import type { WordPredictorCard as WordPredictorCardType } from '../../types/curriculum';
+import type { Locale } from '../../lib/i18n/ui';
 
 interface WordPredictorCardProps {
   card: WordPredictorCardType;
   facilitatorMode: boolean;
+  lang?: Locale;
   onNext: () => void;
 }
 
 export function WordPredictorCard({
   card,
   facilitatorMode,
+  lang = 'id',
   onNext,
 }: WordPredictorCardProps) {
   const [roundIdx, setRoundIdx] = useState(0);
   const [pickedIdx, setPickedIdx] = useState<number | null>(null);
   const [revealInFac, setRevealInFac] = useState(false);
+  const isEn = lang === 'en';
 
   const round = card.rounds[roundIdx];
   const isLastRound = roundIdx === card.rounds.length - 1;
@@ -43,7 +47,11 @@ export function WordPredictorCard({
         <p class="prompt-prefix">{round.promptPrefix}</p>
       </div>
 
-      <div class="chip-grid" role="group" aria-label="Pilihan tebakan kata berikutnya">
+      <div
+        class="chip-grid"
+        role="group"
+        aria-label={isEn ? 'Next-word prediction choices' : 'Pilihan tebakan kata berikutnya'}
+      >
         {round.chips.map((chip, idx) => {
           const isPicked = pickedIdx === idx;
           let cls = 'prob-chip';
@@ -86,7 +94,7 @@ export function WordPredictorCard({
           class="btn btn-outline btn-block cta-spaced"
           onClick={() => setRevealInFac(true)}
         >
-          Tampilkan Peluang &amp; Penjelasan
+          {isEn ? 'Reveal Probabilities & Explanation' : 'Tampilkan Peluang & Penjelasan'}
         </button>
       )}
 
@@ -104,7 +112,13 @@ export function WordPredictorCard({
             class="btn btn-primary btn-block cta-spaced"
             onClick={advanceRound}
           >
-            {isLastRound ? 'Lanjut: Latih Si Robot' : 'Coba Ronde 2 (Jebakan!)'}
+            {isLastRound
+              ? isEn
+                ? 'Next: Train the Market Robot'
+                : 'Lanjut: Latih Si Robot'
+              : isEn
+              ? 'Try Round 2 (Trap!)'
+              : 'Coba Ronde 2 (Jebakan!)'}
           </button>
         </>
       )}
