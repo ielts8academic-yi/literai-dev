@@ -28,37 +28,37 @@ export async function generateBadgeBlob({
     );
   }
 
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = '#FAF7F0';
   ctx.fillRect(0, 0, 720, 900);
 
-  ctx.strokeStyle = '#162C4E';
+  ctx.strokeStyle = '#1B1916';
   ctx.lineWidth = 10;
   ctx.strokeRect(24, 24, 672, 852);
 
-  ctx.fillStyle = '#162C4E';
+  ctx.fillStyle = '#1B1916';
   ctx.fillRect(24, 24, 672, 240);
 
-  ctx.fillStyle = '#0B6B6F';
-  ctx.fillRect(24, 264, 672, 16);
+  ctx.fillStyle = '#0F5A46';
+  ctx.fillRect(24, 264, 672, 14);
 
-  ctx.fillStyle = '#E2E8F0';
+  ctx.fillStyle = '#D9D1C3';
   ctx.font = '600 24px system-ui, -apple-system, sans-serif';
   ctx.fillText(isEn ? 'SELF-PACED COMPLETION RECORD' : 'BUKTI BELAJAR MANDIRI', 64, 96);
 
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = '#FAF7F0';
   ctx.font = 'bold 46px system-ui, -apple-system, sans-serif';
   ctx.fillText(isEn ? 'CERTIFICATE' : 'SERTIFIKAT', 64, 158);
   ctx.fillText('WARGA MELEK AI', 64, 214);
 
-  ctx.fillStyle = '#ECFDF3';
+  ctx.fillStyle = '#E5F1EC';
   ctx.beginPath();
   ctx.arc(360, 392, 66, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = '#067647';
+  ctx.strokeStyle = '#0F5A46';
   ctx.lineWidth = 6;
   ctx.stroke();
 
-  ctx.strokeStyle = '#067647';
+  ctx.strokeStyle = '#0F5A46';
   ctx.lineWidth = 10;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
@@ -69,28 +69,28 @@ export async function generateBadgeBlob({
   ctx.stroke();
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#475569';
+  ctx.fillStyle = '#635D53';
   ctx.font = '500 26px system-ui, -apple-system, sans-serif';
   ctx.fillText(isEn ? 'Awarded to' : 'Diberikan kepada', 360, 514);
 
   const fallbackName = isEn ? 'AI-Ready Citizen' : 'Warga Siaga AI';
   const safeName = (nickname.trim() || fallbackName).slice(0, 28);
-  ctx.fillStyle = '#0F172A';
+  ctx.fillStyle = '#191815';
   ctx.font = 'bold 44px system-ui, -apple-system, sans-serif';
   ctx.fillText(safeName, 360, 576, 580);
 
-  ctx.strokeStyle = '#CBD5E1';
+  ctx.strokeStyle = '#DDD6C7';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(120, 610);
   ctx.lineTo(600, 610);
   ctx.stroke();
 
-  ctx.fillStyle = '#0B6B6F';
+  ctx.fillStyle = '#0F5A46';
   ctx.font = 'bold 28px system-ui, -apple-system, sans-serif';
   ctx.fillText(headlineText, 360, 668, 580);
 
-  ctx.fillStyle = '#162C4E';
+  ctx.fillStyle = '#191815';
   ctx.font = '600 22px system-ui, -apple-system, sans-serif';
   ctx.fillText(scoreText, 360, 714, 580);
 
@@ -99,11 +99,11 @@ export async function generateBadgeBlob({
     month: 'long',
     year: 'numeric',
   }).format(new Date());
-  ctx.fillStyle = '#475569';
+  ctx.fillStyle = '#635D53';
   ctx.font = '500 22px system-ui, -apple-system, sans-serif';
   ctx.fillText(dateStr, 360, 772);
 
-  ctx.fillStyle = '#162C4E';
+  ctx.fillStyle = '#191815';
   ctx.font = 'bold 26px system-ui, -apple-system, sans-serif';
   ctx.fillText('literaid.pages.dev', 360, 836);
 

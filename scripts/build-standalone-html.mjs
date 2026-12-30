@@ -27,47 +27,47 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23162C4E'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23fff' font-family='system-ui' font-weight='800' font-size='14'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%23191815'/%3E%3Cpath d='M6.5 18C9.8 12.2 13.7 10 18 10C22.3 10 26.2 12.2 29.5 18C26.2 23.8 22.3 26 18 26C13.7 26 9.8 23.8 6.5 18Z' fill='none' stroke='%23FAF7F0' stroke-width='2.2'/%3E%3Ccircle cx='18' cy='18' r='4.2' fill='%23E5F1EC'/%3E%3Ccircle cx='18' cy='18' r='2' fill='%23A8341D'/%3E%3C/svg%3E">
 <title>Paket Offline Warga Melek AI (Modul 1-3) — literaid.pages.dev</title>
 <style>
-:root{--navy:#1B365D;--teal:#0D7377;--bg:#F0F4F8;--card:#fff;--ink:#101828;--muted:#475467;--bd:#CBD5E1;--ok:#067647;--okbg:#ECFDF3;--bad:#B42318;--badbg:#FEF3F2;--wa:#128C7E;--wab:#E7F8E8}
+:root{--navy:#191815;--teal:#0F5A46;--bg:#FAF7F0;--card:#FFFFFF;--ink:#191815;--muted:#635D53;--bd:#DDD6C7;--ok:#0E603D;--okbg:#E9F6EE;--bad:#A8341D;--badbg:#FDEEEB;--wa:#126B56;--wab:#E3F5D5}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
 html[data-fac="1"]{font-size:19px;background:#fff;color:#000}
-.bar{background:var(--navy);color:#fff;text-align:center;font-size:12px;font-weight:600;padding:8px 10px}
+.bar{background:var(--navy);color:#FAF7F0;text-align:center;font-size:12px;font-weight:600;padding:8px 10px}
 .wrap{max-width:460px;margin:0 auto;padding:12px 12px 32px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.tab,.btn,.opt,.chip{min-height:48px;border-radius:8px;border:1.5px solid var(--bd);background:#fff;color:var(--ink);font:inherit;font-weight:700;padding:10px 12px;cursor:pointer}
+.tab,.btn,.opt,.chip{min-height:48px;border-radius:6px;border:1.5px solid var(--bd);background:#fff;color:var(--ink);font:inherit;font-weight:700;padding:10px 12px;cursor:pointer}
 .tab.on,.btn.p,.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
 .btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
 .btn.o{border-color:var(--navy);color:var(--navy)}
-.btn.fac.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.card{background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
-h1,h2{margin:0;color:var(--navy);line-height:1.3}
+.btn.fac.on{background:var(--navy);border-color:var(--navy);color:#FAF7F0}
+.card{background:var(--card);border:1.5px solid var(--bd);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+h1,h2{margin:0;color:var(--navy);line-height:1.25}
 h1{font-size:1.15rem}h2{font-size:1.2rem}
 p{margin:0}
-.wa-b{background:var(--wab);border:1.5px solid #95D5A6;border-radius:12px;padding:12px}
+.wa-b{background:var(--wab);border:1.5px solid #94C593;border-radius:10px 10px 10px 2px;padding:12px}
 .stack{display:flex;flex-direction:column;gap:8px}
 .row{display:flex;flex-wrap:wrap;gap:6px}
 .opt{text-align:left;border-width:2px;width:100%}
-.opt.ok,.fb.ok{background:var(--okbg);border-color:var(--ok);color:#054F31}
-.opt.bad,.fb.bad{background:var(--badbg);border-color:var(--bad);color:#7A271A}
-.rf{display:inline-flex;align-items:center;min-height:48px;border:2px dashed var(--navy);border-radius:8px;background:#fff;color:var(--navy);padding:6px 10px;margin:3px;font:inherit;font-weight:700;cursor:pointer}
+.opt.ok,.fb.ok{background:var(--okbg);border-color:var(--ok);color:#084229}
+.opt.bad,.fb.bad{background:var(--badbg);border-color:var(--bad);color:#742012}
+.rf{display:inline-flex;align-items:center;min-height:48px;border:2px dashed var(--navy);border-radius:6px;background:#fff;color:var(--navy);padding:6px 10px;margin:3px;font:inherit;font-weight:700;cursor:pointer}
 .rf.on{border-style:solid;border-color:var(--bad);background:var(--badbg);color:var(--bad)}
-.fb{border:1.5px solid var(--bd);border-radius:8px;padding:10px 12px;font-size:.94rem}
-.note{border-left:4px solid #D97706;background:#FFFBEB;padding:10px 12px;font-size:.9rem}
-.inp{width:100%;min-height:48px;border:1.5px solid var(--navy);border-radius:8px;padding:10px 12px;font:inherit}
-.mini{background:var(--bg);border:1.5px solid var(--bd);border-radius:8px;padding:10px 12px;font-size:.94rem}
+.fb{border:1.5px solid var(--bd);border-radius:6px;padding:10px 12px;font-size:.94rem}
+.note{border-left:4px solid #D49A3A;background:#FDF4E0;padding:10px 12px;font-size:.9rem}
+.inp{width:100%;min-height:48px;border:1.5px solid var(--navy);border-radius:6px;padding:10px 12px;font:inherit}
+.mini{background:var(--bg);border:1.5px solid var(--bd);border-radius:6px;padding:10px 12px;font-size:.94rem}
 .mini.ok{background:var(--okbg);border-color:var(--ok)}
 .foot{display:flex;justify-content:space-between;margin-top:10px}
 .mut{font-size:.84rem;color:var(--muted)}
-canvas{max-width:100%;height:auto;border:1px solid var(--bd);border-radius:8px}
+canvas{max-width:100%;height:auto;border:1px solid var(--bd);border-radius:6px}
 @media print{.nopr{display:none!important}body{background:#fff}.wrap{max-width:100%}.card{border:1.5px solid #000}}
 </style>
 </head>
 <body>
-<div class="bar nopr">Paket Offline 0 KB Kuota • Tanpa Daftar • Tanpa Minta KTP/OTP • literaid.pages.dev</div>
+<div class="bar nopr">Paket Offline 0 KB Kuota · Tanpa Daftar · Tanpa Minta KTP/OTP · literaid.pages.dev</div>
 <div class="wrap">
   <div class="top nopr">
     <h1>Warga Melek AI</h1>
@@ -98,16 +98,16 @@ function maxOf(mod){return mod.cards.filter(c=>c.countsTowardScore).length}
 function drawBadge(){
   const cv=$('bc');if(!cv)return;
   const ctx=cv.getContext('2d');
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,720,900);
-  ctx.fillStyle='#1B365D';ctx.fillRect(24,24,672,220);
-  ctx.fillStyle='#0D7377';ctx.fillRect(24,244,672,16);
-  ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='bold 42px system-ui,sans-serif';
+  ctx.fillStyle='#FAF7F0';ctx.fillRect(0,0,720,900);
+  ctx.fillStyle='#1B1916';ctx.fillRect(24,24,672,220);
+  ctx.fillStyle='#0F5A46';ctx.fillRect(24,244,672,14);
+  ctx.textAlign='left';ctx.fillStyle='#FAF7F0';ctx.font='bold 42px system-ui,sans-serif';
   ctx.fillText('SERTIFIKAT',64,120);ctx.fillText('WARGA MELEK AI',64,174);
-  ctx.textAlign='center';ctx.fillStyle='#101828';ctx.font='bold 46px system-ui,sans-serif';
+  ctx.textAlign='center';ctx.fillStyle='#191815';ctx.font='bold 46px system-ui,sans-serif';
   ctx.fillText((nick.trim()||'Warga Siaga AI').slice(0,28),360,430);
-  ctx.fillStyle='#0D7377';ctx.font='bold 32px system-ui,sans-serif';
+  ctx.fillStyle='#0F5A46';ctx.font='bold 32px system-ui,sans-serif';
   ctx.fillText('Tuntas 3 Modul Offline',360,510);
-  ctx.fillStyle='#1B365D';ctx.font='bold 28px system-ui,sans-serif';
+  ctx.fillStyle='#191815';ctx.font='bold 28px system-ui,sans-serif';
   ctx.fillText('literaid.pages.dev',360,810);
 }
 function next(){const mod=MODS[m];if(s<mod.cards.length){s++;wpR=0;wpP=null;rev=false;render();window.scrollTo(0,0)}}

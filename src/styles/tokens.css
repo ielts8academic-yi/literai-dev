@@ -1,36 +1,65 @@
 :root {
-  /* Civic Editorial Color System (WCAG AA/AAA verified pairings) */
-  --navy: #162C4E;
-  --navy-hover: #0E1F3A;
-  --teal: #0B6B6F;
-  --teal-hover: #085558;
-  --teal-soft: #E6F4F4;
+  /* Kertas Nusantara & Tinta Daun — Warm Editorial Civic Palette (WCAG AA/AAA verified) */
+  --bg-canvas: #FAF7F0;
+  --bg-paper: #FFFFFF;
+  --bg-stone: #F1ECE1;
+  --bg-stone-hover: #E8E1D3;
+  --bg-ink: #1B1916;
+  --bg-ink-soft: #282520;
 
-  /* Daylight Neutral Ramp */
-  --paper: #FFFFFF;
-  --surface: #F7F8FA;
-  --surface-subtle: #EEF2F6;
-  --ink: #0F172A;
-  --muted: #475569;
-  --border: #DCE3EC;
-  --border-strong: #94A3B8;
+  /* Ink Hierarchy */
+  --ink: #191815;
+  --ink-secondary: #4F4A42;
+  --muted: #635D53;
+  --ink-on-dark: #FAF7F0;
+  --ink-on-dark-muted: #D9D1C3;
 
-  /* Semantic Status Tokens (always paired with icon or label) */
-  --alert: #B42318;
-  --alert-bg: #FEF3F2;
-  --alert-border: #F5C2C0;
-  --ok: #067647;
-  --ok-bg: #ECFDF3;
-  --ok-ink: #054F31;
-  --warn: #92400E;
-  --warn-bg: #FFFBEB;
-  --warn-border: #D97706;
-  --wa: #0F7A6D;
-  --wa-hover: #0B6358;
-  --wa-bubble: #E7F8E8;
-  --wa-border: #95D5A6;
+  /* Hairline Rules & Control Borders (border-strong >= 3.5:1 non-text contrast) */
+  --border: #DDD6C7;
+  --border-subtle: #EAE4D8;
+  --border-strong: #8A8275;
 
-  /* Typography */
+  /* Primary Civic Accent: Deep Forest Pandan (8.17:1 with white, 7.63:1 on canvas) */
+  --accent: #0F5A46;
+  --accent-hover: #0A4535;
+  --accent-soft: #E5F1EC;
+  --accent-border: #9AC2B4;
+
+  /* Editorial Alert Accent: Terracotta Bata (6.62:1 with white, 6.18:1 on canvas) */
+  --alert: #A8341D;
+  --alert-bg: #FDEEEB;
+  --alert-border: #E5ACA0;
+
+  /* Semantic Verification & Facilitator Tokens */
+  --ok: #0E603D;
+  --ok-bg: #E9F6EE;
+  --ok-ink: #084229;
+  --warn: #7D4A07;
+  --warn-bg: #FDF4E0;
+  --warn-border: #D49A3A;
+  --ochre-light: #F0C475;
+
+  /* Authentic WhatsApp Specimen Tokens */
+  --wa: #126B56;
+  --wa-hover: #0D5443;
+  --wa-wallpaper: #EAE2D3;
+  --wa-bar: #0F5A46;
+  --wa-bubble: #E3F5D5;
+  --wa-bubble-in: #FFFFFF;
+  --wa-border: #94C593;
+  --wa-head: #0B5345;
+
+  /* Legacy Alias Tokens (keeps inner components cleanly mapped to the new editorial system) */
+  --navy: var(--ink);
+  --navy-hover: #2E2B26;
+  --teal: var(--accent);
+  --teal-hover: var(--accent-hover);
+  --teal-soft: var(--accent-soft);
+  --paper: var(--bg-paper);
+  --surface: var(--bg-canvas);
+  --surface-subtle: var(--bg-stone);
+
+  /* Typography — strict zero-CDN system stack (AGENTS.md guardrail) */
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   /* Spacing Scale (4px / 0.25rem increments) */
@@ -43,21 +72,27 @@
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
+  --space-16: 4rem;
 
-  /* Concentric Radii (outer = inner + inset) */
-  --radius-card: 14px;
-  --radius-btn: 8px;
-  --radius-inner: 8px;
-  --radius-sm: 6px;
+  /* Disciplined Print-Inspired Radii (no bubbly AI rounded-2xl everywhere) */
+  --radius-card: 10px;
+  --radius-btn: 6px;
+  --radius-inner: 6px;
+  --radius-sm: 4px;
 
-  /* Subtle Natural Elevation */
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
-  --shadow-header: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-popover: 0 12px 32px rgba(15, 23, 42, 0.12);
+  /* Restrained Natural Shadows (used selectively on tactile specimens & popovers) */
+  --shadow-card: 0 1px 2px rgba(25, 24, 21, 0.04);
+  --shadow-specimen: 0 1px 2px rgba(25, 24, 21, 0.06), 0 10px 28px rgba(25, 24, 21, 0.07);
+  --shadow-paper-sheet: 0 2px 4px rgba(0, 0, 0, 0.22), 0 14px 32px rgba(0, 0, 0, 0.3);
+  --shadow-popover: 0 12px 28px rgba(25, 24, 21, 0.14);
 
-  /* Motion Tokens (emil-design-eng / better-motion) */
+  /* Motion Tokens */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --duration-press: 150ms;
   --duration-ui: 200ms;
+
+  /* Layout Container */
+  --container-wide: 1160px;
+  --container-reading: 760px;
 }

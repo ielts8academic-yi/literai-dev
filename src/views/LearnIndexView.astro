@@ -36,7 +36,7 @@ const activePath = localizePath('/learn', lang);
   </header>
 
   <div class="editorial-grid-2">
-    {COURSES.map((course) => {
+    {COURSES.map((course, idx) => {
       const courseLessons = course.lessons[lang];
       const courseHref = localizePath(`/learn/${course.slug}`, lang);
       return (
@@ -47,7 +47,7 @@ const activePath = localizePath('/learn', lang);
             </span>
             <span class="meta-tag">{course.level[lang]}</span>
             <span class="tabular">
-              {courseLessons.length} {isEn ? 'lessons' : 'pelajaran'} · {course.totalMinutes}{' '}
+              {courseLessons.length} {isEn ? 'lessons' : 'pelajaran'} &middot; {course.totalMinutes}{' '}
               {isEn ? 'min' : 'menit'}
             </span>
           </div>
@@ -66,7 +66,10 @@ const activePath = localizePath('/learn', lang);
           </ol>
 
           <div class="card-footer-action">
-            <a href={courseHref} class="btn btn-primary btn-block">
+            <a
+              href={courseHref}
+              class={`btn ${idx === 0 ? 'btn-primary' : 'btn-outline'} btn-block`}
+            >
               {isEn ? `Open Course ${course.index}` : `Mulai Kursus ${course.index}`}
             </a>
           </div>

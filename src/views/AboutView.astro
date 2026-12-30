@@ -21,6 +21,18 @@ const activePath = localizePath('/about', lang);
   activePath={activePath}
   lang={lang}
 >
+  <nav class="subpage-tabs" aria-label={isEn ? 'Initiative pages' : 'Halaman inisiatif'}>
+    <a href={localizePath('/about', lang)} class="subpage-tab is-active" aria-current="page">
+      {isEn ? 'About Us' : 'Tentang Kami'}
+    </a>
+    <a href={localizePath('/career', lang)} class="subpage-tab">
+      {isEn ? 'Volunteers & Career' : 'Relawan & Karier'}
+    </a>
+    <a href={localizePath('/contact', lang)} class="subpage-tab">
+      {isEn ? 'Contact Us' : 'Hubungi Kami'}
+    </a>
+  </nav>
+
   <header>
     <p class="eyebrow">{isEn ? 'About Us' : 'Tentang Kami'}</p>
     <h1 class="page-title">

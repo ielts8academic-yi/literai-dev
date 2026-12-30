@@ -29,7 +29,7 @@
 }
 
 .quiz-tab:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .quiz-tab-text {
@@ -117,7 +117,7 @@
 }
 
 .fac-toggle:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .fac-toggle.is-on {
@@ -135,16 +135,17 @@
 
 .progress-track {
   flex: 1;
-  height: 8px;
+  height: 7px;
   border-radius: 999px;
-  background: #D7E1EC;
+  background: var(--bg-stone);
+  border: 1px solid var(--border);
   overflow: hidden;
 }
 
 .progress-fill {
   width: 100%;
   height: 100%;
-  background: var(--teal);
+  background: var(--accent);
   transform-origin: left center;
   transition: transform 220ms var(--ease-out);
 }
@@ -175,14 +176,14 @@
   font-family: inherit;
   font-size: inherit;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
   text-decoration: underline;
   cursor: pointer;
 }
 
 /* Main Stage Card */
 .stage-card {
-  background: var(--paper);
+  background: var(--bg-paper);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   padding: var(--space-5) 18px;
@@ -197,10 +198,11 @@
 
 .card-heading {
   margin: 0;
-  font-size: 1.25rem;
-  line-height: 1.28;
-  letter-spacing: -0.015em;
-  color: var(--navy);
+  font-size: 1.28rem;
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .card-heading:focus {
@@ -227,7 +229,7 @@
 .wa-bubble {
   background: var(--wa-bubble);
   border: 1.5px solid var(--wa-border);
-  border-radius: 14px 14px 14px 4px;
+  border-radius: 10px 10px 10px 2px;
   padding: var(--space-3) 14px;
 }
 
@@ -236,7 +238,7 @@
   justify-content: space-between;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #0B5D4A;
+  color: var(--wa-head);
   margin-bottom: 4px;
   font-variant-numeric: tabular-nums;
 }
@@ -260,9 +262,9 @@
   margin: 4px 2px;
   padding: 6px 12px;
   border-radius: var(--radius-btn);
-  border: 2px dashed var(--navy);
+  border: 2px dashed var(--ink);
   background: #FFFFFF;
-  color: var(--navy);
+  color: var(--ink);
   font-family: inherit;
   font-size: 0.96rem;
   font-weight: 700;
@@ -271,7 +273,7 @@
 }
 
 .redflag-chip:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .redflag-chip.is-found {
@@ -320,7 +322,7 @@
   text-align: start;
   border-radius: var(--radius-btn);
   border: 1.5px solid var(--border-strong);
-  background: var(--paper);
+  background: var(--bg-paper);
   color: var(--ink);
   font-family: inherit;
   font-size: 0.98rem;
@@ -334,7 +336,7 @@
 }
 
 .choice-btn:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .choice-btn.is-correct {
@@ -373,7 +375,7 @@
 .feedback-box.is-alert {
   border-color: var(--alert);
   background: var(--alert-bg);
-  color: #7A271A;
+  color: #742012;
 }
 
 .live-status-slot {
@@ -400,8 +402,8 @@
   margin: 0;
   padding: 8px 12px;
   border-radius: var(--radius-btn);
-  background: var(--surface);
-  color: var(--muted);
+  background: var(--bg-stone);
+  color: var(--ink-secondary);
   font-size: 0.84rem;
 }
 
@@ -419,7 +421,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
   border: 1px solid var(--border);
 }
 
@@ -428,12 +430,12 @@
   margin: 0;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--accent);
 }
 
 .prompt-box {
-  background: var(--surface);
-  border: 1.5px solid var(--navy);
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--ink);
   border-radius: var(--radius-btn);
   padding: var(--space-3) 14px;
 }
@@ -442,7 +444,7 @@
   margin: 0;
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .chip-grid {
@@ -457,7 +459,7 @@
   padding: 10px 14px;
   border-radius: var(--radius-btn);
   border: 1.5px solid var(--border-strong);
-  background: var(--paper);
+  background: var(--bg-paper);
   color: var(--ink);
   font-family: inherit;
   font-size: 0.96rem;
@@ -468,12 +470,12 @@
 }
 
 .prob-chip:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .prob-chip.is-selected {
-  border-color: var(--navy);
-  background: #EFF6FF;
+  border-color: var(--ink);
+  background: var(--bg-stone);
 }
 
 .prob-chip.is-best {
@@ -503,7 +505,7 @@
   height: 8px;
   margin-top: 6px;
   border-radius: 999px;
-  background: #E2E8F0;
+  background: var(--bg-stone);
   overflow: hidden;
 }
 
@@ -596,7 +598,7 @@
 }
 
 .checklist-item:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .checklist-item.is-checked {
@@ -654,7 +656,7 @@
 }
 
 .need-card:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .need-card.is-selected {
@@ -794,7 +796,7 @@
 }
 
 .matrix-chip:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .matrix-chip.is-active {
@@ -1091,13 +1093,19 @@
 }
 
 .pack-title {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding-block: 4px;
+  margin-block: -6px;
   font-weight: 700;
   color: var(--navy);
   text-decoration: none;
 }
 
 .pack-meta {
-  margin: 2px 0 0;
+  margin: 6px 0 0;
   font-size: 0.84rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;

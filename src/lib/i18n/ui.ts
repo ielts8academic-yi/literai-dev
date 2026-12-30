@@ -1,7 +1,13 @@
 export type Locale = 'id' | 'en';
 
 export interface NavItem {
-  key: 'about' | 'quiz' | 'learn' | 'articles' | 'career' | 'contact';
+  key: 'quiz' | 'learn' | 'articles' | 'facilitator' | 'about';
+  label: string;
+  href: string;
+}
+
+export interface SecondaryNavItem {
+  key: 'about' | 'career' | 'contact' | 'storage';
   label: string;
   href: string;
 }
@@ -33,24 +39,41 @@ export function getAlternateUrl(pathname: string, targetLang: Locale): string {
   return localizePath(base, targetLang);
 }
 
+/** Task-first primary navigation: puts interactive tools, courses, articles, and group mode first. */
 export function getMainNav(lang: Locale): NavItem[] {
   if (lang === 'en') {
     return [
-      { key: 'about', label: 'About Us', href: '/en/about' },
       { key: 'quiz', label: 'Quiz', href: '/en/quiz' },
-      { key: 'learn', label: 'Learn', href: '/en/learn' },
+      { key: 'learn', label: 'Courses', href: '/en/learn' },
       { key: 'articles', label: 'Articles', href: '/en/articles' },
-      { key: 'career', label: 'Career', href: '/en/career' },
+      { key: 'facilitator', label: 'Group Mode', href: '/en/fasilitator' },
+      { key: 'about', label: 'About', href: '/en/about' },
+    ];
+  }
+  return [
+    { key: 'quiz', label: 'Kuis', href: '/quiz' },
+    { key: 'learn', label: 'Belajar', href: '/learn' },
+    { key: 'articles', label: 'Artikel', href: '/articles' },
+    { key: 'facilitator', label: 'Mode Bareng', href: '/fasilitator' },
+    { key: 'about', label: 'Tentang', href: '/about' },
+  ];
+}
+
+/** Secondary community & organization destinations cleanly housed in drawer, About tabs, and colophon footer. */
+export function getCommunityNav(lang: Locale): SecondaryNavItem[] {
+  if (lang === 'en') {
+    return [
+      { key: 'about', label: 'About Us', href: '/en/about' },
+      { key: 'career', label: 'Volunteers & Career', href: '/en/career' },
       { key: 'contact', label: 'Contact Us', href: '/en/contact' },
+      { key: 'storage', label: 'Offline Storage', href: '/en/penyimpanan' },
     ];
   }
   return [
     { key: 'about', label: 'Tentang Kami', href: '/about' },
-    { key: 'quiz', label: 'Kuis', href: '/quiz' },
-    { key: 'learn', label: 'Belajar', href: '/learn' },
-    { key: 'articles', label: 'Artikel', href: '/articles' },
-    { key: 'career', label: 'Karier', href: '/career' },
+    { key: 'career', label: 'Relawan & Karier', href: '/career' },
     { key: 'contact', label: 'Hubungi Kami', href: '/contact' },
+    { key: 'storage', label: 'Simpan Offline', href: '/penyimpanan' },
   ];
 }
 
@@ -65,51 +88,69 @@ export function isNavActive(itemKey: NavItem['key'], activePath: string): boolea
   if (itemKey === 'articles') {
     return base === '/articles' || base.startsWith('/articles/');
   }
-  if (itemKey === 'about') return base === '/about' || base.startsWith('/about/');
-  if (itemKey === 'career') return base === '/career' || base.startsWith('/career/');
-  if (itemKey === 'contact') return base === '/contact' || base.startsWith('/contact/');
+  if (itemKey === 'facilitator') {
+    return base === '/fasilitator' || base.startsWith('/fasilitator/');
+  }
+  if (itemKey === 'about') {
+    return (
+      base === '/about' ||
+      base.startsWith('/about/') ||
+      base === '/career' ||
+      base.startsWith('/career/') ||
+      base === '/contact' ||
+      base.startsWith('/contact/')
+    );
+  }
   return false;
 }
 
 export const SITE_COPY = {
   id: {
     brandName: 'Warga Melek AI',
-    brandTagline: 'Literasi AI Offline • Indonesia',
+    brandTagline: 'Literasi AI Offline · Indonesia',
     skipToContent: 'Lewati ke isi utama',
-    defaultTrustBar: 'Gratis Selamanya • Hemat Kuota • Tanpa Akun & Tanpa KTP/OTP',
+    defaultTrustBar: 'Gratis Selamanya · Jalan di Mode Pesawat · Tanpa Akun & Tanpa KTP/OTP',
     mainNavLabel: 'Navigasi utama',
     menuButton: 'Menu',
     menuOpenLabel: 'Buka menu navigasi',
+    drawerPrimaryHeading: 'Belajar & Latihan',
+    drawerSecondaryHeading: 'Offline & Komunitas',
     langSwitchLabel: 'Ganti bahasa ke Inggris',
     langCurrentLabel: 'Bahasa Indonesia (aktif)',
-    utilityFacilitator: 'Mode Bareng / Fasilitator',
+    utilityFacilitator: 'Mode Bareng & PDF A4',
     utilityStorage: 'Simpan Offline',
     footerMission:
-      'Platform literasi AI independen, gratis, dan bisa dibuka tanpa sinyal untuk warga, pelajar, UMKM, dan pengajar di seluruh Indonesia termasuk daerah 3T.',
-    footerNavHeading: 'Jelajahi',
-    footerToolsHeading: 'Alat Offline & Fasilitator',
+      'Inisiatif literasi AI independen, gratis selamanya, dan berjalan tanpa sinyal untuk keluarga, pelajar, UMKM, serta pengajar di seluruh Indonesia termasuk daerah 3T.',
+    footerLearnHeading: 'Belajar & Alat Offline',
+    footerCommunityHeading: 'Inisiatif & Komunitas',
     footerOfflineHtml: 'Unduh Paket Offline (.html)',
     footerGithub: 'Kode Terbuka (GitHub)',
-    footerPrivacyNote: 'Patuh prinsip PP TUNAS (PP No. 17/2025) • Tanpa pelacak • Tanpa data pribadi keluar perangkat.',
+    footerPrivacyNote:
+      'Patuh prinsip PP TUNAS (PP No. 17/2025) · Tanpa akun · Tanpa pelacak · Semua latihan tetap di perangkatmu.',
+    footerColophon: 'Dirancang ringan untuk HP Android harian dan jaringan terbatas.',
   },
   en: {
     brandName: 'Warga Melek AI',
-    brandTagline: 'Offline-First AI Literacy • Indonesia',
+    brandTagline: 'Offline-First AI Literacy · Indonesia',
     skipToContent: 'Skip to main content',
-    defaultTrustBar: 'Free Forever • Low-Data PWA • Zero Login & Zero Personal Data',
+    defaultTrustBar: 'Free Forever · Works in Airplane Mode · Zero Login & Zero PII',
     mainNavLabel: 'Main navigation',
     menuButton: 'Menu',
     menuOpenLabel: 'Open navigation menu',
+    drawerPrimaryHeading: 'Learn & Practice',
+    drawerSecondaryHeading: 'Offline & Community',
     langSwitchLabel: 'Switch language to Bahasa Indonesia',
     langCurrentLabel: 'English (current)',
-    utilityFacilitator: 'Group / Facilitator Mode',
+    utilityFacilitator: 'Group Mode & A4 PDF',
     utilityStorage: 'Offline Storage',
     footerMission:
-      'An independent, free, offline-first AI literacy platform built for citizens, students, small businesses, and educators across Indonesia — including low-connectivity 3T regions.',
-    footerNavHeading: 'Explore',
-    footerToolsHeading: 'Offline & Facilitator Tools',
+      'An independent, free, offline-first AI literacy publication built for families, students, small businesses, and educators across Indonesia — including low-connectivity 3T regions.',
+    footerLearnHeading: 'Learn & Offline Tools',
+    footerCommunityHeading: 'Initiative & Community',
     footerOfflineHtml: 'Download Offline Pack (.html)',
     footerGithub: 'Open Source (GitHub)',
-    footerPrivacyNote: 'Aligned with Indonesia PP TUNAS (GR No. 17/2025) • Zero trackers • All inputs stay on your device.',
+    footerPrivacyNote:
+      'Aligned with Indonesia PP TUNAS (GR No. 17/2025) · Zero accounts · Zero trackers · Inputs stay on your device.',
+    footerColophon: 'Engineered to stay fast on entry-level Android phones and slow 3G.',
   },
 } as const;
